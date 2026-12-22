@@ -105,7 +105,9 @@ details p{font-size:.9375rem}
 .recorrido li p{font-size:.9375rem;margin-top:.15rem}
 .recorrido .oro{align-items:center;padding:1.5rem 0}
 .recorrido .oro h3{font:400 1.7rem/1.15 var(--serif)}
-.recorrido .oro img{width:104px;margin:10px 10px 0 0;box-shadow:10px -10px 0 var(--oxido)}
+.laurel{width:112px;height:auto;fill:var(--oxido);color:var(--carbon)}
+.laurel .tallo{fill:none;stroke:var(--oxido);stroke-width:1.3;stroke-linecap:round}
+.laurel text{fill:var(--carbon);font:600 30px var(--sans)}
 
 /* Detrás de la barra: collage sobre una grilla de 12 x 8 cuadrados */
 .fotos{background:var(--carbon);padding:clamp(72px,8vw,120px) var(--lado)}
@@ -114,9 +116,9 @@ details p{font-size:.9375rem}
 .plano{display:block}
 .oxido{background:var(--oxido);grid-area:3/4/7/9}
 .musgo{background:var(--musgo);grid-area:1/10/5/13}
-.caliza{background:var(--caliza);grid-area:7/7/9/9;border:0;border-radius:0;padding:0;color:var(--carbon);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:600 .875rem/1.2 var(--sans)}
-.caliza svg{height:44%;width:auto;fill:currentColor}
-.caliza:hover{background:var(--hueso)}
+.luz-boton{grid-area:1/10/2/13;z-index:2;border:0;padding:0;background:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;font:600 1.1875rem/1.15 var(--sans)}
+.luz-boton svg{height:34px;width:auto;fill:currentColor;transition:transform .25s}
+.luz-boton:hover svg{transform:translateY(3px) scale(1.12)}
 .collage :focus-visible{outline-color:var(--hueso);z-index:2}
 .collage.luz .color{opacity:1;transition-duration:.08s}
 .collage.luz .c2 img:first-child{opacity:0}
@@ -127,7 +129,8 @@ details p{font-size:.9375rem}
   .js .collage .plano,.js .collage .foto{transition:clip-path .8s cubic-bezier(.7,0,.15,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
   .js .collage:not(.armado) .oxido{clip-path:inset(0 100% 0 0)}
   .js .collage:not(.armado) .musgo{clip-path:inset(0 0 100% 0)}
-  .js .collage:not(.armado) .caliza{clip-path:inset(100% 0 0 0)}
+  .js .collage .luz-boton{transition:opacity .5s .9s}
+  .js .collage:not(.armado) .luz-boton{opacity:0}
   .js .collage:not(.armado) .c1{clip-path:inset(0 0 0 100%)}
   .js .collage:not(.armado) .c2{clip-path:inset(100% 0 0 0);transform:translateY(12%)}
   .js .collage:not(.armado) .c3{clip-path:inset(0 100% 0 0)}
@@ -135,7 +138,7 @@ details p{font-size:.9375rem}
   .js .collage:not(.armado) .c5{clip-path:inset(0 0 100% 0)}
   .js .collage:not(.armado) .c6{clip-path:inset(0 0 100% 0)}
 }
-.musgo{--d:.1s}.caliza{--d:.75s}.c2{--d:.35s}.c1{--d:.5s}.c3{--d:.45s}.c4{--d:.65s}.c5{--d:.6s}.c6{--d:.7s}
+.musgo{--d:.1s}.c2{--d:.35s}.c1{--d:.5s}.c3{--d:.45s}.c4{--d:.65s}.c5{--d:.6s}.c6{--d:.7s}
 .collage .foto,.collage .foto div{min-width:0;min-height:0;height:100%}
 .c1{grid-area:3/1/7/4}
 .c2{grid-area:1/4/7/9;z-index:1}
@@ -147,7 +150,8 @@ details p{font-size:.9375rem}
 .c3 img{object-position:40% 30%}
 .c6 img{object-position:50% 8%}
 .c4{grid-area:7/2/9/5}
-.c5{grid-area:7/5/9/7}
+.c5{grid-area:7/5/9/9}
+.c5 img{object-position:50% 30%}
 .c6{grid-area:6/10/9/12}
 
 /* Contacto */
@@ -182,7 +186,7 @@ footer{background:var(--carbon);display:flex;flex-wrap:wrap;justify-content:spac
   .relato{padding:44px var(--lado) 72px}
   .recorrido li{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
   .recorrido time{grid-column:1/-1}
-  .recorrido .oro img{width:84px}
+  .laurel{width:92px}
   .collage{max-width:none;aspect-ratio:6/12.5;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(25,minmax(0,1fr))}
   .collage h2{grid-area:1/1/3/7}
   .oxido{grid-area:5/1/12/6}
@@ -191,8 +195,8 @@ footer{background:var(--carbon);display:flex;flex-wrap:wrap;justify-content:spac
   .musgo{grid-area:13/4/18/7}
   .c3{grid-area:14/4/20/6}
   .c4{grid-area:18/1/21/4}
-  .c5{grid-area:21/1/25/3}
-  .caliza{grid-area:21/3/25/4;font-size:.75rem;text-align:center}
+  .c5{grid-area:21/1/26/4}
+  .luz-boton{grid-area:14/6/18/7;flex-direction:column;font-size:.8125rem;text-align:center}
   .c6{grid-area:21/4/26/7}
   .contacto>div{padding:64px var(--lado) 48px}
   .cierre{height:auto;aspect-ratio:1/1}
