@@ -35,6 +35,23 @@ a:hover{text-decoration-thickness:2px}
 .marca{font-weight:600}
 .tapa nav{display:flex;gap:clamp(14px,2.4vw,34px)}
 
+/* Carga: una copa se desliza por la barra mientras el nombre se llena */
+.carga{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:#1c1c1a;--p:0}
+.js .carga{display:grid}
+.cargando{overflow:hidden}
+.carga-caja{width:min(74vw,860px)}
+.carga-nombre{position:relative;font:800 min(12.6vw,146px)/.98 var(--sans);letter-spacing:-.005em;text-transform:uppercase;color:#33342f}
+.carga-nombre span{display:block;white-space:nowrap}
+.carga-nombre .lleno{position:absolute;inset:0;color:var(--caliza);clip-path:inset(-10% calc(100% - var(--p)*100%) -10% 0)}
+.carga-barra{position:relative;margin-top:clamp(84px,13vh,130px);height:2px;background:#46473f}
+.carga-barra i{position:absolute;inset:0;background:var(--oxido);transform-origin:0 50%;transform:scaleX(var(--p))}
+.copa{position:absolute;bottom:1px;width:34px;left:calc(var(--p)*(100% - 34px));stroke:var(--caliza);overflow:visible}
+.trago{fill:#d6c48e;transform:translateY(calc((1 - var(--p))*36px))}
+.carga.rayo{animation:rayo .8s ease-out forwards;pointer-events:none}
+.carga.rayo .carga-caja{visibility:hidden}
+.carga.calma{opacity:0;transition:opacity .5s;pointer-events:none}
+@keyframes rayo{0%{background:#f3f1ff}100%{background:#f3f1ff00}}
+
 /* La barra: la escena queda fija y los paneles pasan por delante */
 .barra{position:relative;background:#1c1c1a}
 .escena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -97,15 +114,37 @@ details p{font-size:.9375rem}
 .plano{display:block}
 .oxido{background:var(--oxido);grid-area:3/4/7/9}
 .musgo{background:var(--musgo);grid-area:1/10/5/13}
-.caliza{background:var(--caliza);grid-area:7/7/9/9}
+.caliza{background:var(--caliza);grid-area:7/7/9/9;border:0;border-radius:0;padding:0;color:var(--carbon);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:600 .875rem/1.2 var(--sans)}
+.caliza svg{height:44%;width:auto;fill:currentColor}
+.caliza:hover{background:var(--hueso)}
+.collage :focus-visible{outline-color:var(--hueso);z-index:2}
+.collage.luz .color{opacity:1;transition-duration:.08s}
+.collage.luz .c2 img:first-child{opacity:0}
+.collage.luz{animation:destello .7s ease-out}
+@keyframes destello{0%{filter:brightness(2.1) contrast(.9)}100%{filter:none}}
+/* el collage se arma: primero los planos, después las fotos */
+@media (prefers-reduced-motion:no-preference){
+  .js .collage .plano,.js .collage .foto{transition:clip-path .8s cubic-bezier(.7,0,.15,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+  .js .collage:not(.armado) .oxido{clip-path:inset(0 100% 0 0)}
+  .js .collage:not(.armado) .musgo{clip-path:inset(0 0 100% 0)}
+  .js .collage:not(.armado) .caliza{clip-path:inset(100% 0 0 0)}
+  .js .collage:not(.armado) .c1{clip-path:inset(0 0 0 100%)}
+  .js .collage:not(.armado) .c2{clip-path:inset(100% 0 0 0);transform:translateY(12%)}
+  .js .collage:not(.armado) .c3{clip-path:inset(0 100% 0 0)}
+  .js .collage:not(.armado) .c4{clip-path:inset(0 0 0 100%)}
+  .js .collage:not(.armado) .c5{clip-path:inset(0 0 100% 0)}
+  .js .collage:not(.armado) .c6{clip-path:inset(0 0 100% 0)}
+}
+.musgo{--d:.1s}.caliza{--d:.75s}.c2{--d:.35s}.c1{--d:.5s}.c3{--d:.45s}.c4{--d:.65s}.c5{--d:.6s}.c6{--d:.7s}
 .collage .foto,.collage .foto div{min-width:0;min-height:0;height:100%}
 .c1{grid-area:3/1/7/4}
-.c2{grid-area:1/4/7/9}
+.c2{grid-area:1/4/7/9;z-index:1}
 .c2 div{overflow:visible}
 .c2 img{object-fit:contain;object-position:50% 100%}
 .c2 div:hover img:first-child,.c2 div:focus img:first-child{opacity:0}
 .c3{grid-area:2/9/6/12}
-.c1 img{object-position:50% 25%}
+.c1 img{object-position:50% 40%}
+.c3 img{object-position:40% 30%}
 .c6 img{object-position:50% 8%}
 .c4{grid-area:7/2/9/5}
 .c5{grid-area:7/5/9/7}
@@ -153,11 +192,11 @@ footer{background:var(--carbon);display:flex;flex-wrap:wrap;justify-content:spac
   .c3{grid-area:14/4/20/6}
   .c4{grid-area:18/1/21/4}
   .c5{grid-area:21/1/25/3}
-  .caliza{grid-area:20/3/23/5}
+  .caliza{grid-area:21/3/25/4;font-size:.75rem;text-align:center}
   .c6{grid-area:21/4/26/7}
   .contacto>div{padding:64px var(--lado) 48px}
   .cierre{height:auto;aspect-ratio:1/1}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-html:not(.gl) #rayo{display:none}
+.js:not(.gl) #rayo{display:none}
 html:not(.gl) .escena{background:#1c1c1a url(sebas.webp) right bottom/auto 92% no-repeat}

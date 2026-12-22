@@ -230,8 +230,11 @@ function boltGeometry(target, topY) {
 }
 
 /* ---------- Escena ---------- */
+const carga = window.__carga || { meta: 1 };
+const listo = (n) => { carga.meta = Math.max(carga.meta, n); };
+const respiro = () => new Promise((ok) => setTimeout(ok, 16));
 async function start() {
-  await Promise.all([document.fonts.load('800 80px "Open Sauce"', 'SÁÍ'), document.fonts.ready]);
+  await Promise.all([document.fonts.load('800 80px "Open Sauce"', 'SÁÍ'), document.fonts.ready]); listo(0.25);
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap;
@@ -260,7 +263,7 @@ async function start() {
 
   const wall = new Group(); scene.add(wall);
   // Sebas recortado delante de la pared: silueta en reposo, foto cuando cae el rayo
-  const tex = await new TextureLoader().loadAsync('assets/sebas.webp'); tex.colorSpace = SRGBColorSpace; tex.anisotropy = 4;
+  const tex = await new TextureLoader().loadAsync('assets/sebas.webp'); listo(0.5); tex.colorSpace = SRGBColorSpace; tex.anisotropy = 4;
   const REST = 0.2, face = { map: { value: tex }, show: { value: quiet.matches ? 1 : REST }, flash: { value: 0 }, ink: { value: new Color('#1b1b19') } };
   const portrait = new Mesh(new PlaneGeometry(1, 1), new ShaderMaterial({
     transparent: true, uniforms: face,
@@ -276,6 +279,17 @@ async function start() {
   const spot = { hero: new Vector3(), rest: new Vector3(), hs: 1, rs: 1 };
   let W = 0, H = 0, wallH = 1, narrow = false, wallBaseY = 0, builtFor = '';
   const names = { wide: panels.map((p) => p.dataset.panel.split('|')), tall: panels.map((p) => (p.dataset.panelMobile || p.dataset.panel).split('|')) };
+
+  // las paredes se dibujan de a una para que la barra de carga no se trabe
+  const muros = new Map();
+  const medidas = () => { const a = stage.clientWidth / stage.clientHeight, n = a < 0.9, th = n ? 1400 : 1280; return { n, th, tw: Math.round(th * a * 1.08) }; };
+  const muro = (i, { n, th, tw }) => {
+    const key = [i, n, tw].join(); if (muros.has(key)) { const c = muros.get(key); muros.delete(key); return c; }
+    const pad = n ? 0.085 : 0.075, lines = (n ? names.tall : names.wide)[i];
+    const box = n ? { x: pad, y: 0.105, w: 1 - pad * 2, h: i ? 0.2 : 0.24 } : { x: pad, y: i ? 0.13 : 0.14, w: i ? 1 - pad * 2 : 0.56, h: i ? 0.3 : 0.47 };
+    return concrete(tw, th, 11 + i * 97, lines, box);
+  };
+  const dibujarMuros = async () => { const m = medidas(); for (let i = 0; i < panels.length; i++) { const c = muro(i, m); muros.set([i, m.n, m.tw].join(), c); listo(0.55 + 0.08 * (i + 1)); await respiro(); } };
 
   function layout() {
     const nw = stage.clientWidth, nh = stage.clientHeight;
@@ -298,12 +312,9 @@ async function start() {
     if (key !== builtFor) {
       builtFor = key;
       wall.children.filter((m) => m !== portrait).forEach((m) => { m.material.map.dispose(); m.material.dispose(); m.geometry.dispose(); wall.remove(m); });
-      const th = narrow ? 1400 : 1280, tw = Math.round(th * wallW / wallH);
-      const pad = narrow ? 0.085 : 0.075;
+      const m0 = medidas();
       panels.forEach((_, i) => {
-        const lines = (narrow ? names.tall : names.wide)[i];
-        const box = narrow ? { x: pad, y: 0.105, w: 1 - pad * 2, h: i ? 0.2 : 0.24 } : { x: pad, y: i ? 0.13 : 0.14, w: i ? 1 - pad * 2 : 0.56, h: i ? 0.3 : 0.47 };
-        const t = new CanvasTexture(concrete(tw, th, 11 + i * 97, lines, box)); t.colorSpace = SRGBColorSpace; t.anisotropy = 4;
+        const t = new CanvasTexture(muro(i, m0)); t.colorSpace = SRGBColorSpace; t.anisotropy = 4;
         const m = new Mesh(new PlaneGeometry(wallW, wallH), std('#ffffff', 0.96, { map: t, bumpMap: t, bumpScale: 3 })); m.receiveShadow = true; m.position.set(0, -i * wallH, 0); wall.add(m);
       });
     }
@@ -356,7 +367,7 @@ async function start() {
     renderer.render(scene, camera);
   }
 
-  new ResizeObserver(layout).observe(stage); layout();
+  await dibujarMuros(); layout(); new ResizeObserver(layout).observe(stage);
   scene.updateMatrixWorld(true); serve(0);
   const onScroll = () => {
     dirty = true; const p = progress(), i = Math.max(0, Math.round(p) - 1);
@@ -370,8 +381,22 @@ async function start() {
   if (quiet.matches) document.getElementById('rayo').hidden = true;
   canvas.addEventListener('webglcontextlost', () => document.documentElement.classList.remove('gl'));
   document.documentElement.classList.add('gl');
-  onScroll(); frame(); setTimeout(() => strike(true), 900);
+  onScroll(); dirty = true; frame(); await respiro(); await respiro();
+  if (document.getElementById('carga')) carga.fin = () => strike(true); else setTimeout(() => strike(true), 300);
+  listo(1);
   window.__strike = strike;
 }
 
-start().catch((e) => { console.warn('Sin escena 3D:', e.message); document.documentElement.classList.remove('gl'); });
+/* ---------- Collage: se arma al llegar, y el rayo lo pasa a color ---------- */
+const collage = document.querySelector('.collage');
+if (collage) {
+  const ver = new IntersectionObserver(([e]) => { if (e.isIntersecting) { collage.classList.add('armado'); ver.disconnect(); } }, { threshold: 0.22 });
+  ver.observe(collage);
+  let apagar;
+  document.getElementById('luz').addEventListener('click', () => {
+    clearTimeout(apagar); collage.classList.remove('luz'); void collage.offsetWidth; collage.classList.add('luz');
+    apagar = setTimeout(() => collage.classList.remove('luz'), 3600);
+  });
+}
+
+start().catch((e) => { listo(1); console.warn('Sin escena 3D:', e.message); document.documentElement.classList.remove('gl'); });

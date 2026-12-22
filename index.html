@@ -10,13 +10,37 @@
 <meta property="og:description" content="En frasco chico viene el veneno.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://luisedgardoherrerab-ux.github.io/sebas-ruiz-diaz/">
-<meta property="og:image" content="https://luisedgardoherrerab-ux.github.io/sebas-ruiz-diaz/assets/portada-3.jpg">
+<meta property="og:image" content="https://luisedgardoherrerab-ux.github.io/sebas-ruiz-diaz/assets/portada-4.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23292A27'/%3E%3Cpath d='M19 3 8 18h7l-3 11 12-16h-7z' fill='%23C9C2B1'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/sauce-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/estilo.css?v=3">
+<link rel="stylesheet" href="assets/estilo.css?v=4">
+<script>document.documentElement.classList.add('js','cargando')</script>
 </head>
 <body>
+<div class="carga" id="carga" role="status" aria-label="Cargando">
+  <div class="carga-caja" aria-hidden="true">
+    <p class="carga-nombre"><span>Sebastián<br>Ruiz Díaz</span><span class="lleno">Sebastián<br>Ruiz Díaz</span></p>
+    <div class="carga-barra"><svg class="copa" viewBox="0 0 44 92"><defs><clipPath id="cuenco"><path d="M7 4c-1 22 3 36 15 38C34 40 38 26 37 4z"/></clipPath></defs><g clip-path="url(#cuenco)"><rect class="trago" x="0" y="8" width="44" height="40"/></g><path d="M7 4c-1 22 3 36 15 38C34 40 38 26 37 4zM22 42v46M8 90h28" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg><i></i></div>
+  </div>
+</div>
+<script>
+(function(){
+  var h=document.documentElement,el=document.getElementById('carga'),quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var visto=false;try{visto=sessionStorage.getItem('visto')==='1';sessionStorage.setItem('visto','1')}catch(e){}
+  var min=visto?800:2100,t0=performance.now(),p=0,c=window.__carga={meta:.12,fin:null};
+  var tope=setTimeout(function(){c.meta=1},9000);
+  function paso(t){
+    var a=Math.min(1,(t-t0)/min);a=a*a*(3-2*a);
+    p+=(Math.min(c.meta,a)-p)*.16;if(c.meta===1&&a===1&&p>.992)p=1;
+    el.style.setProperty('--p',p.toFixed(4));
+    if(p<1)return requestAnimationFrame(paso);
+    clearTimeout(tope);
+    setTimeout(function(){el.classList.add(quiet?'calma':'rayo');h.classList.remove('cargando');if(c.fin)c.fin();setTimeout(function(){el.remove()},900)},quiet?0:140);
+  }
+  requestAnimationFrame(paso);
+})();
+</script>
 <a class="saltar" href="#cocteles">Ir a los cócteles</a>
 <header class="tapa">
   <a class="marca" href="#inicio">Sebas Ruiz Díaz</a>
@@ -123,7 +147,7 @@
 </div>
 
 <section class="historia" id="sebas">
-  <figure class="foto retrato"><div tabindex="0" aria-label="Ver la foto a color"><img src="assets/barra.webp" alt="Sebastián sirve una medida sobre una copa con hielo, detrás de la barra" width="1600" height="2166" loading="lazy"><img class="color" src="assets/barra-color.webp" alt="" aria-hidden="true" width="1600" height="2166" loading="lazy"></div></figure>
+  <figure class="foto retrato"><div tabindex="0" aria-label="Ver la foto a color"><img src="assets/retrato.webp" alt="Sebastián, de camisa blanca, se acomoda los anteojos redondos con una botella en la mano" width="1600" height="1928" loading="lazy"><img class="color" src="assets/retrato-color.webp" alt="" aria-hidden="true" width="1600" height="1928" loading="lazy"></div></figure>
   <div class="relato">
     <blockquote><p>Sin fundamentos, no es (R)evolución… es un capricho.</p></blockquote>
     <p class="arranque">La noche antes de la final entrenó hasta las cinco de la mañana.</p>
@@ -150,11 +174,11 @@
 <section class="fotos" id="fotos">
   <div class="collage">
     <h2>Detrás de la barra</h2>
-    <i class="plano oxido"></i><i class="plano musgo"></i><i class="plano caliza"></i>
-    <figure class="foto c1"><div tabindex="0" aria-label="Ver la foto a color"><img src="assets/garnish.webp" alt="Sebastián termina un cóctel con menta, usando pinzas" width="760" height="1013" loading="lazy"><img class="color" src="assets/garnish-color.webp" alt="" aria-hidden="true" width="760" height="1013" loading="lazy"></div></figure>
+    <i class="plano oxido"></i><i class="plano musgo"></i><button class="plano caliza" id="luz" type="button"><svg viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 8 56h20L20 98 52 40H31z"/></svg><span>Tirar un rayo</span></button>
+    <figure class="foto c1"><div tabindex="0" aria-label="Ver la foto a color"><img src="assets/coctelera.webp" alt="Mano de Sebastián sobre una coctelera de acero" width="760" height="1013" loading="lazy"><img class="color" src="assets/coctelera-color.webp" alt="" aria-hidden="true" width="760" height="1013" loading="lazy"></div></figure>
     <figure class="foto c2"><div tabindex="0" aria-label="Ver la foto a color"><img src="assets/corte.webp" alt="Sebastián recortado, sirviendo tónica en una copa" width="900" height="876" loading="lazy"><img class="color" src="assets/corte-color.webp" alt="" aria-hidden="true" width="900" height="876" loading="lazy"></div></figure>
-    <figure class="foto c3"><div tabindex="0" aria-label="Ver la foto a color"><img src="assets/espalda.webp" alt="Sebastián de espaldas en la barra" width="760" height="976" loading="lazy"><img class="color" src="assets/espalda-color.webp" alt="" aria-hidden="true" width="760" height="976" loading="lazy"></div></figure>
-    <figure class="foto c4"><div tabindex="0" aria-label="Ver la foto a color"><img src="assets/botellas.webp" alt="Estantes con botellas iluminadas" width="900" height="600" loading="lazy"><img class="color" src="assets/botellas-color.webp" alt="" aria-hidden="true" width="900" height="600" loading="lazy"></div></figure>
+    <figure class="foto c3"><div tabindex="0" aria-label="Ver la foto a color"><img src="assets/lentes.webp" alt="Primer plano de Sebastián con anteojos redondos" width="760" height="1013" loading="lazy"><img class="color" src="assets/lentes-color.webp" alt="" aria-hidden="true" width="760" height="1013" loading="lazy"></div></figure>
+    <figure class="foto c4"><div tabindex="0" aria-label="Ver la foto a color"><img src="assets/margarita.webp" alt="Una margarita con un gran cubo de hielo, sobre una hoja verde" width="900" height="600" loading="lazy"><img class="color" src="assets/margarita-color.webp" alt="" aria-hidden="true" width="900" height="600" loading="lazy"></div></figure>
     <figure class="foto c5"><div tabindex="0" aria-label="Ver la foto a color"><img src="assets/manos.webp" alt="Manos con anillos sostienen un Negroni y una botella de Campari" width="720" height="720" loading="lazy"><img class="color" src="assets/manos-color.webp" alt="" aria-hidden="true" width="720" height="720" loading="lazy"></div></figure>
     <figure class="foto c6"><div tabindex="0" aria-label="Ver la foto a color"><img src="assets/sillon.webp" alt="Sebastián en un sillón de cuero, con una botella de Campari y un Negroni" width="760" height="1013" loading="lazy"><img class="color" src="assets/sillon-color.webp" alt="" aria-hidden="true" width="760" height="1013" loading="lazy"></div></figure>
   </div>
@@ -172,9 +196,9 @@
 
 <footer>
   <p>Beber con moderación. Prohibida su venta a menores de 18 años.</p>
-  <p>Fotos de Campari: <a href="https://www.instagram.com/not_so_pablo_/">@not_so_pablo_</a></p>
+  <p>Fotos: <a href="https://www.instagram.com/not_so_pablo_/">@not_so_pablo_</a> y <a href="https://www.instagram.com/juancafotoph/">@juancafotoph</a></p>
   <p>Web de <a href="https://casingvisuals.com">Casing Visuals</a></p>
 </footer>
-<script type="module" src="assets/app.js?v=3"></script>
+<script type="module" src="assets/app.js?v=4"></script>
 </body>
 </html>
