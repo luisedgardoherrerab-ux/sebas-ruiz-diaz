@@ -5,7 +5,7 @@ import {
   DirectionalLight, HemisphereLight, PointLight, PMREMGenerator, ACESFilmicToneMapping, PCFShadowMap,
   CustomBlending, OneFactor, OneMinusSrcAlphaFactor, DoubleSide, RepeatWrapping, TextureLoader, MeshDepthMaterial, RGBADepthPacking,
 } from 'three';
-import { mirada, vidaEnFotos } from './brindis.js';
+import { mirada, vidaEnFotos, hielo } from './brindis.js';
 
 const quiet = matchMedia('(prefers-reduced-motion: reduce)');
 const stage = document.getElementById('escena');
@@ -194,14 +194,8 @@ function estudio(renderer, scene) {
   const pm = new PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0.02).texture; scene.environmentIntensity = 0.32;
 }
 
-/* Cerco: la marca húmeda que deja cada copa en el bloque */
+// qué tragos ya vio el visitante: con el último se brinda al final
 const visitados = new Set();
-function cercoTex() {
-  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), r = rng(51);
-  for (let i = 0; i < 520; i++) { const a = (i / 520) * Math.PI * 2, w = 5 + 4 * Math.sin(a * 2 + 1) + 3 * Math.sin(a * 5), R = 104 + 2.5 * Math.sin(a * 3); g.fillStyle = `rgba(255,255,255,${0.1 + 0.14 * r()})`; g.beginPath(); g.arc(128 + Math.cos(a) * R, 128 + Math.sin(a) * R, Math.max(1.5, w * (0.6 + r() * 0.5)), 0, 7); g.fill(); }
-  for (let i = 0; i < 9; i++) { const a = r() * 7, R = 100 + r() * 24; g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.arc(128 + Math.cos(a) * R, 128 + Math.sin(a) * R, 1 + r() * 4, 0, 7); g.fill(); }
-  const t = new CanvasTexture(c); return t;
-}
 
 /* ---------- Rayo ---------- */
 const boltMat = new ShaderMaterial({
@@ -273,8 +267,6 @@ async function start() {
   const plinth = new Mesh(new BoxGeometry(1.75, 6, 1.5), std('#c3baa9', 0.95, { map: blockTex, bumpMap: blockTex, bumpScale: 2 })); plinth.castShadow = plinth.receiveShadow = true;
   const bar = new Group(); bar.add(plinth); plinth.position.y = -3; scene.add(bar);
   const drinks = makeDrinks(); drinks.forEach((d, i) => { d.visible = i === 0; bar.add(d); });
-  const cercoT = cercoTex();
-  const cercos = ['#e6d59a', '#c4200d', '#e0562c', '#6d1240'].map((c, i) => { const m = new Mesh(new PlaneGeometry(1.0, 1.0), std(c, 0.35, { map: cercoT, transparent: true, depthWrite: false, opacity: 0 })); m.rotation.x = -Math.PI / 2; m.rotation.z = i * 1.7; m.position.set([-0.36, 0.3, -0.12, 0.42][i], 0.004 + i * 0.001, [0.26, 0.3, 0.34, 0.06][i]); m.renderOrder = 1; bar.add(m); return m; });
   const bolt = new Mesh(new BufferGeometry(), boltMat); bolt.visible = false; bolt.renderOrder = 9; bolt.frustumCulled = false; scene.add(bolt);
 
   const wall = new Group(); scene.add(wall);
@@ -323,7 +315,7 @@ async function start() {
     spot.hero.set(narrow ? visW * 0.27 : visW * 0.405, narrow ? -0.98 : -1.32, narrow ? 0.3 : 0.4); spot.hs = narrow ? 0.62 : 1.08;
     const ph = narrow ? Math.min(wallH * 0.66, (wallH * camera.aspect * 1.02) / 0.75) : wallH * 0.985, pw = ph * 0.75;
     portrait.scale.set(pw, ph, 1);
-    portrait.position.set((wallH * camera.aspect) / 2 - pw / 2 + wallH * 0.02, narrow ? wallH * (0.5 - 0.235) - ph / 2 : -wallH / 2 + ph / 2, 0.16);
+    portrait.position.set((wallH * camera.aspect) / 2 - pw / 2 + wallH * 0.05, narrow ? wallH * (0.5 - 0.235) - ph / 2 : -wallH / 2 + ph / 2, 0.16); spot.px = portrait.position.x; spot.py = portrait.position.y;
     blocker.position.set(narrow ? 1.6 : 0.4, narrow ? -1.0 : -1.75, 1.6); blocker.rotation.z = narrow ? 0.6 : 0.5;
     const key = narrow + (camera.aspect).toFixed(2);
     if (key !== builtFor) {
@@ -347,7 +339,7 @@ async function start() {
     return tops.length - 1;
   }
   function serve(i) {
-    if (i !== current) { visitados.add(current); cercos[current].userData.meta = 0.85; }
+    if (i !== current) visitados.add(current);
     visitados.delete(i); visitados.add(i); current = i; drinks.forEach((d, k) => { d.visible = k === i; }); dirty = true;
   }
   function strike(force) {
@@ -369,7 +361,6 @@ async function start() {
     dirty = false;
     // un solo destello que se apaga, sin parpadeo repetido
     const k = age < 0.75 ? Math.exp(-age * 6.5) : 0;
-    let seca = false; cercos.forEach((m) => { const f = m.userData.meta || 0; if (Math.abs(f - m.material.opacity) > 0.01) { m.material.opacity += (f - m.material.opacity) * 0.05; seca = true; } });
     boltMat.uniforms.k.value = age < 0.5 ? Math.exp(-age * 5.5) * 1.5 : 0; bolt.visible = age < 0.5;
     flash.intensity = k * 46;
     // la barra queda a oscuras un instante y el rayo es la única luz
@@ -382,9 +373,9 @@ async function start() {
     const p = progress(), e = Math.min(1, p), q = e * e * (3 - 2 * e);
     bar.position.lerpVectors(spot.hero, spot.rest, q); bar.scale.setScalar(spot.hs + (spot.rs - spot.hs) * q); portrait.visible = p < 1;
     wall.position.set(0, wallBaseY + p * wallH, WALL_Z);
-    face.off.value.set(cx * 0.085, -cy * 0.05); portrait.rotation.y = cx * 0.1; portrait.rotation.x = cy * 0.04;
+    face.off.value.set(cx * 0.014, -cy * 0.008); portrait.position.x = spot.px - cx * 0.13; portrait.position.y = spot.py - Math.max(0, cy) * 0.05;
     camera.position.x = cx * 0.16; camera.position.y = CAM_Y - cy * 0.06;
-    renderer.render(scene, camera); if (seca) dirty = true;
+    renderer.render(scene, camera);
   }
 
   await dibujarMuros(); layout(); new ResizeObserver(layout).observe(stage);
@@ -416,11 +407,40 @@ if (collage) {
   new IntersectionObserver(([e]) => { cerca = e.isIntersecting; }).observe(collage);
   const capas = () => { requestAnimationFrame(capas); if (!cerca || quiet.matches) return; const dx = mirada.x - gx, dy = mirada.y - gy; if (Math.abs(dx) + Math.abs(dy) < 0.001) return; gx += dx * 0.07; gy += dy * 0.07; collage.style.setProperty('--mx', gx.toFixed(4)); collage.style.setProperty('--my', gy.toFixed(4)); };
   capas();
-  let apagar;
-  document.getElementById('luz').addEventListener('click', () => {
-    clearTimeout(apagar); collage.classList.remove('luz'); void collage.offsetWidth; collage.classList.add('luz');
-    apagar = setTimeout(() => collage.classList.remove('luz'), 3600);
-  });
+  /* Batir: el collage se sacude como una coctelera y sale otra mezcla */
+  const FOTOS = [ // nombre, encuadre en vertical, encuadre en horizontal, si aparece él, descripción
+    ['coctelera', '50% 40%', '50% 48%', 0, 'Mano de Sebastián sobre una coctelera de acero'], ['lentes', '40% 30%', '40% 36%', 1, 'Primer plano de Sebastián con anteojos redondos'],
+    ['colado', '70% 50%', '50% 50%', 0, 'El cóctel cae por un colador fino sobre el vaso'], ['margarita', '62% 50%', '50% 30%', 0, 'Una margarita con un gran cubo de hielo, sobre una hoja verde'],
+    ['sillon', '50% 8%', '50% 17%', 1, 'Sebastián en un sillón de cuero, con una botella de Campari y un Negroni'], ['sal', '50% 50%', '50% 40%', 0, 'Una pinza apoya un cubo de hielo en un vaso con sal'],
+    ['vaso', '45% 60%', '50% 62%', 0, 'Un vaso con sal en el borde, con Sebastián detrás'], ['gota', '55% 60%', '50% 72%', 0, 'Una gota dorada cae de una pipeta'],
+    ['previa', '50% 20%', '50% 24%', 1, 'Sebastián con campera de cuero y auriculares al cuello'],
+  ];
+  const casillas = ['c1', 'c3', 'c4', 'c5', 'c6'].map((c) => collage.querySelector('.' + c));
+  let puestas = [0, 1, 2, 3, 4], batiendo = false;
+  const mezclar = () => {
+    for (let intento = 0; intento < 200; intento++) {
+      const m = FOTOS.map((_, i) => i).sort(() => Math.random() - 0.5).slice(0, 5);
+      const el = m.filter((i) => FOTOS[i][3]).length;
+      if (m.every((f, k) => f !== puestas[k]) && el >= 1 && el <= 2 && m.filter((f) => !puestas.includes(f)).length >= 2) return m;
+    }
+    return puestas;
+  };
+  const poner = (m) => {
+    puestas = m; m.forEach((f, k) => {
+      const [n, v, h, , alt] = FOTOS[f], [a, b] = casillas[k].querySelectorAll('img'), caja = casillas[k].getBoundingClientRect(), pos = caja.width > caja.height * 1.1 ? h : v;
+      a.src = `assets/${n}.webp`; a.alt = alt; b.src = `assets/${n}-color.webp`; a.style.objectPosition = b.style.objectPosition = pos;
+    });
+  };
+  const batir = async () => {
+    if (batiendo) return; batiendo = true; const m = mezclar();
+    await Promise.race([Promise.all(m.flatMap((f) => ['', '-color'].map((x) => { const im = new Image(); im.src = `assets/${FOTOS[f][0]}${x}.webp`; return im.decode().catch(() => {}); }))), new Promise((ok) => setTimeout(ok, 1500))]);
+    if (quiet.matches) { poner(m); batiendo = false; return; }
+    hielo(); collage.classList.add('batiendo');
+    setTimeout(() => poner(m), 560); setTimeout(() => { collage.classList.remove('batiendo'); batiendo = false; }, 1150);
+  };
+  document.getElementById('batir').addEventListener('click', batir);
+  // en Android también se bate sacudiendo el teléfono
+  addEventListener('devicemotion', (e) => { const a = e.acceleration; if (cerca && a && Math.hypot(a.x || 0, a.y || 0, a.z || 0) > 19) batir(); }, { passive: true });
 }
 
 document.querySelectorAll('.panel details').forEach((d, i) => d.addEventListener('toggle', () => { if (d.open) visitados.receta = i; }));

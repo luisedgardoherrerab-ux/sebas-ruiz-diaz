@@ -22,7 +22,7 @@ if (!quiet.matches) {
 class Retrato {
   constructor(fig, { nombre, pos, amp, foco }) {
     this.fig = fig; this.caja = fig.querySelector('div'); this.pos = pos; this.amp = amp; this.foco = foco; this.nombre = nombre;
-    this.x = this.y = 0; this.color = 0; this.colorMeta = 0; this.sucio = true; this.visible = false; this.zoom = 1.05;
+    this.x = this.y = 0; this.color = 0; this.colorMeta = 0; this.sucio = true; this.visible = false; this.zoom = 1.045;
   }
   async abrir() {
     const L = new TextureLoader(), b = `assets/${this.nombre}`;
@@ -55,18 +55,21 @@ class Retrato {
     this.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); this.r.setSize(w, h, false);
     const va = w / h, fx = Math.min(1, va / this.ia), fy = Math.min(1, this.ia / va), k = this.zoom;
     const izq = (1 - fx) * this.pos[0], arr = (1 - fy) * this.pos[1];
-    const sx = fx / k, sy = fy / k; this.izq = izq + (fx - sx) / 2; this.arr = arr + (fy - sy) / 2; this.sx = sx; this.sy = sy;
+    const sx = fx / k, sy = fy / k; this.izq = izq + (fx - sx) / 2; this.arr = arr + (fy - sy) / 2; this.sx = sx; this.sy = sy; this.margen = (fx - sx) / 2; this.margenY = (fy - sy) / 2;
     this.u.s0.value.set(this.izq, 1 - this.arr - sy); this.u.s1.value.set(sx, sy);
     this.u.som.value = this.brinda && innerWidth > 820 ? 1 : 0;
     this.sucio = true; this.alMedir?.();
   }
   // de un punto de la foto (origen arriba a la izquierda) a píxeles del cuadro
-  enPantalla(s, t, prof) { const o = this.u.off.value, d = prof - this.foco; return [((s - o.x * d - this.izq) / this.sx) * this.w, ((t + o.y * d - this.arr) / this.sy) * this.h]; }
+  enPantalla(s, t, prof) { const o = this.u.off.value, d = prof - this.foco, i = this.u.s0.value; return [((s - o.x * d - i.x) / this.sx) * this.w, ((t + o.y * d - (1 - i.y - this.sy)) / this.sy) * this.h]; }
   cuadro(t) {
     this.x += (mirada.x - this.x) * 0.08; this.y += (mirada.y - this.y) * 0.08; this.color += (this.colorMeta - this.color) * (this.colorMeta ? 0.16 : 0.07);
     const mueve = Math.abs(mirada.x - this.x) + Math.abs(mirada.y - this.y) > 0.001 || Math.abs(this.colorMeta - this.color) > 0.004;
     const extra = this.antes?.(t); if (!mueve && !extra && !this.sucio) return; this.sucio = false;
-    this.u.off.value.set(this.x * this.amp * 2, -this.y * this.amp * 1.3); this.u.col.value = this.color;
+    this.u.off.value.set(this.x * this.amp * 2, -this.y * this.amp * 1.3);
+    // la foto se corre entera, como mirando por una ventana; la profundidad solo acompaña
+    const mx = (this.margen * 0.9) * this.x * 2, my = this.margenY * 0.9 * this.y * 2;
+    this.u.s0.value.set(this.izq + mx, 1 - this.arr - my - this.sy); this.u.col.value = this.color;
     this.r.clear(); this.r.render(this.fondo, this.cam2); this.despues?.();
   }
 }
@@ -84,6 +87,19 @@ function chin(tono) {
   } catch (e) { /* sin sonido */ }
 }
 
+/* Hielo en la coctelera: golpes cortos de ruido agudo */
+export function hielo() {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume();
+    const n = audio.sampleRate, b = audio.createBuffer(1, n * 0.06, n), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+    const t0 = audio.currentTime + 0.02;
+    for (let k = 0; k < 8; k++) for (let j = 0; j < 3; j++) {
+      const s = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.value = 2600 + Math.random() * 3800; f.Q.value = 5;
+      g.gain.value = (0.16 + Math.random() * 0.14) * (k % 2 ? 0.7 : 1); s.connect(f); f.connect(g); g.connect(audio.destination); s.start(t0 + k * 0.118 + j * 0.016 + Math.random() * 0.012);
+    }
+  } catch (e) { /* sin sonido */ }
+}
+
 const TRAGOS = [
   { id: 'ecos', color: '#d9c88f', tono: 2350, y: 1.36, r: 0.345, k: 1, prox: 'La próxima, un Ecos en la barra.' },
   { id: 'irreverente', color: '#d0240f', tono: 2480, y: 1.36, r: 0.345, k: 1, prox: 'La próxima, un Irreverente. Sin pedir permiso.' },
@@ -95,11 +111,11 @@ export async function vidaEnFotos({ makeDrinks, estudio, visitados }) {
   const cerca = (el, f) => new Promise((ok) => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); ok(f()); } }, { rootMargin: '900px 0px' }); o.observe(el); });
 
   const f1 = document.querySelector('.foto.retrato');
-  if (f1) cerca(f1, () => new Retrato(f1, { nombre: 'retrato', pos: [0.5, 0.5], amp: 0.044, foco: 0.35 }).abrir()).catch(() => {});
+  if (f1) cerca(f1, () => new Retrato(f1, { nombre: 'retrato', pos: [0.5, 0.5], amp: 0.007, foco: 0.35 }).abrir()).catch(() => {});
 
   const f2 = document.querySelector('.foto.cierre'); if (!f2) return;
   await cerca(f2, async () => {
-    const R = new Retrato(f2, { nombre: 'cierre', pos: [0.35, 0.3], amp: 0.03, foco: 0.4 }); R.brinda = true;
+    const R = new Retrato(f2, { nombre: 'cierre', pos: [0.35, 0.3], amp: 0.006, foco: 0.4 }); R.brinda = true;
     const esc = new Scene(), cam = new PerspectiveCamera(30, 1, 0.1, 40); cam.position.z = 7.5;
     const mano = new Group(); esc.add(mano); let copas = [], elegido = 0, ppu = 1;
     const texto = document.getElementById('brindis-texto'), prox = document.getElementById('brindis-prox'), boton = document.getElementById('brindar'), marcas = [...document.querySelectorAll('.cerco')];

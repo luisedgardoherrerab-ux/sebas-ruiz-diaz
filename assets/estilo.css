@@ -121,16 +121,17 @@ details p{font-size:.9375rem}
 .musgo{background:var(--musgo);grid-area:1/10/5/13}
 .luz-boton{grid-area:1/10/2/13;z-index:2;border:0;padding:0;background:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;font:600 1.1875rem/1.15 var(--sans)}
 .luz-boton svg{height:34px;width:auto;fill:currentColor;transition:transform .25s}
-.luz-boton:hover svg{transform:translateY(3px) scale(1.12)}
+.luz-boton:hover svg{transform:rotate(-14deg)}
 .collage :focus-visible{outline-color:var(--hueso);z-index:2}
-.collage.luz .color{opacity:1;transition-duration:.08s}
-.collage.luz .c2 img:first-child{opacity:0}
-.collage.luz{animation:destello .7s ease-out}
-@keyframes destello{0%{filter:brightness(2.1) contrast(.9)}100%{filter:none}}
+/* batir: sacudón de coctelera, con las fotos rígidas */
+.collage.batiendo .foto,.collage.batiendo .luz-boton svg{animation:batir .236s ease-in-out infinite alternate}
+.collage.batiendo .foto div{filter:blur(1.5px)}
+.collage.batiendo .c1{--s:-26px;--g:-1.5deg}.collage.batiendo .c2{--s:-20px;--g:1.4deg}.collage.batiendo .c3{--s:28px;--g:2deg}
+.collage.batiendo .c4{--s:24px;--g:-2deg}.collage.batiendo .c5{--s:-24px;--g:1.5deg}.collage.batiendo .c6{--s:-30px;--g:-2.5deg}
+@keyframes batir{from{transform:none}to{transform:translateY(var(--s,-8px)) rotate(var(--g,-14deg))}}
 .collage{--mx:0;--my:0}
 .collage>*{translate:calc(var(--mx)*var(--k,0)*1px) calc(var(--my)*var(--k,0)*1px)}
-.c2 img{transform:skewX(calc(var(--mx)*7deg));transform-origin:50% 100%}
-.musgo{--k:18}.c3{--k:-12}.c6{--k:14}.luz-boton{--k:18}
+.musgo{--k:18}.c3{--k:-10}.c6{--k:14}.luz-boton{--k:18}
 /* el collage se arma: primero los planos, después las fotos */
 @media (prefers-reduced-motion:no-preference){
   .js .collage .plano,.js .collage .foto{transition:clip-path .8s cubic-bezier(.7,0,.15,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
