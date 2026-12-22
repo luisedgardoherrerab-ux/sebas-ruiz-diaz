@@ -5,6 +5,7 @@ Web de Sebastián Ruiz Díaz, bartender en Buenos Aires. Sitio estático, public
 - `index.html`: todos los textos
 - `assets/estilo.css`: colores, tipografías y diseño
 - `src/main.js`: escena 3D (pared, vasos y rayo), hecha con three.js
+- `src/brindis.js`: fotos con profundidad y el brindis del final
 - `assets/app.js`: versión compilada de `src/main.js`
 
 Los textos y estilos se editan directo. Si cambiás `src/main.js`, compilalo de nuevo:

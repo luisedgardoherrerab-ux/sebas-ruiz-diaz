@@ -5,6 +5,7 @@ import {
   DirectionalLight, HemisphereLight, PointLight, PMREMGenerator, ACESFilmicToneMapping, PCFShadowMap,
   CustomBlending, OneFactor, OneMinusSrcAlphaFactor, DoubleSide, RepeatWrapping, TextureLoader, MeshDepthMaterial, RGBADepthPacking,
 } from 'three';
+import { mirada, vidaEnFotos } from './brindis.js';
 
 const quiet = matchMedia('(prefers-reduced-motion: reduce)');
 const stage = document.getElementById('escena');
@@ -185,6 +186,23 @@ function makeDrinks() {
   return drinks;
 }
 
+/* luces de estudio para los reflejos del vidrio */
+function estudio(renderer, scene) {
+  const env = new Scene(); env.background = new Color('#0c0b0a');
+  const soft = (x, y, z, w, h, c, i) => { const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: new Color(c).multiplyScalar(i), side: DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+  soft(-5, 2, 2, 1.6, 7, '#ffe2b4', 9); soft(5, 1, 1, 0.7, 7, '#dfe6ff', 5); soft(0, 6, 0, 5, 1.6, '#fff', 2.5); soft(2, 1, 6, 1, 3, '#fff', 0.7);
+  const pm = new PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0.02).texture; scene.environmentIntensity = 0.32;
+}
+
+/* Cerco: la marca húmeda que deja cada copa en el bloque */
+const visitados = new Set();
+function cercoTex() {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), r = rng(51);
+  for (let i = 0; i < 520; i++) { const a = (i / 520) * Math.PI * 2, w = 5 + 4 * Math.sin(a * 2 + 1) + 3 * Math.sin(a * 5), R = 104 + 2.5 * Math.sin(a * 3); g.fillStyle = `rgba(255,255,255,${0.1 + 0.14 * r()})`; g.beginPath(); g.arc(128 + Math.cos(a) * R, 128 + Math.sin(a) * R, Math.max(1.5, w * (0.6 + r() * 0.5)), 0, 7); g.fill(); }
+  for (let i = 0; i < 9; i++) { const a = r() * 7, R = 100 + r() * 24; g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.arc(128 + Math.cos(a) * R, 128 + Math.sin(a) * R, 1 + r() * 4, 0, 7); g.fill(); }
+  const t = new CanvasTexture(c); return t;
+}
+
 /* ---------- Rayo ---------- */
 const boltMat = new ShaderMaterial({
   transparent: true, depthWrite: false, premultipliedAlpha: true, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor, side: DoubleSide,
@@ -241,11 +259,7 @@ async function start() {
   const scene = new Scene(); scene.background = new Color('#1c1c1a');
   const camera = new PerspectiveCamera(30, 1, 0.1, 40); const CAM_Y = 1.35, CAM_Z = 7.5, WALL_Z = -1.15;
 
-  // luces de estudio para los reflejos del vidrio
-  const env = new Scene(); env.background = new Color('#0c0b0a');
-  const soft = (x, y, z, w, h, c, i) => { const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: new Color(c).multiplyScalar(i), side: DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
-  soft(-5, 2, 2, 1.6, 7, '#ffe2b4', 9); soft(5, 1, 1, 0.7, 7, '#dfe6ff', 5); soft(0, 6, 0, 5, 1.6, '#fff', 2.5); soft(2, 1, 6, 1, 3, '#fff', 0.7);
-  const pm = new PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0.02).texture; scene.environmentIntensity = 0.32;
+  estudio(renderer, scene);
 
   const sky = new HemisphereLight('#aeb9c2', '#3a332a', 0.62); scene.add(sky);
   const sun = new DirectionalLight('#ffd9ac', 5.2); sun.position.set(-4.2, 5.2, 5.6); sun.castShadow = true;
@@ -259,17 +273,20 @@ async function start() {
   const plinth = new Mesh(new BoxGeometry(1.75, 6, 1.5), std('#c3baa9', 0.95, { map: blockTex, bumpMap: blockTex, bumpScale: 2 })); plinth.castShadow = plinth.receiveShadow = true;
   const bar = new Group(); bar.add(plinth); plinth.position.y = -3; scene.add(bar);
   const drinks = makeDrinks(); drinks.forEach((d, i) => { d.visible = i === 0; bar.add(d); });
+  const cercoT = cercoTex();
+  const cercos = ['#e6d59a', '#c4200d', '#e0562c', '#6d1240'].map((c, i) => { const m = new Mesh(new PlaneGeometry(1.0, 1.0), std(c, 0.35, { map: cercoT, transparent: true, depthWrite: false, opacity: 0 })); m.rotation.x = -Math.PI / 2; m.rotation.z = i * 1.7; m.position.set([-0.36, 0.3, -0.12, 0.42][i], 0.004 + i * 0.001, [0.26, 0.3, 0.34, 0.06][i]); m.renderOrder = 1; bar.add(m); return m; });
   const bolt = new Mesh(new BufferGeometry(), boltMat); bolt.visible = false; bolt.renderOrder = 9; bolt.frustumCulled = false; scene.add(bolt);
 
   const wall = new Group(); scene.add(wall);
   // Sebas recortado delante de la pared: silueta en reposo, foto cuando cae el rayo
   const tex = await new TextureLoader().loadAsync('assets/sebas.webp'); listo(0.5); tex.colorSpace = SRGBColorSpace; tex.anisotropy = 4;
-  const REST = 0.2, face = { map: { value: tex }, show: { value: quiet.matches ? 1 : REST }, flash: { value: 0 }, ink: { value: new Color('#1b1b19') } };
+  const zTex = await new TextureLoader().loadAsync('assets/sebas-z.webp');
+  const REST = 0.2, face = { map: { value: tex }, z: { value: zTex }, off: { value: new Vector2() }, show: { value: quiet.matches ? 1 : REST }, flash: { value: 0 }, ink: { value: new Color('#1b1b19') } };
   const portrait = new Mesh(new PlaneGeometry(1, 1), new ShaderMaterial({
     transparent: true, uniforms: face,
     vertexShader: 'varying vec2 u; void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `varying vec2 u; uniform sampler2D map; uniform float show, flash; uniform vec3 ink;
-      void main(){ vec4 t = texture2D(map,u); if(t.a<.02) discard;
+    fragmentShader: `varying vec2 u; uniform sampler2D map, z; uniform vec2 off; uniform float show, flash; uniform vec3 ink;
+      void main(){ float d = texture2D(z,u).r; vec2 p = u + off*(d-.45); d = texture2D(z,p).r; p = u + off*(d-.45); vec4 t = texture2D(map, clamp(p,0.,1.)); if(t.a<.02) discard;
         gl_FragColor = vec4(mix(ink, t.rgb*(1.+flash*.5) + flash*vec3(.03,.035,.06), show), t.a);
         #include <colorspace_fragment>
       }`,
@@ -330,7 +347,8 @@ async function start() {
     return tops.length - 1;
   }
   function serve(i) {
-    current = i; drinks.forEach((d, k) => { d.visible = k === i; }); dirty = true;
+    if (i !== current) { visitados.add(current); cercos[current].userData.meta = 0.85; }
+    visitados.delete(i); visitados.add(i); current = i; drinks.forEach((d, k) => { d.visible = k === i; }); dirty = true;
   }
   function strike(force) {
     const t = now(); if (quiet.matches || t - strikeAt < 1.1) return false;
@@ -345,12 +363,13 @@ async function start() {
     requestAnimationFrame(frame);
     if (!visible) return;
     const t = now(), age = t - strikeAt;
-    cx += (mx - cx) * 0.07; cy += (my - cy) * 0.07;
+    mx = mirada.x; my = mirada.y; cx += (mx - cx) * 0.07; cy += (my - cy) * 0.07;
     const moving = Math.abs(mx - cx) + Math.abs(my - cy) > 0.002;
     if (!dirty && !moving && age > 5) return;
     dirty = false;
     // un solo destello que se apaga, sin parpadeo repetido
     const k = age < 0.75 ? Math.exp(-age * 6.5) : 0;
+    let seca = false; cercos.forEach((m) => { const f = m.userData.meta || 0; if (Math.abs(f - m.material.opacity) > 0.01) { m.material.opacity += (f - m.material.opacity) * 0.05; seca = true; } });
     boltMat.uniforms.k.value = age < 0.5 ? Math.exp(-age * 5.5) * 1.5 : 0; bolt.visible = age < 0.5;
     flash.intensity = k * 46;
     // la barra queda a oscuras un instante y el rayo es la única luz
@@ -363,8 +382,9 @@ async function start() {
     const p = progress(), e = Math.min(1, p), q = e * e * (3 - 2 * e);
     bar.position.lerpVectors(spot.hero, spot.rest, q); bar.scale.setScalar(spot.hs + (spot.rs - spot.hs) * q); portrait.visible = p < 1;
     wall.position.set(0, wallBaseY + p * wallH, WALL_Z);
+    face.off.value.set(cx * 0.085, -cy * 0.05); portrait.rotation.y = cx * 0.1; portrait.rotation.x = cy * 0.04;
     camera.position.x = cx * 0.16; camera.position.y = CAM_Y - cy * 0.06;
-    renderer.render(scene, camera);
+    renderer.render(scene, camera); if (seca) dirty = true;
   }
 
   await dibujarMuros(); layout(); new ResizeObserver(layout).observe(stage);
@@ -375,7 +395,6 @@ async function start() {
   };
   addEventListener('scroll', onScroll, { passive: true });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; dirty = true; }).observe(stage);
-  if (matchMedia('(hover: hover)').matches && !quiet.matches) addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
   document.getElementById('barra').addEventListener('click', (e) => { if (!e.target.closest('a,button,summary,[data-texto]')) strike(true); });
   document.getElementById('rayo').addEventListener('click', () => strike(true));
   if (quiet.matches) document.getElementById('rayo').hidden = true;
@@ -392,6 +411,11 @@ const collage = document.querySelector('.collage');
 if (collage) {
   const ver = new IntersectionObserver(([e]) => { if (e.isIntersecting) { collage.classList.add('armado'); ver.disconnect(); } }, { threshold: 0.22 });
   ver.observe(collage);
+  // cada capa del collage se corre distinto, y Seba se asoma
+  let gx = 0, gy = 0, cerca = false;
+  new IntersectionObserver(([e]) => { cerca = e.isIntersecting; }).observe(collage);
+  const capas = () => { requestAnimationFrame(capas); if (!cerca || quiet.matches) return; const dx = mirada.x - gx, dy = mirada.y - gy; if (Math.abs(dx) + Math.abs(dy) < 0.001) return; gx += dx * 0.07; gy += dy * 0.07; collage.style.setProperty('--mx', gx.toFixed(4)); collage.style.setProperty('--my', gy.toFixed(4)); };
+  capas();
   let apagar;
   document.getElementById('luz').addEventListener('click', () => {
     clearTimeout(apagar); collage.classList.remove('luz'); void collage.offsetWidth; collage.classList.add('luz');
@@ -399,4 +423,5 @@ if (collage) {
   });
 }
 
-start().catch((e) => { listo(1); console.warn('Sin escena 3D:', e.message); document.documentElement.classList.remove('gl'); });
+document.querySelectorAll('.panel details').forEach((d, i) => d.addEventListener('toggle', () => { if (d.open) visitados.receta = i; }));
+start().then(() => vidaEnFotos({ makeDrinks, estudio, visitados })).catch((e) => { listo(1); console.warn('Sin escena 3D:', e.message); document.documentElement.classList.remove('gl'); });

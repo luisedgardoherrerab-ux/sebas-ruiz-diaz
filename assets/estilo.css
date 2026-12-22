@@ -84,6 +84,9 @@ details p{font-size:.9375rem}
 .foto div:hover .color,.foto div:focus .color{opacity:1;transition-duration:.12s}
 .foto figcaption{font-size:.9375rem;margin-top:.7rem}
 
+.foto .vivo{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.con-vida .color{display:none}
+
 /* Historia */
 .historia{background:var(--niebla);color:var(--carbon);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .retrato{min-height:100%}
@@ -124,6 +127,10 @@ details p{font-size:.9375rem}
 .collage.luz .c2 img:first-child{opacity:0}
 .collage.luz{animation:destello .7s ease-out}
 @keyframes destello{0%{filter:brightness(2.1) contrast(.9)}100%{filter:none}}
+.collage{--mx:0;--my:0}
+.collage>*{translate:calc(var(--mx)*var(--k,0)*1px) calc(var(--my)*var(--k,0)*1px)}
+.c2{--k:-26;rotate:calc(var(--mx)*2.4deg);transform-origin:50% 100%}
+.musgo{--k:18}.c3{--k:-12}.c6{--k:14}.luz-boton{--k:18}
 /* el collage se arma: primero los planos, después las fotos */
 @media (prefers-reduced-motion:no-preference){
   .js .collage .plano,.js .collage .foto{transition:clip-path .8s cubic-bezier(.7,0,.15,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
@@ -165,6 +172,25 @@ details p{font-size:.9375rem}
 .contacto :focus-visible{outline-color:#fff}
 .cierre{height:min(88vh,60vw)}
 .cierre img{object-position:35% 30%}
+/* El brindis */
+.cierre{position:relative}
+.brindis{display:none}
+.brindis-listo .brindis{display:block;position:absolute;top:0;right:0;width:36%;height:100%;padding:clamp(28px,4vw,56px) clamp(20px,2.6vw,40px) 0 0;pointer-events:none;color:var(--hueso)}
+.cierre>div{isolation:isolate}
+.brindis button{pointer-events:auto;font:600 1rem/1.2 var(--sans);color:inherit;background:none;border:0;padding:.5em 0;cursor:pointer;text-align:left}
+#brindis-texto{font:400 clamp(1.7rem,2.5vw,2.5rem)/1.1 var(--serif);margin:0;min-height:2.2em;text-wrap:balance}
+#brindis-prox{font:400 1rem/1.4 var(--sans);margin:.5rem 0 0;min-height:2.8em}
+#brindar{text-decoration:underline;text-underline-offset:.25em;margin-top:.5rem}
+#brindar:hover{text-decoration-thickness:2px}
+.foto .cercos{height:auto;overflow:visible}
+.cercos{display:grid;gap:0;margin-top:clamp(12px,2vw,24px);justify-items:start}
+.brindis .cerco{display:flex;align-items:center;gap:12px;font-weight:400;font-size:.9375rem;padding:6px 0;min-height:44px}
+.cerco i{width:28px;height:28px;border:2.5px solid var(--c);border-radius:52% 48% 50% 50%/48% 53% 47% 52%;opacity:.6;transition:background .3s,opacity .3s}
+.cerco.visto i{background:color-mix(in srgb,var(--c) 32%,transparent);opacity:.9}
+.cerco[aria-pressed=true]{font-weight:600}
+.cerco[aria-pressed=true] i{background:var(--c);opacity:1}
+.cerco:hover i{opacity:1}
+
 footer{background:var(--carbon);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:22px var(--lado) 30px;border-top:1px solid #c9c2b140;color:var(--caliza);font-size:.9375rem}
 
 @media (max-aspect-ratio:9/10){
@@ -199,7 +225,11 @@ footer{background:var(--carbon);display:flex;flex-wrap:wrap;justify-content:spac
   .luz-boton{grid-area:14/6/18/7;flex-direction:column;font-size:.8125rem;text-align:center}
   .c6{grid-area:21/4/26/7}
   .contacto>div{padding:64px var(--lado) 48px}
-  .cierre{height:auto;aspect-ratio:1/1}
+  .cierre{height:auto}
+  .cierre>div{height:auto;aspect-ratio:1/1}
+  .brindis-listo .brindis{position:static;width:auto;height:auto;padding:22px var(--lado) 40px;background:var(--musgo);color:#fff}
+  #brindis-texto{min-height:2.2em;font-size:1.9rem}
+  .cercos{grid-template-columns:1fr 1fr;gap:4px 16px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .js:not(.gl) #rayo{display:none}
