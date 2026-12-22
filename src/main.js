@@ -3,7 +3,7 @@ import {
   SphereGeometry, CylinderGeometry, CircleGeometry, BufferGeometry, BufferAttribute, Vector2, Vector3,
   MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial, ShaderMaterial, CanvasTexture, SRGBColorSpace,
   DirectionalLight, HemisphereLight, PointLight, PMREMGenerator, ACESFilmicToneMapping, PCFShadowMap,
-  CustomBlending, OneFactor, OneMinusSrcAlphaFactor, DoubleSide, RepeatWrapping,
+  CustomBlending, OneFactor, OneMinusSrcAlphaFactor, DoubleSide, RepeatWrapping, TextureLoader, MeshDepthMaterial, RGBADepthPacking,
 } from 'three';
 
 const quiet = matchMedia('(prefers-reduced-motion: reduce)');
@@ -259,6 +259,21 @@ async function start() {
   const bolt = new Mesh(new BufferGeometry(), boltMat); bolt.visible = false; bolt.renderOrder = 9; bolt.frustumCulled = false; scene.add(bolt);
 
   const wall = new Group(); scene.add(wall);
+  // Sebas recortado delante de la pared: silueta en reposo, foto cuando cae el rayo
+  const tex = await new TextureLoader().loadAsync('assets/sebas.webp'); tex.colorSpace = SRGBColorSpace; tex.anisotropy = 4;
+  const REST = 0.2, face = { map: { value: tex }, show: { value: quiet.matches ? 1 : REST }, flash: { value: 0 }, ink: { value: new Color('#1b1b19') } };
+  const portrait = new Mesh(new PlaneGeometry(1, 1), new ShaderMaterial({
+    transparent: true, uniforms: face,
+    vertexShader: 'varying vec2 u; void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader: `varying vec2 u; uniform sampler2D map; uniform float show, flash; uniform vec3 ink;
+      void main(){ vec4 t = texture2D(map,u); if(t.a<.02) discard;
+        gl_FragColor = vec4(mix(ink, t.rgb*(1.+flash*.5) + flash*vec3(.03,.035,.06), show), t.a);
+        #include <colorspace_fragment>
+      }`,
+  }));
+  portrait.renderOrder = 1; portrait.castShadow = true;
+  portrait.customDepthMaterial = new MeshDepthMaterial({ depthPacking: RGBADepthPacking, map: tex, alphaTest: 0.5 }); wall.add(portrait);
+  const spot = { hero: new Vector3(), rest: new Vector3(), hs: 1, rs: 1 };
   let W = 0, H = 0, wallH = 1, narrow = false, wallBaseY = 0, builtFor = '';
   const names = { wide: panels.map((p) => p.dataset.panel.split('|')), tall: panels.map((p) => (p.dataset.panelMobile || p.dataset.panel).split('|')) };
 
@@ -272,18 +287,22 @@ async function start() {
     camera.setViewOffset(W, H, 0, shift * H, W, H);
     const wd = CAM_Z - WALL_Z; wallH = 2 * wd * Math.tan(Math.PI / 12); wallBaseY = CAM_Y - shift * wallH;
     const wallW = wallH * camera.aspect * 1.08;
-    const x = narrow ? 0 : vis * camera.aspect * Math.min(0.235, 0.17 + camera.aspect * 0.035);
-    bar.position.set(x, narrow ? -0.52 : -1.16, 0); bar.scale.setScalar(narrow ? 0.84 : 1.3);
+    const visW = vis * camera.aspect, x = narrow ? 0 : visW * Math.min(0.235, 0.17 + camera.aspect * 0.035);
+    spot.rest.set(x, narrow ? -0.52 : -1.16, 0); spot.rs = narrow ? 0.84 : 1.3;
+    spot.hero.set(narrow ? visW * 0.27 : visW * 0.405, narrow ? -0.98 : -1.32, narrow ? 0.3 : 0.4); spot.hs = narrow ? 0.62 : 1.08;
+    const ph = narrow ? Math.min(wallH * 0.66, (wallH * camera.aspect * 1.02) / 0.75) : wallH * 0.985, pw = ph * 0.75;
+    portrait.scale.set(pw, ph, 1);
+    portrait.position.set((wallH * camera.aspect) / 2 - pw / 2 + wallH * 0.02, narrow ? wallH * (0.5 - 0.235) - ph / 2 : -wallH / 2 + ph / 2, 0.16);
     blocker.position.set(narrow ? 1.6 : 0.4, narrow ? -1.0 : -1.75, 1.6); blocker.rotation.z = narrow ? 0.6 : 0.5;
     const key = narrow + (camera.aspect).toFixed(2);
     if (key !== builtFor) {
       builtFor = key;
-      wall.children.slice().forEach((m) => { m.material.map.dispose(); m.material.dispose(); m.geometry.dispose(); wall.remove(m); });
+      wall.children.filter((m) => m !== portrait).forEach((m) => { m.material.map.dispose(); m.material.dispose(); m.geometry.dispose(); wall.remove(m); });
       const th = narrow ? 1400 : 1280, tw = Math.round(th * wallW / wallH);
       const pad = narrow ? 0.085 : 0.075;
       panels.forEach((_, i) => {
         const lines = (narrow ? names.tall : names.wide)[i];
-        const box = narrow ? { x: pad, y: 0.105, w: 1 - pad * 2, h: i ? 0.2 : 0.24 } : { x: pad, y: i ? 0.13 : 0.14, w: 1 - pad * 2, h: i ? 0.3 : 0.47 };
+        const box = narrow ? { x: pad, y: 0.105, w: 1 - pad * 2, h: i ? 0.2 : 0.24 } : { x: pad, y: i ? 0.13 : 0.14, w: i ? 1 - pad * 2 : 0.56, h: i ? 0.3 : 0.47 };
         const t = new CanvasTexture(concrete(tw, th, 11 + i * 97, lines, box)); t.colorSpace = SRGBColorSpace; t.anisotropy = 4;
         const m = new Mesh(new PlaneGeometry(wallW, wallH), std('#ffffff', 0.96, { map: t, bumpMap: t, bumpScale: 3 })); m.receiveShadow = true; m.position.set(0, -i * wallH, 0); wall.add(m);
       });
@@ -306,7 +325,7 @@ async function start() {
     const t = now(); if (quiet.matches || t - strikeAt < 1.1) return false;
     if (!force && !visible) return false;
     strikeAt = t; const d = drinks[current];
-    const target = new Vector3(0, d.userData.top * d.scale.y, 0).applyMatrix4(bar.matrixWorld);
+    bar.updateMatrixWorld(true); const target = new Vector3(0, d.userData.top * d.scale.y, 0).applyMatrix4(bar.matrixWorld);
     bolt.geometry.dispose(); bolt.geometry = boltGeometry(target, 4); bolt.visible = true;
     flash.position.set(target.x - 0.5, target.y + 0.9, 1.3); dirty = true; return true;
   }
@@ -317,7 +336,7 @@ async function start() {
     const t = now(), age = t - strikeAt;
     cx += (mx - cx) * 0.07; cy += (my - cy) * 0.07;
     const moving = Math.abs(mx - cx) + Math.abs(my - cy) > 0.002;
-    if (!dirty && !moving && age > 2.6) return;
+    if (!dirty && !moving && age > 5) return;
     dirty = false;
     // un solo destello que se apaga, sin parpadeo repetido
     const k = age < 0.75 ? Math.exp(-age * 6.5) : 0;
@@ -329,7 +348,9 @@ async function start() {
     const u = drinks[current].userData; u.body.uniforms.flash.value = k;
     const wob = age < 2.6 ? Math.exp(-age * 2) * 0.05 : 0;
     u.surface.rotation.x = -Math.PI / 2 + Math.sin(age * 17) * wob; u.surface.rotation.y = Math.cos(age * 14) * wob;
-    const p = progress();
+    if (!quiet.matches) { const f = Math.min(1, Math.max(0, (age - 2.8) / 1.8)); face.show.value = age < 5 ? 1 - (1 - REST) * f * f * (3 - 2 * f) : REST; face.flash.value = k; }
+    const p = progress(), e = Math.min(1, p), q = e * e * (3 - 2 * e);
+    bar.position.lerpVectors(spot.hero, spot.rest, q); bar.scale.setScalar(spot.hs + (spot.rs - spot.hs) * q); portrait.visible = p < 1;
     wall.position.set(0, wallBaseY + p * wallH, WALL_Z);
     camera.position.x = cx * 0.16; camera.position.y = CAM_Y - cy * 0.06;
     renderer.render(scene, camera);
@@ -349,7 +370,7 @@ async function start() {
   if (quiet.matches) document.getElementById('rayo').hidden = true;
   canvas.addEventListener('webglcontextlost', () => document.documentElement.classList.remove('gl'));
   document.documentElement.classList.add('gl');
-  onScroll(); frame(); setTimeout(() => strike(true), 700);
+  onScroll(); frame(); setTimeout(() => strike(true), 900);
   window.__strike = strike;
 }
 
