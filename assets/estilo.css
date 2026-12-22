@@ -235,3 +235,7 @@ footer{background:var(--carbon);display:flex;flex-wrap:wrap;justify-content:spac
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .js:not(.gl) #rayo{display:none}
 html:not(.gl) .escena{background:#1c1c1a url(sebas.webp) right bottom/auto 92% no-repeat}
+@media (max-aspect-ratio:9/10){
+  html:not(.gl) .escena{background-size:auto 60%;background-position:100% 62%}
+  html:not(.gl) .tallado{left:var(--lado);right:var(--lado);top:11vh;font-size:13.4vw}
+}

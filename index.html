@@ -14,7 +14,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23292A27'/%3E%3Cpath d='M19 3 8 18h7l-3 11 12-16h-7z' fill='%23C9C2B1'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/sauce-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/estilo.css?v=9">
+<link rel="modulepreload" href="assets/app.js?v=10">
+<link rel="preload" href="assets/sebas.webp" as="image" crossorigin>
+<link rel="stylesheet" href="assets/estilo.css?v=10">
 <script>document.documentElement.classList.add('js','cargando')</script>
 </head>
 <body>
@@ -29,14 +31,19 @@
   var h=document.documentElement,el=document.getElementById('carga'),quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var visto=false;try{visto=sessionStorage.getItem('visto')==='1';sessionStorage.setItem('visto','1')}catch(e){}
   var min=visto?800:2100,t0=performance.now(),p=0,c=window.__carga={meta:.12,fin:null};
-  var tope=setTimeout(function(){c.meta=1},9000);
+  // pase lo que pase, a los 5,5 s la página se abre
+  var abierta=false,tope=setTimeout(function(){if(!abierta)abrir()},5500);
+  function abrir(){
+    if(abierta)return;abierta=true;clearTimeout(tope);el.style.setProperty('--p',1);
+    el.classList.add(quiet?'calma':'rayo');h.classList.remove('cargando');if(c.fin)try{c.fin()}catch(e){}
+    setTimeout(function(){el.remove()},900);
+  }
   function paso(t){
     var a=Math.min(1,(t-t0)/min);a=a*a*(3-2*a);
     p+=(Math.min(c.meta,a)-p)*.16;if(c.meta===1&&a===1&&p>.992)p=1;
     el.style.setProperty('--p',p.toFixed(4));
-    if(p<1)return requestAnimationFrame(paso);
-    clearTimeout(tope);
-    setTimeout(function(){el.classList.add(quiet?'calma':'rayo');h.classList.remove('cargando');if(c.fin)c.fin();setTimeout(function(){el.remove()},900)},quiet?0:140);
+    if(p<1){if(!abierta)requestAnimationFrame(paso);return}
+    setTimeout(abrir,quiet?0:140);
   }
   requestAnimationFrame(paso);
 })();
@@ -197,6 +204,6 @@
 <footer>
   <p>Beber con moderación. Prohibida su venta a menores de 18 años.</p>
 </footer>
-<script type="module" src="assets/app.js?v=9"></script>
+<script type="module" src="assets/app.js?v=10"></script>
 </body>
 </html>
