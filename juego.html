@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ayudá a Sebas a servir</title>
-<meta name="description" content="Armá los cócteles de Sebastián Ruiz Díaz antes de que se te junte la barra.">
+<meta name="description" content="Prepará los cócteles antes de que se te junte la gente.">
 <meta name="theme-color" content="#292A27">
 <meta property="og:title" content="Ayudá a Sebas a servir">
-<meta property="og:description" content="Armá los cócteles antes de que se te junte la barra.">
+<meta property="og:description" content="Prepará los cócteles antes de que se te junte la gente.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://luisedgardoherrerab-ux.github.io/sebas-ruiz-diaz/juego.html">
 <meta property="og:image" content="https://luisedgardoherrerab-ux.github.io/sebas-ruiz-diaz/assets/juego.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23292A27'/%3E%3Cpath d='M19 3 8 18h7l-3 11 12-16h-7z' fill='%23C9C2B1'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/pixel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/juego.css?v=3">
+<link rel="stylesheet" href="assets/juego.css?v=5">
 </head>
 <body>
 <main class="juego" id="juego" data-estado="inicio">
@@ -28,7 +28,7 @@
   <section class="mesada">
     <div class="sebas" id="sebas" aria-hidden="true"><canvas class="px"></canvas></div>
     <div class="copa-zona" id="copa"></div>
-    <div class="mandos"><button id="servir" type="button" disabled>Servir</button><button id="tirar" type="button" disabled>Tirar</button></div>
+    <div class="mandos"><button class="hacer" id="batir" type="button" disabled>Batir<kbd>B</kbd></button><button class="hacer" id="revolver" type="button" disabled>Revolver<kbd>N</kbd></button><button id="tirar" type="button" disabled>Tirar</button></div>
     <p class="aviso" id="aviso" role="status"></p>
   </section>
   <section class="botellas" id="botellas" aria-label="Ingredientes"></section>
@@ -38,20 +38,20 @@
     <canvas class="telon-sebas px" aria-hidden="true"></canvas>
     <div class="telon-caja">
       <h1>Ayudá a&nbsp;Sebas</h1>
-      <p class="lema">La barra es chica y la gente no para de entrar.</p>
+      <p class="lema">Es viernes a la noche y la gente no para de llegar.</p>
       <ol>
-        <li>Mirá qué pidió cada uno y tocá los ingredientes en orden.</li>
-        <li>Con el trago completo, servilo.</li>
-        <li>Si alguien se cansa de esperar, se rompe una copa. A la tercera, se cierra la barra.</li>
+        <li>Mirá qué pidió cada uno y poné los ingredientes, en el orden que quieras.</li>
+        <li>Batí o revolvé, según el trago. Con gas, nunca se bate.</li>
+        <li>Si alguien se cansa de esperar, se rompe una copa. A la tercera, se termina la noche.</li>
       </ol>
-      <button class="boton" id="abrir" type="button">Abrir la barra</button>
+      <button class="boton" id="abrir" type="button">Empezar la noche</button>
       <p class="record" id="record"></p>
     </div>
   </div>
   <div class="telon" id="telon-fin" hidden>
     <canvas class="telon-sebas px" aria-hidden="true"></canvas>
     <div class="telon-caja">
-      <h2>Se cerró la barra</h2>
+      <h2>Se terminó la noche</h2>
       <p class="lema" id="fin-texto"></p>
       <p class="rango" id="fin-rango"></p>
       <p class="acciones"><button class="boton" id="otra" type="button">Otra ronda</button><button class="boton hueco" id="compartir" type="button">Compartir</button></p>
@@ -60,6 +60,6 @@
     </div>
   </div>
 </main>
-<script src="assets/juego.js?v=3"></script>
+<script src="assets/juego.js?v=5"></script>
 </body>
 </html>

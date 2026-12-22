@@ -24,7 +24,12 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .sonido[aria-pressed=true] .tacha,.sonido[aria-pressed=false] .ondas{display:none}
 
 /* Clientes */
-.clientes{background:var(--oxido) repeating-linear-gradient(90deg,#0000 0 60px,#7f5a3b 60px 64px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 clamp(0px,4vw,80px);min-height:0}
+.clientes{background:var(--oxido) repeating-linear-gradient(90deg,#0000 0 60px,#7f5a3b 60px 64px);image-rendering:pixelated;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 clamp(0px,4vw,80px);min-height:0}
+.clientes:not([data-lugar=bar]){background-size:cover;background-position:50% 100%;background-repeat:no-repeat}
+.copa-zona.gira{animation:gira .3s}
+.copa-zona.explota::after{content:"";position:absolute;inset:-60% -80% 20%;background:radial-gradient(circle,#f7ecd0 0 18%,#6b3420 19% 30%,#0000 31%) 0 0/34px 34px;animation:explota .55s steps(5) forwards}
+@keyframes gira{25%{transform:translateX(3px)}50%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes explota{from{transform:scale(.2)}to{transform:scale(1.2);opacity:0}}
 .lugar{position:relative;min-width:0;min-height:0}
 .cliente{position:absolute;inset:0;display:flex;flex-direction:column;width:100%;padding:8px 3px 0;text-align:left;animation:llega .45s cubic-bezier(.2,.8,.3,1)}
 @keyframes llega{from{transform:translateY(40%);opacity:0}}
@@ -34,7 +39,11 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .pedido li{display:flex;align-items:center;gap:5px;font-size:clamp(.84rem,1.2vw,.95rem);line-height:1.2}
 .pedido li i{flex:none;width:11px;height:11px;background:var(--c);box-shadow:inset 0 0 0 1px #0003}
 .pedido li.ya{opacity:.35;text-decoration:line-through}
-.espera{height:5px;background:#292a2726;margin-top:6px;overflow:hidden}
+.pedido em{display:block;font-style:normal;font-size:.8rem;line-height:1.1;color:#8a2636}
+.pedido li,.modo{white-space:nowrap}
+.modo{display:inline-block;margin-top:5px;font-size:.8rem;line-height:1.1;padding:1px 5px 2px;background:#292a271f}
+.modo.bat{background:var(--carbon);color:var(--hueso)}
+.espera{display:block;height:5px;background:#292a2726;margin-top:6px;overflow:hidden}
 .espera i{display:block;height:100%;background:var(--musgo);transform-origin:0 50%}
 .apurado .espera i{background:#b3261e}
 .cuerpo{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;margin-top:-6px}
@@ -66,11 +75,14 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .copa-zona.bate{animation:bate .3s}
 @keyframes no{25%{transform:translateX(-9px)}50%{transform:translateX(9px)}75%{transform:translateX(-5px)}}
 @keyframes bate{20%{transform:translateY(-16px) rotate(-9deg)}45%{transform:translateY(5px) rotate(8deg)}70%{transform:translateY(-10px) rotate(-6deg)}}
-.mandos{grid-column:3;position:relative;z-index:3;display:flex;flex-direction:column;gap:8px;align-self:center;padding-top:7px}
+.mandos .guia:not(:disabled){animation:late .5s infinite alternate}
+.mandos #tirar{min-height:32px;border-width:0;text-decoration:underline;text-underline-offset:.2em}
+.mandos kbd{display:none;font:400 .8rem var(--sans);opacity:.6;margin-left:.6em}
+.mandos{grid-column:3;position:relative;z-index:3;display:flex;flex-direction:column;gap:6px;align-self:center;padding-top:7px}
 .mandos button{font-weight:700;min-height:44px;border:2px solid #fff9;color:#fff}
-.mandos #servir{min-height:56px;font-size:1.150rem;font-weight:700}
+.mandos .hacer{min-height:44px;font-size:1.05rem;font-weight:700}
 .mandos button:disabled{opacity:.42;cursor:default}
-.mandos #servir:not(:disabled){background:var(--hueso);border-color:var(--hueso);color:var(--carbon);animation:late .7s infinite alternate}
+.mandos .hacer:not(:disabled){background:var(--hueso);border-color:var(--hueso);color:var(--carbon)}
 @keyframes late{to{box-shadow:0 0 0 5px #efebe055}}
 
 /* Botellas */
@@ -82,7 +94,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .botella.guia::before{content:"";position:absolute;inset:3px;border:2px solid var(--caliza);animation:guia .6s infinite alternate;pointer-events:none}
 @keyframes guia{to{opacity:.25}}
 .botella kbd{display:none;position:absolute;top:6px;left:9px;font:700 .8rem var(--sans);color:#a19d90}
-@media (hover:hover) and (min-width:760px){.botella:hover{background:#383933}.botella kbd{display:block}}
+@media (hover:hover) and (min-width:760px){.botella:hover{background:#383933}.botella kbd{display:block}.mandos kbd{display:inline}}
 
 .aviso{position:absolute;z-index:4;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);background:var(--carbon);color:var(--hueso);font:400 1.350rem/1.200 var(--serif);padding:.5em .9em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
 .aviso.ver{opacity:1}
@@ -112,7 +124,10 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
   .pedido{padding:10px 12px}
   .pedido b{min-height:0}
   .en-mano{width:60px;margin-left:24px}
-  .mandos{grid-column:3;position:relative;z-index:3;max-width:220px;width:100%;justify-self:end}
+  .mandos .guia:not(:disabled){animation:late .5s infinite alternate}
+.mandos #tirar{min-height:32px;border-width:0;text-decoration:underline;text-underline-offset:.2em}
+.mandos kbd{display:none;font:400 .8rem var(--sans);opacity:.6;margin-left:.6em}
+.mandos{grid-column:3;position:relative;z-index:3;max-width:220px;width:100%;justify-self:end}
 }
 @media (min-width:760px){
   .telon-caja{margin:auto 0;max-width:min(560px,48vw)}
@@ -137,6 +152,8 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 
 @media (max-height:520px){
   .juego{grid-template-rows:auto minmax(0,1fr) 84px auto}.arriba{padding-top:2px;padding-bottom:2px}.botella{height:48px;padding:3px 2px 2px}.cliente{padding-top:4px}
-  .pedido{padding:5px 8px 6px}.cuerpo{margin-top:-18px}.mandos button{min-height:30px}.mandos #servir{min-height:38px}
+  .pedido{padding:5px 8px 6px}.cuerpo{margin-top:-18px}.mandos .hacer{min-height:24px;font-size:.9rem}.mandos{gap:2px}.mandos #tirar{min-height:20px;font-size:.8rem}
   .telon{padding-top:12px;padding-bottom:12px}.telon h1,.telon h2{font-size:2.6rem}.telon h1 br{display:none}.lema{margin-top:8px;font-size:1.2rem}.telon ol{margin:8px 0 12px}
 }
+
+@media (max-width:420px){.pedido li{font-size:.8rem;gap:3px}.pedido li i{width:9px;height:9px}.pedido{padding-left:5px;padding-right:3px}.modo{font-size:.74rem;padding:1px 3px 2px}}
