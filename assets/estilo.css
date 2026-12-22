@@ -129,7 +129,7 @@ details p{font-size:.9375rem}
 @keyframes destello{0%{filter:brightness(2.1) contrast(.9)}100%{filter:none}}
 .collage{--mx:0;--my:0}
 .collage>*{translate:calc(var(--mx)*var(--k,0)*1px) calc(var(--my)*var(--k,0)*1px)}
-.c2{--k:-26;rotate:calc(var(--mx)*2.4deg);transform-origin:50% 100%}
+.c2 img{transform:skewX(calc(var(--mx)*7deg));transform-origin:50% 100%}
 .musgo{--k:18}.c3{--k:-12}.c6{--k:14}.luz-boton{--k:18}
 /* el collage se arma: primero los planos, después las fotos */
 @media (prefers-reduced-motion:no-preference){
