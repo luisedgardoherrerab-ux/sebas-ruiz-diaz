@@ -111,7 +111,7 @@ export async function vidaEnFotos({ makeDrinks, estudio, visitados }) {
   const cerca = (el, f) => new Promise((ok) => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); ok(f()); } }, { rootMargin: '900px 0px' }); o.observe(el); });
 
   const f1 = document.querySelector('.foto.retrato');
-  if (f1) cerca(f1, () => new Retrato(f1, { nombre: 'retrato', pos: [0.5, 0.5], amp: 0.007, foco: 0.35 }).abrir()).catch(() => {});
+  if (f1) cerca(f1, () => new Retrato(f1, { nombre: 'barra', pos: [0.62, 0.3], amp: 0.007, foco: 0.35 }).abrir()).catch(() => {});
 
   const f2 = document.querySelector('.foto.cierre'); if (!f2) return;
   await cerca(f2, async () => {
