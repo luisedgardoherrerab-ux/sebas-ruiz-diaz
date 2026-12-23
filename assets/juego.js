@@ -4,10 +4,10 @@
   const ING = {
     gin: ['Gin', '#dbe7e2', 'alta'], ron: ['Ron', '#c98d3b', 'redonda'], tequila: ['Tequila', '#f3e3a1', 'cuadrada'], fernet: ['Fernet', '#4a2a1c', 'alta'],
     campari: ['Campari', '#cf2310', 'cuadrada'], vermouth: ['Vermouth', '#a83a2e', 'alta'], naranja: ['Triple sec', '#f39a35', 'redonda'], tonica: ['Tónica', '#e4f0ea', 'champan'],
-    hielo: ['Hielo', '#cfe9f2', 'hielo'], lima: ['Lima', '#9ccb3b', 'citrico'], limon: ['Limón', '#f0dc45', 'citrico'],
+    te: ['Té verde', '#a9b84a', 'taza'], hielo: ['Hielo', '#cfe9f2', 'hielo'], lima: ['Lima', '#9ccb3b', 'citrico'], limon: ['Limón', '#f0dc45', 'citrico'],
     almibar: ['Almíbar', '#f7ecd0', 'tarro'], menta: ['Menta', '#4f9a45', 'tarro'], soda: ['Soda', '#bfe3ee', 'sifon'], cola: ['Cola', '#6b3420', 'champan'],
   };
-  const ORDEN = Object.keys(ING), TECLAS = 'qwertasdfgzxcvb', GAS = ['soda', 'cola', 'tonica'];
+  const ORDEN = Object.keys(ING), TECLAS = 'qwertyuiasdfghjk', GAS = ['soda', 'cola', 'tonica'];
   // En orden de aparición. b: se bate; si no, se revuelve
   const TRAGOS = [
     { n: 'Fernet con cola', r: ['hielo', 'fernet', 'cola'], c: '#5a2d1c', tono: 1700 }, { n: 'Negroni', r: ['gin', 'campari', 'vermouth'], c: '#c5301c', tono: 1980 }, { n: 'Daiquiri', r: ['ron', 'lima', 'almibar'], b: 1, c: '#efe6a0', tono: 2480 },
@@ -16,7 +16,7 @@
     { n: 'Tom Collins', r: ['gin', 'limon', 'almibar', 'soda'], c: '#eef0c4', tono: 1940 }, { n: 'Southside', r: ['gin', 'menta', 'lima', 'almibar'], b: 1, c: '#c9df9a', tono: 2550 }, { n: 'Batanga', r: ['tequila', 'cola', 'lima'], c: '#7a3f24', tono: 1800 },
   ];
   // Los de siempre: Luis y Fer, que piden un Luis
-  const LUIS = { n: 'Luis', r: ['hielo', 'gin', 'lima'], b: 1, c: '#cfe88f', tono: 2650 };
+  const LUIS = { n: 'Luis', r: ['hielo', 'gin', 'te', 'tonica', 'lima'], c: '#c9d67a', tono: 2650 };
   const NOCHES = [[0, 'bar', 'El bar'], [8, 'terraza', 'Ahora, la terraza'], [18, 'fiesta', 'Se armó la fiesta'], [30, 'after', 'Llegaste al after']];
 
   /* ---------- Dibujos: todo es arte de píxeles hecho acá mismo ---------- */
@@ -63,6 +63,7 @@
   };
   const botella = (k) => { const [, c, f] = ING[k];
     if (f === 'citrico') return imagen(lienzo(12, 18, (r) => { [[4, 4], [2, 8], [1, 10], [1, 10], [0, 12], [0, 12], [0, 12], [0, 12], [1, 10], [1, 10], [2, 8], [4, 4]].forEach(([x, w], y) => { r(c, x, y + 5, w); if (y > 0 && y < 11) r('#fbf8e2', x + 1, y + 5, w - 2); if (y > 1 && y < 10) r(c, x + 2, y + 5, w - 4); }); r('#fbf8e2', 5, 7, 2, 8); r('#fbf8e2', 2, 10, 8, 2); r('#fbf8e2', 3, 8); r('#fbf8e2', 8, 8); r('#fbf8e2', 3, 13); r('#fbf8e2', 8, 13); }));
+    if (f === 'taza') return imagen(lienzo(12, 18, (r) => { r('#c9c2b1', 3, 1, 1, 2); r('#c9c2b1', 4, 3, 1, 2); r('#c9c2b1', 7, 2, 1, 2); r('#c9c2b1', 6, 4, 1, 1); r('#efebe0', 0, 7, 10, 8); r(c, 1, 8, 8, 2); r('#efebe0', 10, 9, 2, 1); r('#efebe0', 11, 10, 1, 2); r('#efebe0', 10, 12, 2, 1); r('#4f9a45', 3, 11, 3, 2); r('#4f9a45', 5, 10); r('#efebe0', 1, 15, 8, 1); r('#c9c2b1', 0, 17, 11, 1); }));
     if (f === 'hielo') return imagen(lienzo(12, 18, (r) => { [[3, 3], [0, 10], [6, 10]].forEach(([x, y]) => { r('#8fc3d6', x, y, 6, 7); r(c, x, y, 5, 6); r('#ffffff', x + 1, y + 1, 2, 2); }); }));
     const [an, tapa, nivel] = FORMAS[f]; return imagen(lienzo(12, 18, (r) => { an.forEach((w, y) => { if (!w) return; const x = 6 - w / 2; r(y < tapa ? '#c9c2b1' : y < nivel ? '#66675d' : c, x, y, w); if (y >= tapa && w > 3) { r('#ffffff55', x + 1, y); r('#00000033', x + w - 1, y); } }); if (f === 'sifon') r('#c9c2b1', 10, 4, 1, 2); if (['alta', 'cuadrada', 'champan'].includes(f)) r('#efebe0', 4, 12, 4, 3); })); };
 
@@ -197,7 +198,7 @@
     const i = [1, 2, 0, 3].filter((x) => !S.gente[x])[0], t = pide(), el = document.createElement('div'), modo = t.libre ? 'como quieras' : t.b ? 'batido' : 'revuelto';
     el.className = 'cliente'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', t.libre ? 'Pide una sorpresa: tres ingredientes cualquiera' : `Pide ${t.n}: ${t.r.map((k) => ING[k][0]).join(', ')}. Va ${modo}`);
     const filas = t.libre ? [1, 2, 3].map(() => '<li style="--c:#e07ab0"><i></i>?</li>') : t.r.map((k) => `<li style="--c:${ING[k][1]}"><i></i>${ING[k][0]}</li>`);
-    el.innerHTML = `<div class="pedido"><b>${t.n}</b>${t.extra ? `<em>${t.extra}</em>` : ''}<ol>${filas.join('')}</ol><span class="modo ${t.b ? 'bat' : ''}">${modo}</span><span class="espera"><i></i></span></div><div class="cuerpo">${t.quien ? conocido(t.quien) : persona()}</div>`;
+    el.innerHTML = `<div class="pedido${t.r.length > 4 ? ' largo' : ''}"><b>${t.n}</b>${t.extra ? `<em>${t.extra}</em>` : ''}<ol>${filas.join('')}</ol><span class="modo ${t.b ? 'bat' : ''}">${modo}</span><span class="espera"><i></i></span></div><div class="cuerpo">${t.quien ? conocido(t.quien) : persona()}</div>`;
     const g = { t, el, i, max: paciencia() + Math.max(0, t.r.length - 3) * 3, barra: el.querySelector('.espera i'), li: [...el.querySelectorAll('li')] }; g.p = g.max; S.total++;
     lugares[i].replaceChildren(el); S.gente[i] = g; pinta(); return true;
   }
