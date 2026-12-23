@@ -3,17 +3,20 @@
   const $ = (id) => document.getElementById(id), azar = (a) => a[Math.floor(Math.random() * a.length)];
   const ING = {
     gin: ['Gin', '#dbe7e2', 'alta'], ron: ['Ron', '#c98d3b', 'redonda'], tequila: ['Tequila', '#f3e3a1', 'cuadrada'], fernet: ['Fernet', '#4a2a1c', 'alta'],
-    campari: ['Campari', '#cf2310', 'cuadrada'], vermouth: ['Vermouth', '#a83a2e', 'alta'], naranja: ['Triple sec', '#f39a35', 'redonda'], limon: ['Limón', '#e9e04f', 'gotero'],
+    campari: ['Campari', '#cf2310', 'cuadrada'], vermouth: ['Vermouth', '#a83a2e', 'alta'], naranja: ['Triple sec', '#f39a35', 'redonda'], tonica: ['Tónica', '#e4f0ea', 'champan'],
+    hielo: ['Hielo', '#cfe9f2', 'hielo'], lima: ['Lima', '#9ccb3b', 'citrico'], limon: ['Limón', '#f0dc45', 'citrico'],
     almibar: ['Almíbar', '#f7ecd0', 'tarro'], menta: ['Menta', '#4f9a45', 'tarro'], soda: ['Soda', '#bfe3ee', 'sifon'], cola: ['Cola', '#6b3420', 'champan'],
   };
-  const ORDEN = Object.keys(ING), TECLAS = 'qwertyasdfgh', GAS = ['soda', 'cola'];
+  const ORDEN = Object.keys(ING), TECLAS = 'qwertasdfgzxcvb', GAS = ['soda', 'cola', 'tonica'];
   // En orden de aparición. b: se bate; si no, se revuelve
   const TRAGOS = [
-    { n: 'Fernet con cola', r: ['fernet', 'cola'], c: '#5a2d1c', tono: 1700 }, { n: 'Negroni', r: ['gin', 'campari', 'vermouth'], c: '#c5301c', tono: 1980 }, { n: 'Daiquiri', r: ['ron', 'limon', 'almibar'], b: 1, c: '#efe6a0', tono: 2480 },
-    { n: 'Cuba libre', r: ['ron', 'cola', 'limon'], c: '#6b3420', tono: 1760 }, { n: 'Margarita', r: ['tequila', 'naranja', 'limon'], b: 1, c: '#e8dd7c', tono: 2350 }, { n: 'Americano', r: ['campari', 'vermouth', 'soda'], c: '#e0523a', tono: 1880 },
-    { n: 'Mojito', r: ['ron', 'menta', 'limon', 'almibar', 'soda'], c: '#b9d98a', tono: 1820 }, { n: 'Hanky Panky', r: ['gin', 'vermouth', 'fernet'], c: '#8a2f20', tono: 2600 }, { n: 'White Lady', r: ['gin', 'naranja', 'limon'], b: 1, c: '#f6f0cf', tono: 2790 },
-    { n: 'Tom Collins', r: ['gin', 'limon', 'almibar', 'soda'], c: '#eef0c4', tono: 1940 }, { n: 'Southside', r: ['gin', 'menta', 'limon', 'almibar'], b: 1, c: '#c9df9a', tono: 2550 }, { n: 'Batanga', r: ['tequila', 'cola', 'limon'], c: '#7a3f24', tono: 1800 },
+    { n: 'Fernet con cola', r: ['hielo', 'fernet', 'cola'], c: '#5a2d1c', tono: 1700 }, { n: 'Negroni', r: ['gin', 'campari', 'vermouth'], c: '#c5301c', tono: 1980 }, { n: 'Daiquiri', r: ['ron', 'lima', 'almibar'], b: 1, c: '#efe6a0', tono: 2480 },
+    { n: 'Gin tonic', r: ['hielo', 'gin', 'tonica', 'lima'], c: '#e3efe0', tono: 2150 }, { n: 'Cuba libre', r: ['ron', 'cola', 'lima'], c: '#6b3420', tono: 1760 }, { n: 'Margarita', r: ['tequila', 'naranja', 'lima'], b: 1, c: '#e8dd7c', tono: 2350 }, { n: 'Americano', r: ['campari', 'vermouth', 'soda'], c: '#e0523a', tono: 1880 },
+    { n: 'Mojito', r: ['ron', 'menta', 'lima', 'almibar', 'soda'], c: '#b9d98a', tono: 1820 }, { n: 'Hanky Panky', r: ['gin', 'vermouth', 'fernet'], c: '#8a2f20', tono: 2600 }, { n: 'White Lady', r: ['gin', 'naranja', 'limon'], b: 1, c: '#f6f0cf', tono: 2790 },
+    { n: 'Tom Collins', r: ['gin', 'limon', 'almibar', 'soda'], c: '#eef0c4', tono: 1940 }, { n: 'Southside', r: ['gin', 'menta', 'lima', 'almibar'], b: 1, c: '#c9df9a', tono: 2550 }, { n: 'Batanga', r: ['tequila', 'cola', 'lima'], c: '#7a3f24', tono: 1800 },
   ];
+  // Los de siempre: Luis y Fer, que piden un Luis
+  const LUIS = { n: 'Luis', r: ['hielo', 'gin', 'lima'], b: 1, c: '#cfe88f', tono: 2650 };
   const NOCHES = [[0, 'bar', 'El bar'], [8, 'terraza', 'Ahora, la terraza'], [18, 'fiesta', 'Se armó la fiesta'], [30, 'after', 'Llegaste al after']];
 
   /* ---------- Dibujos: todo es arte de píxeles hecho acá mismo ---------- */
@@ -58,7 +61,10 @@
     alta: [[2, 2, 2, 2, 2, 4, 6, ...rep(6, 11)], 2, 9], redonda: [[2, 2, 2, 2, 4, 8, 10, ...rep(10, 8), 8, 6, 6], 2, 8], cuadrada: [[4, 4, 2, 2, 8, 8, ...rep(8, 12)], 2, 7],
     gotero: [[2, 4, 4, 2, 4, 4, 2, 4, 8, ...rep(8, 9)], 6, 11], tarro: [[...rep(0, 6), 10, 10, 8, ...rep(8, 9)], 8, 10], champan: [[2, 4, 2, 2, 2, 4, 6, 8, ...rep(8, 10)], 3, 9], sifon: [[0, 0, 6, 8, 4, 2, 4, 6, 8, ...rep(8, 9)], 6, 9],
   };
-  const botella = (k) => { const [, c, f] = ING[k], [an, tapa, nivel] = FORMAS[f]; return imagen(lienzo(12, 18, (r) => { an.forEach((w, y) => { if (!w) return; const x = 6 - w / 2; r(y < tapa ? '#c9c2b1' : y < nivel ? '#66675d' : c, x, y, w); if (y >= tapa && w > 3) { r('#ffffff55', x + 1, y); r('#00000033', x + w - 1, y); } }); if (f === 'sifon') r('#c9c2b1', 10, 4, 1, 2); if (['alta', 'cuadrada', 'champan'].includes(f)) r('#efebe0', 4, 12, 4, 3); })); };
+  const botella = (k) => { const [, c, f] = ING[k];
+    if (f === 'citrico') return imagen(lienzo(12, 18, (r) => { [[4, 4], [2, 8], [1, 10], [1, 10], [0, 12], [0, 12], [0, 12], [0, 12], [1, 10], [1, 10], [2, 8], [4, 4]].forEach(([x, w], y) => { r(c, x, y + 5, w); if (y > 0 && y < 11) r('#fbf8e2', x + 1, y + 5, w - 2); if (y > 1 && y < 10) r(c, x + 2, y + 5, w - 4); }); r('#fbf8e2', 5, 7, 2, 8); r('#fbf8e2', 2, 10, 8, 2); r('#fbf8e2', 3, 8); r('#fbf8e2', 8, 8); r('#fbf8e2', 3, 13); r('#fbf8e2', 8, 13); }));
+    if (f === 'hielo') return imagen(lienzo(12, 18, (r) => { [[3, 3], [0, 10], [6, 10]].forEach(([x, y]) => { r('#8fc3d6', x, y, 6, 7); r(c, x, y, 5, 6); r('#ffffff', x + 1, y + 1, 2, 2); }); }));
+    const [an, tapa, nivel] = FORMAS[f]; return imagen(lienzo(12, 18, (r) => { an.forEach((w, y) => { if (!w) return; const x = 6 - w / 2; r(y < tapa ? '#c9c2b1' : y < nivel ? '#66675d' : c, x, y, w); if (y >= tapa && w > 3) { r('#ffffff55', x + 1, y); r('#00000033', x + w - 1, y); } }); if (f === 'sifon') r('#c9c2b1', 10, 4, 1, 2); if (['alta', 'cuadrada', 'champan'].includes(f)) r('#efebe0', 4, 12, 4, 3); })); };
 
   // Copa
   const CUENCO = [18, 18, 18, 18, 18, 18, 18, 18, 16, 14, 10];
@@ -92,6 +98,36 @@
     });
     return ['bien', 'meh', 'mal'].map((h) => imagen(cara(h), 'boca-' + h)).join('');
   };
+
+  // Guiño: Luis y Fer
+  const CAMEO = {
+    luis: (traje) => (humor) => lienzo(24, 26, (r) => {
+      const p = '#ebbd95', ps = '#c9946d', k = '#141318', h = '#3a3844', oro = '#e9b84f';
+      if (traje) { r('#151d31', 1, 21, 22, 5); r('#22304f', 2, 20, 20, 6); r('#22304f', 5, 19, 14, 1); r('#f3efe6', 9, 19, 6, 7); r('#151d31', 8, 20, 1, 6); r('#151d31', 15, 20, 1, 6); } else { r(p, 1, 21, 22, 5); r(ps, 1, 21, 1, 5); r('#6f8060', 2, 23, 2, 1); r('#6f8060', 1, 25, 3, 1); r('#c2584c', 21, 23, 2, 2); r('#5d5148', 21, 22, 1, 1); r('#f6f2e9', 5, 20, 14, 6); r('#f6f2e9', 6, 19, 12, 1); r('#d5cebf', 5, 21, 1, 5); r('#d5cebf', 18, 21, 1, 5); }
+      r(ps, 10, 16, 4, 4); r(p, 10, 18, 4, 2);
+      if (traje) { r('#f3efe6', 8, 18, 2, 2); r('#f3efe6', 14, 18, 2, 2); r('#9a2b3a', 11, 20, 2, 6); r('#f3efe6', 11, 22); r('#f3efe6', 12, 24); r('#c23b4c', 18, 22, 2, 1); } else { r(oro, 9, 18); r(oro, 10, 19); r(oro, 11, 20, 2); r(oro, 13, 19); r(oro, 14, 18); }
+      r(ps, 5, 6, 14, 9); r(p, 6, 5, 12, 11); r(p, 7, 16, 10, 1); r(ps, 4, 9, 1, 3); r(ps, 19, 9, 1, 3);
+      r('#a87f62', 6, 14, 12, 2); r('#8b664e', 7, 16, 10, 1); r('#a87f62', 5, 12, 1, 3); r('#a87f62', 18, 12, 1, 3); r('#4a372c', 8, 12, 8, 1); r('#4a372c', 8, 13); r('#4a372c', 15, 13); r(p, 9, 13, 6, 2);
+      r(k, 7, 7, 4); r(k, 13, 7, 4); r('#17151a', 8, 9, 2, 2); r('#17151a', 14, 9, 2, 2); r(ps, 11, 10, 2, 2);
+      const b = '#a34d50'; if (humor === 'bien') { r(b, 10, 14, 4); r('#6e3a34', 9, 13); r('#6e3a34', 14, 13); } else if (humor === 'meh') r(b, 9, 14, 6); else { r(b, 10, 13, 4); r(b, 9, 14); r(b, 14, 14); }
+      r(k, 5, 2, 14, 4); r(k, 4, 4, 2, 5); r(k, 18, 4, 2, 5); r(k, 6, 6, 4, 1); r(k, 13, 6, 4, 1); r(k, 7, 1, 10, 1); r(k, 9, 0, 2, 1); r(k, 14, 0, 1, 1); r(k, 17, 1); r(k, 3, 5); r(k, 19, 2, 1, 2); r(h, 8, 3, 2, 1); r(h, 13, 2, 3, 1); r(h, 11, 4, 1, 1);
+      if (!traje) { [[7, 8], [13, 8]].forEach(([x, y]) => { r('#ffffff30', x, y, 4, 3); r('#d9a93f', x, y + 3, 4); r('#d9a93f', x - 1, y, 1, 3); r('#d9a93f', x + 4, y, 1, 3); }); r('#d9a93f', 5, 8); r('#d9a93f', 18, 8); }
+      r(oro, 4, 13, 1, 2);
+    }),
+    fer: () => (humor) => lienzo(24, 26, (r) => {
+      const p = '#e6b088', ps = '#c28860', a = '#43bfc4', as = '#2a8c9b', al = '#7fe0df', raiz = '#6e5236';
+      r(as, 3, 5, 18, 16); r(as, 2, 12, 20, 8);
+      r('#101013', 1, 21, 22, 5); r('#1d1d22', 2, 20, 20, 6); r('#1d1d22', 5, 19, 14, 1); r('#e8e6df', 1, 24, 3); r('#e8e6df', 20, 24, 3); r('#e8e6df', 8, 22, 8, 1); r('#e8e6df', 7, 24, 10, 1); r('#1d1d22', 10, 22); r('#1d1d22', 13, 24);
+      r(ps, 10, 16, 4, 4); r(p, 9, 18, 6, 2); r('#8f5a48', 10, 18); r('#8f5a48', 12, 18, 2);
+      r(ps, 5, 6, 14, 9); r(p, 6, 4, 12, 12); r(p, 7, 16, 10, 1);
+      if (humor === 'mal') { r('#7a2f30', 9, 13, 6); r('#7a2f30', 8, 14); r('#7a2f30', 15, 14); } else { r('#7a2f30', 8, 12, 8, humor === 'bien' ? 3 : 2); r('#fffaf0', 8, 12, 8, humor === 'bien' ? 2 : 1); r('#d8d0c2', 11, 12, 1, 1); }
+      r(ps, 11, 11, 2, 1);
+      r(raiz, 6, 1, 12, 3); r('#b59a5e', 9, 1, 2, 2); r(raiz, 5, 2, 3, 4); r(raiz, 16, 2, 3, 4); r(a, 4, 4, 2, 4); r(a, 18, 4, 2, 4); r(a, 3, 7, 3, 13); r(a, 18, 7, 3, 13); r(al, 4, 9, 1, 8); r(al, 19, 8, 1, 7); r(as, 5, 14, 1, 6); r(as, 18, 13, 1, 7); r(a, 2, 15, 2, 6); r(a, 20, 15, 2, 5); r(a, 5, 19, 2, 2); r(a, 17, 19, 2, 2);
+      r('#0c0c10', 6, 7, 5, 4); r('#0c0c10', 13, 7, 5, 4); r('#0c0c10', 5, 7, 14); r('#c7d2e4', 7, 8, 2, 1); r('#c7d2e4', 14, 8, 2, 1);
+      if (humor !== 'mal') { r(ps, 20, 20, 4, 2); r(p, 20, 17, 4, 4); r(p, 20, 14, 1, 3); r(p, 23, 14, 1, 3); r(ps, 21, 18, 2, 1); }
+    }),
+  };
+  const conocido = (quien) => { const cara = CAMEO[quien](S.servidos >= 14); return ['bien', 'meh', 'mal'].map((h) => imagen(cara(h), 'boca-' + h)).join(''); };
 
   /* Sebas en escena: camina hasta donde lo necesitan */
   const actor = { x: 0, meta: 0, pose: 'quieto', hasta: 0, q: 0, color: '#cf2310', clave: '' };
@@ -142,13 +178,14 @@
   const paciencia = () => Math.max(11, 30 - S.servidos * 0.55), cadencia = () => Math.max(2.1, 7.5 - S.servidos * 0.16);
   // Nadie pide lo mismo dos veces seguidas: se reparte de un mazo que se va agrandando
   function pide() {
+    const par = [5, 17, 31, 47, 65].findIndex((n) => S.total === n || S.total === n + 1); if (par >= 0) { const quien = S.total % 2 ? 'luis' : 'fer'; return { ...LUIS, quien, par, extra: `para ${quien === 'luis' ? 'Luis' : 'Fer'}` }; }
     const hay = Math.min(TRAGOS.length, 3 + Math.floor(S.total * 0.6)); if (S.total < 3) return TRAGOS[S.total];
     if (S.total > 6 && Math.random() < 0.1 && !vivos().some((g) => g.t.libre)) return { n: '¡Sorpresa!', libre: 1, r: [], c: '#e07ab0', tono: 2100 };
     if (!S.mazo.length) S.mazo = TRAGOS.slice(0, hay).sort(() => Math.random() - 0.5);
     let i = S.mazo.findIndex((t) => !vivos().some((g) => g.t.n === t.n) && t.n !== S.ultimo); let t = S.mazo.splice(Math.max(0, i), 1)[0]; S.ultimo = t.n;
     if (S.total > 9 && Math.random() < 0.22) { // y algunos lo piden a su manera
       if (t.r.includes('almibar') && t.r.length > 3) t = { ...t, r: t.r.filter((k) => k !== 'almibar'), extra: 'sin azúcar' };
-      else if (t.r.includes('limon') && !t.r.includes('menta')) t = { ...t, r: [...t.r, 'menta'], extra: 'con menta' };
+      else if ((t.r.includes('limon') || t.r.includes('lima')) && !t.r.includes('menta') && t.r.length < 5) t = { ...t, r: [...t.r, 'menta'], extra: 'con menta' };
       else if (!t.r.includes('naranja') && t.r.length < 4) t = { ...t, r: [...t.r, 'naranja'], extra: 'con triple sec' };
     }
     return t;
@@ -160,7 +197,7 @@
     const i = [1, 2, 0, 3].filter((x) => !S.gente[x])[0], t = pide(), el = document.createElement('div'), modo = t.libre ? 'como quieras' : t.b ? 'batido' : 'revuelto';
     el.className = 'cliente'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', t.libre ? 'Pide una sorpresa: tres ingredientes cualquiera' : `Pide ${t.n}: ${t.r.map((k) => ING[k][0]).join(', ')}. Va ${modo}`);
     const filas = t.libre ? [1, 2, 3].map(() => '<li style="--c:#e07ab0"><i></i>?</li>') : t.r.map((k) => `<li style="--c:${ING[k][1]}"><i></i>${ING[k][0]}</li>`);
-    el.innerHTML = `<div class="pedido"><b>${t.n}</b>${t.extra ? `<em>${t.extra}</em>` : ''}<ol>${filas.join('')}</ol><span class="modo ${t.b ? 'bat' : ''}">${modo}</span><span class="espera"><i></i></span></div><div class="cuerpo">${persona()}</div>`;
+    el.innerHTML = `<div class="pedido"><b>${t.n}</b>${t.extra ? `<em>${t.extra}</em>` : ''}<ol>${filas.join('')}</ol><span class="modo ${t.b ? 'bat' : ''}">${modo}</span><span class="espera"><i></i></span></div><div class="cuerpo">${t.quien ? conocido(t.quien) : persona()}</div>`;
     const g = { t, el, i, max: paciencia() + Math.max(0, t.r.length - 3) * 3, barra: el.querySelector('.espera i'), li: [...el.querySelectorAll('li')] }; g.p = g.max; S.total++;
     lugares[i].replaceChildren(el); S.gente[i] = g; pinta(); return true;
   }
@@ -191,6 +228,9 @@
     setTimeout(() => { if (actor.pose === 'bate' || actor.pose === 'revuelve') actuar('sirve', 750, { color: g.t.c, meta: Math.min(col.left + col.width / 2 - izq - (W_S * U) / 2, ancho - W_S * U * 0.95) }); }, 270);
     pinta(); reinicia($('copa'), batido ? 'bate' : 'gira'); libera(g, 1000);
     if (S.racha && S.racha % 8 === 0) { vivos().forEach((x) => { x.p = x.max; }); reinicia($('flash'), 'va'); suena.trueno(); setTimeout(() => actuar('fiesta', 900), 300); avisar('¡Rayo! Todos se calmaron.', 1900); }
+    if (g.t.quien) { // cuando los dos tienen su Luis, invitan
+      if (S.par === g.t.par) { vivos().forEach((x) => { x.p = x.max; }); setTimeout(() => actuar('fiesta', 900), 300); avisar('Luis y Fer invitan la ronda.', 2200); } else { S.par = g.t.par; avisar(`¡Salud, ${g.t.quien === 'luis' ? 'Luis' : 'Fer'}!`, 1500); }
+    }
     if (!vivos().length) S.prox = Math.min(S.prox, 0.7);
   }
   function libera(g, ms) { const s = S; setTimeout(() => { if (S !== s) return; g.el.remove(); S.gente[g.i] = null; }, ms); }
@@ -227,11 +267,11 @@
   });
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || !S || !S.anda) return; const i = TECLAS.indexOf(e.key.toLowerCase());
-    if (e.key.length === 1 && i >= 0) { e.preventDefault(); if (!e.repeat) echar(ORDEN[i]); } else if ('bn'.includes(e.key.toLowerCase()) || e.key === 'Backspace') { e.preventDefault(); if (e.repeat) return; if (e.key === 'Backspace') $('tirar').click(); else servir(e.key.toLowerCase() === 'b'); }
+    if (e.key.length === 1 && i >= 0) { e.preventDefault(); if (!e.repeat) echar(ORDEN[i]); } else if ('nm'.includes(e.key.toLowerCase()) || e.key === 'Backspace') { e.preventDefault(); if (e.repeat) return; if (e.key === 'Backspace') $('tirar').click(); else servir(e.key.toLowerCase() === 'n'); }
   });
   document.querySelectorAll('.telon-sebas').forEach((c) => { c.width = W_S; c.height = H_S; const x = c.getContext('2d'), fin = !!c.closest('#telon-fin'); let u = -1; setInterval(() => { if (c.closest('.telon').hidden) return; const n = Math.floor(performance.now() / 420) % (fin ? 2 : 6); if (n === u) return; u = n; x.clearRect(0, 0, W_S, H_S); x.drawImage(cuadroDe(fin ? { pose: 'mal', q: n, color: '#cf2310' } : { pose: n < 3 ? 'quieto' : n === 3 ? 'sirve' : n === 4 ? 'sirve' : 'quieto', q: n % 2, color: '#dfcf90' }), 0, 0); }, 100); });
   addEventListener('resize', medir); medir(); actor.x = actor.meta;
   sonido(); if (record) $('record').textContent = `Tu mejor noche: ${record}.`;
   S = { anda: false, gente: [null, null, null, null], vaso: [], servidos: 0, racha: 0, vidas: 3, prox: 9, total: 0, mazo: [], ultimo: '' }; vidas(); pinta(); requestAnimationFrame(cuadro);
-  if (/prueba/.test(location.hash)) window.__juego = { sebas, estado: () => S, echar, servir };
+  if (/prueba/.test(location.hash)) window.__juego = { CAMEO, sebas, estado: () => S, echar, servir };
 })();

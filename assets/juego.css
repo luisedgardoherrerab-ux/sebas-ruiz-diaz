@@ -77,7 +77,6 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 @keyframes bate{20%{transform:translateY(-16px) rotate(-9deg)}45%{transform:translateY(5px) rotate(8deg)}70%{transform:translateY(-10px) rotate(-6deg)}}
 .mandos .guia:not(:disabled){animation:late .5s infinite alternate}
 .mandos #tirar{min-height:32px;border-width:0;text-decoration:underline;text-underline-offset:.2em}
-.mandos kbd{display:none;font:400 .8rem var(--sans);opacity:.6;margin-left:.6em}
 .mandos{grid-column:3;position:relative;z-index:3;display:flex;flex-direction:column;gap:6px;align-self:center;padding-top:7px}
 .mandos button{font-weight:700;min-height:44px;border:2px solid #fff9;color:#fff}
 .mandos .hacer{min-height:44px;font-size:1.05rem;font-weight:700}
@@ -86,7 +85,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 @keyframes late{to{box-shadow:0 0 0 5px #efebe055}}
 
 /* Botellas */
-.botellas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#45463f;padding-bottom:env(safe-area-inset-bottom)}
+.botellas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:#45463f;padding-bottom:env(safe-area-inset-bottom)}
 .botella{position:relative;background:var(--carbon);display:grid;grid-template-rows:1fr auto;justify-items:center;height:clamp(60px,10.400vh,104px);padding:7px 2px 6px;font-size:clamp(.9rem,1.2vw,1.05rem);line-height:1.200}
 .botella img{height:100%;min-height:0;width:100%;object-fit:contain;transition:transform .12s;transform-origin:50% 100%}
 .botella:active img,.botella.toca img{transform:rotate(-14deg)}
@@ -119,14 +118,13 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .chico{font-size:.875rem;color:var(--caliza);margin-top:26px}
 
 @media (min-width:760px){
-  .botellas{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .botellas{grid-template-columns:repeat(5,minmax(0,1fr))}
   .cliente{padding-top:14px}
   .pedido{padding:10px 12px}
   .pedido b{min-height:0}
   .en-mano{width:60px;margin-left:24px}
   .mandos .guia:not(:disabled){animation:late .5s infinite alternate}
 .mandos #tirar{min-height:32px;border-width:0;text-decoration:underline;text-underline-offset:.2em}
-.mandos kbd{display:none;font:400 .8rem var(--sans);opacity:.6;margin-left:.6em}
 .mandos{grid-column:3;position:relative;z-index:3;max-width:220px;width:100%;justify-self:end}
 }
 @media (min-width:760px){
@@ -157,3 +155,9 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 }
 
 @media (max-width:420px){.pedido li{font-size:.8rem;gap:3px}.pedido li i{width:9px;height:9px}.pedido{padding-left:5px;padding-right:3px}.modo{font-size:.74rem;padding:1px 3px 2px}}
+
+.mandos kbd{display:none;font:400 .8rem var(--sans);opacity:.6;margin-left:.6em}
+@media (hover:hover) and (min-width:760px){.mandos kbd{display:inline}}
+@media (min-width:760px){.botella{height:clamp(50px,8vh,84px);padding:5px 2px 4px}}
+@media (max-width:420px){.botella{font-size:.84rem}}
+@media (max-height:520px){.botellas{grid-template-columns:repeat(8,minmax(0,1fr))}.botella{height:48px;padding:3px 2px 2px}}
