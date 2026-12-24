@@ -131,7 +131,8 @@
   const conocido = (quien) => { const cara = CAMEO[quien](S.servidos >= 14); return ['bien', 'meh', 'mal'].map((h) => imagen(cara(h), 'boca-' + h)).join(''); };
 
   // Tommy: se asoma con un cajón de botellas. q: 0 y 1 se mueve, 2 se ríe
-  const LETRAS = { T: ['111', '010', '010', '010', '010'], O: ['111', '101', '101', '101', '111'], M: ['10001', '11011', '10101', '10001', '10001'], Y: ['101', '101', '010', '010', '010'] };
+  const LETRAS = { T: ['111', '010', '010', '010', '010'], O: ['111', '101', '101', '101', '111'], M: ['10001', '11011', '10101', '10001', '10001'], Y: ['101', '101', '010', '010', '010'], R: ['110', '101', '110', '101', '101'], I: ['1', '1', '1', '1', '1'], A: ['010', '101', '111', '101', '101'] };
+  const letrero = (r, txt, x, y, c) => { for (const l of txt) { LETRAS[l].forEach((f, j) => [...f].forEach((v, i) => { if (v === '1') r(c, x + i, y + j); })); x += LETRAS[l][0].length + 1; } };
   const tommy = (q) => lienzo(40, 48, (r) => {
     const y = q === 1 ? 1 : 0, k = '#121015', h = '#38323c', p = '#e9b88f', ps = '#c78a63', g = '#6f7073', gs = '#54555a', gl = '#8b8c90', bb = '#4b3329';
     // pelo largo por detrás
@@ -151,6 +152,27 @@
     r('#7a4a22', 2, 36, 36, 12); r('#a8692f', 3, 37, 34, 10); r('#c07c3b', 3, 37, 34, 1);
     let x = 9; for (const l of 'TOMMY') { LETRAS[l].forEach((f, j) => [...f].forEach((v, i) => { if (v === '1') r('#fff3d6', x + i, 40 + j); })); x += LETRAS[l][0].length + 1; }
     [[0, 3], [36, 36]].forEach(([m, a]) => { r(p, m, 39, 4, 6); r(ps, m, 44, 4, 1); r('#c9c2b1', m, 41, 4, 1); r('#4b4a55', m + 1, 42, 2, 1); });
+  });
+
+  // Morita: visera naranja, anteojos finitos, labios rojos y cámara. q: 0 y 1 se mueve, 2 dispara
+  const morita = (q) => lienzo(40, 48, (r) => {
+    const y = q === 1 ? 1 : 0, k = '#3b1c28', h = '#6b2f42', p = '#f0c3a0', ps = '#cf9670', n = '#17151a', t = '#5a5560';
+    r(k, 11, 8 + y, 18, 14); r(k, 10, 15 + y, 4, 9); r(k, 26, 15 + y, 4, 9); r(h, 11, 16 + y, 1, 7); r(h, 28, 16 + y, 1, 7);
+    // remera blanca y brazos tatuados
+    r('#d9d2c3', 7, 28, 26, 20); r('#f6f2e9', 8, 27, 24, 21); r('#f6f2e9', 11, 26 + y, 18, 2); r(ps, 16, 21 + y, 8, 7); r(p, 17, 24 + y, 6, 4); r(t, 17, 24 + y, 1, 3); r(t, 18, 26 + y, 2, 1); r('#e6dfd0', 24, 30, 5, 1);
+    // cara
+    r(ps, 12, 10 + y, 16, 9); r(p, 13, 9 + y, 14, 11); r(p, 14, 20 + y, 12, 1); r(p, 16, 21 + y, 8, 1); r(ps, 11, 13 + y, 1, 3); r(ps, 28, 13 + y, 1, 3); r('#d9dde3', 11, 16 + y); r('#d9dde3', 28, 16 + y); r('#eaa389', 14, 16 + y, 2, 1); r('#eaa389', 24, 16 + y, 2, 1);
+    r(n, 15, 12 + y, 3, 1); r(n, 22, 12 + y, 3, 1); r(n, 16, 13 + y, 2, 2); r(n, 22, 13 + y, 2, 2); r(ps, 19, 15 + y, 2, 1);
+    r('#ffffff40', 14, 12 + y, 5, 4); r('#ffffff40', 21, 12 + y, 5, 4); r('#e9b84f', 14, 12 + y, 5, 1); r('#e9b84f', 21, 12 + y, 5, 1); r('#e9b84f', 19, 13 + y, 2, 1); r('#e9b84f', 12, 13 + y, 2, 1); r('#e9b84f', 26, 13 + y, 2, 1);
+    r('#c2172c', 16, 17 + y, 8, 1); r('#c2172c', 17, 19 + y, 6, 1); r('#fffaf0', 17, 18 + y, 6, 1); r('#c2172c', 16, 18 + y); r('#c2172c', 23, 18 + y);
+    // visera transparente naranja
+    r('#f2843a', 13, 2 + y, 14, 5); r('#ffab66', 14, 1 + y, 12, 1); r('#ffc08a', 15, 3 + y, 4, 2); r('#f8efe2', 11, 6 + y, 18, 2); r('#ee6f24', 9, 8 + y, 22, 2); r('#ff9a50', 10, 8 + y, 12, 1); r('#c9551a', 11, 10 + y, 18, 1);
+    // cámara
+    const c = q === 2 ? 10 : 29 + y; if (q !== 2) { r('#2a2a2e', 13, 26 + y, 1, 5); r('#2a2a2e', 26, 26 + y, 1, 5); }
+    r(n, 11, c, 18, 11); r('#35353c', 12, c + 1, 16, 9); r('#b9bcc2', 12, c, 16, 2); r(n, 17, c - 2, 6, 3); r('#d8dadf', 18, c - 1, 4, 1); r('#c2172c', 13, c - 1, 2, 1);
+    r('#0b0b0e', 15, c + 2, 10, 8); r('#4a4b54', 16, c + 2, 8, 8); r('#12131a', 17, c + 3, 6, 6); r('#4c7fb0', 18, c + 4, 3, 3); r('#cfe9f2', 18, c + 4, 1, 1); if (q === 2) { r('#ffffff', 16, c - 4, 8, 4); r('#fff3b0', 14, c - 5, 2, 2); r('#fff3b0', 24, c - 5, 2, 2); r('#fff3b0', 19, c - 7, 2, 2); }
+    [[4, 7], [29, 30]].forEach(([b, m], i) => { r(p, b, 29, 7, 8); r(ps, b, 36, 7, 1); if (q === 2) r(p, b + (i ? -1 : 2), 18, 6, 14); r(t, b + 1, 30, 3, 2); r(t, b + 3, 33, 3, 2); r(t, b + 1, 35, 2, 1); r(p, i ? 27 : 9, c + 4, 4, 5); r(ps, i ? 27 : 9, c + 8, 4, 1); });
+    letrero(r, 'MORITA', 9, 42, '#c2172c');
   });
 
   /* Sebas en escena: camina hasta donde lo necesitan */
@@ -190,6 +212,8 @@
     bate: () => audio((t) => { for (let k = 0; k < 4; k++) ruido(t + k * 0.075, 3600 + Math.random() * 1800, 0.06, 0.4, 5); }),
     chin: (hz) => audio((t) => [[1, 0.06, 1], [1.045, 0.035, 0.9], [2.32, 0.03, 0.5], [4.25, 0.012, 0.25]].forEach(([k, g, d]) => nota(t, hz * k, d, g))),
     rompe: () => audio((t) => { ruido(t, 5200, 0.35, 0.5, 1); for (let k = 0; k < 7; k++) nota(t + Math.random() * 0.22, 2200 + Math.random() * 4200, 0.22, 0.035); }),
+    camara: () => audio((t) => { nota(t, 1200, 0.5, 0.025, 'sine', 5200); }),
+    clic: () => audio((t) => { ruido(t, 3200, 0.05, 0.7, 2); ruido(t + 0.09, 1800, 0.07, 0.6, 2); nota(t + 0.12, 5200, 0.5, 0.03, 'sine', 2600); }),
     tommy: () => audio((t) => [0, 0.09, 0.2].forEach((d, i) => { nota(t + d, 1900 + i * 420, 0.18, 0.05); nota(t + d, 4300 + i * 300, 0.1, 0.02); })),
     aura: () => audio((t) => { [220, 330, 440, 660, 880].forEach((hz, i) => nota(t + i * 0.07, hz, 0.9, 0.06, 'triangle', hz * 1.5)); nota(t, 60, 1.400, 0.16, 'sine', 120); }),
     trueno: () => audio((t) => { ruido(t, 2400, 0.12, 0.6, 0.6); ruido(t + 0.05, 85, 1.500, 2.200, 0.7); }),
@@ -269,19 +293,32 @@
     }
     if (!vivos().length) S.prox = Math.min(S.prox, 0.7);
   }
-  /* Tommy: se asoma de golpe; si lo tocás, Sebas gana aura y todo va en cámara lenta */
-  const tom = document.createElement('button'); tom.type = 'button'; tom.className = 'tommy'; tom.hidden = true; tom.setAttribute('aria-label', 'Tocá a Tommy');
-  tom.innerHTML = imagen(tommy(0), 'uno') + imagen(tommy(1), 'dos') + imagen(tommy(2), 'tres'); $('clientes').append(tom);
-  function asoma() {
-    const s = S; s.tomVino = (s.tomVino || 0) + 1; tom.className = `tommy ${Math.random() < 0.5 ? 'izq' : 'der'}`; tom.hidden = false; tom.dataset.libre = '1'; suena.tommy();
-    if (s.tomVino <= 2) avisar('¡Tocá a Tommy!', 1500); clearTimeout(s.tomT); s.tomT = setTimeout(() => { if (S === s && tom.dataset.libre) { tom.dataset.libre = ''; tom.classList.add('chau'); setTimeout(() => { if (S === s) tom.hidden = true; }, 260); } }, Math.max(1500, 2600 - s.tomVino * 150));
+  /* Se asoman de golpe: Tommy da aura (cámara lenta) y Morita saca una foto (todos quietos) */
+  const tom = document.createElement('button'); tom.type = 'button'; tom.className = 'tommy'; tom.hidden = true; $('clientes').append(tom);
+  const VISITA = { tommy: { h: [0, 1, 2].map((q) => imagen(tommy(q), ['uno', 'dos', 'tres'][q])).join(''), n: 'Tommy' }, morita: { h: [0, 1, 2].map((q) => imagen(morita(q), ['uno', 'dos', 'tres'][q])).join(''), n: 'Morita' } };
+  let congela = 0;
+  function asoma(quien) {
+    const s = S; s.vino = s.vino || { tommy: 0, morita: 0 }; quien = quien || (s.vino.tommy === s.vino.morita ? (s.vino.tommy ? azar(['tommy', 'morita']) : 'tommy') : s.vino.tommy < s.vino.morita ? 'tommy' : 'morita');
+    const veces = ++s.vino[quien]; tom.innerHTML = VISITA[quien].h; tom.setAttribute('aria-label', `Tocá a ${VISITA[quien].n}`); tom.className = `tommy ${Math.random() < 0.5 ? 'izq' : 'der'}`; tom.hidden = false; tom.dataset.libre = quien; quien === 'tommy' ? suena.tommy() : suena.camara();
+    if (veces <= 2) avisar(`¡Tocá a ${VISITA[quien].n}!`, 1500); clearTimeout(s.tomT); s.tomT = setTimeout(() => { if (S === s && tom.dataset.libre) { tom.dataset.libre = ''; tom.classList.add('chau'); setTimeout(() => { if (S === s) tom.hidden = true; }, 260); } }, Math.max(1500, 2600 - veces * 150));
   }
-  function aura() {
-    if (!S || !S.anda || !tom.dataset.libre) return; const s = S; tom.dataset.libre = ''; clearTimeout(s.tomT); tom.classList.add('toque'); setTimeout(() => { if (S === s) tom.hidden = true; }, 520);
-    s.aura = (s.aura || 0) + 1000; auraHasta = performance.now() + 7000; juego.classList.add('con-aura'); suena.aura(); actuar('fiesta', 800); avisar('+1000 de aura', 1700);
+  function toca() {
+    if (!S || !S.anda || !tom.dataset.libre) return; const s = S, quien = tom.dataset.libre; tom.dataset.libre = ''; clearTimeout(s.tomT); tom.classList.add('toque'); setTimeout(() => { if (S === s) tom.hidden = true; }, quien === 'tommy' ? 520 : 800);
+    if (quien === 'tommy') { s.aura = (s.aura || 0) + 1000; auraHasta = performance.now() + 7000; juego.classList.add('con-aura'); suena.aura(); actuar('fiesta', 800); avisar('+1000 de aura', 1700); return; }
+    tom.classList.add('dispara'); congela = performance.now() + 5000; juego.classList.add('con-foto'); suena.clic(); reinicia($('flash'), 'va'); actuar('fiesta', 900); vivos().forEach((g) => { g.p = Math.min(g.max, g.p + g.max * 0.25); }); avisar('¡Quietos para la foto!', 1700);
+    const foto = revelar(); (s.fotos = s.fotos || []).push(foto); const m = $('revelada'); m.src = foto; reinicia(m, 'va');
   }
-  tom.addEventListener('pointerdown', (e) => { e.preventDefault(); aura(); }); tom.addEventListener('click', aura);
-  const sinAura = () => { auraHasta = 0; juego.classList.remove('con-aura', 'se-va'); };
+  // La foto se arma con quienes están en la barra en ese momento
+  function revelar() {
+    const e = 4, c = document.createElement('canvas'); c.width = 100 * e; c.height = 112 * e; const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.fillStyle = '#f8f4ea'; x.fillRect(0, 0, c.width, c.height);
+    x.save(); x.beginPath(); x.rect(6 * e, 6 * e, 88 * e, 84 * e); x.clip(); const id = $('clientes').dataset.lugar;
+    if (FONDOS[id]) x.drawImage(lienzo(200, 90, FONDOS[id]), 50, 0, 100, 90, 0, 0, 100 * e, 90 * e); else { x.fillStyle = '#956c49'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#7f5a3b'; for (let i = 14; i < 100; i += 16) x.fillRect(i * e, 0, e, c.height); }
+    const g = S.gente.filter(Boolean); g.forEach((q, i) => { const im = q.el.querySelector('.boca-bien'); if (im) x.drawImage(im, (50 + (i - (g.length - 1) / 2) * 21 - 15) * e, 25 * e, 30 * e, 32.5 * e); });
+    x.fillStyle = '#1c1c1a'; x.fillRect(0, 57 * e, c.width, 2 * e); x.fillStyle = '#737B55'; x.fillRect(0, 59 * e, c.width, 40 * e); x.drawImage(sebas({ pose: 'fiesta', q: 0 }), 28 * e, 45 * e, 44 * e, 46 * e); x.restore();
+    x.fillStyle = '#292a27'; x.font = `${11 * e}px Pixel, monospace`; x.textAlign = 'center'; x.fillText(`${S.servidos} ${S.servidos === 1 ? 'trago' : 'tragos'}`, 50 * e, 105 * e); return c.toDataURL('image/png');
+  }
+  tom.addEventListener('pointerdown', (e) => { e.preventDefault(); toca(); }); tom.addEventListener('click', toca);
+  const sinAura = () => { auraHasta = 0; juego.classList.remove('con-aura', 'se-va'); }, sinFoto = () => { congela = 0; juego.classList.remove('con-foto'); };
 
   function libera(g, ms) { const s = S; setTimeout(() => { if (S !== s) return; g.el.remove(); S.gente[g.i] = null; }, ms); }
   function pierde(g) {
@@ -291,8 +328,9 @@
   function cuadro(t) {
     requestAnimationFrame(cuadro); let dt = Math.min(0.1, (t - previo) / 1000); previo = t; moverSebas(t, dt); if (!S || !S.anda) return;
     if (auraHasta) { if (t > auraHasta) sinAura(); else juego.classList.toggle('se-va', auraHasta - t < 1400); }
-    if (!auraHasta && S.servidos >= 3 && tom.hidden) { S.tomEn = (S.tomEn ?? 5) - dt; if (S.tomEn <= 0) { S.tomEn = 18 + Math.random() * 14; asoma(); } }
-    if (auraHasta) dt *= 0.25;
+    if (congela && t > congela) sinFoto();
+    if (!auraHasta && !congela && S.servidos >= 3 && tom.hidden) { S.tomEn = (S.tomEn ?? 5) - dt; if (S.tomEn <= 0) { S.tomEn = 14 + Math.random() * 11; asoma(); } }
+    if (auraHasta) dt *= 0.25; if (congela) dt = 0;
     S.prox -= dt; if (S.prox <= 0) S.prox = entra() ? cadencia() * (0.85 + Math.random() * 0.3) : 0.4;
     for (const g of vivos()) {
       g.p -= dt; const f = Math.max(0, g.p / g.max); g.barra.style.transform = `scaleX(${f.toFixed(3)})`;
@@ -300,14 +338,15 @@
     }
   }
   function empieza() {
-    lugares.forEach((l) => l.replaceChildren()); S = { anda: true, gente: [null, null, null, null], vaso: [], servidos: 0, racha: 0, vidas: 3, prox: 0.2, total: 0, mazo: [], ultimo: '' }; lugar('bar'); tom.hidden = true; tom.dataset.libre = ''; sinAura();
+    lugares.forEach((l) => l.replaceChildren()); S = { anda: true, gente: [null, null, null, null], vaso: [], servidos: 0, racha: 0, vidas: 3, prox: 0.2, total: 0, mazo: [], ultimo: '' }; lugar('bar'); tom.hidden = true; tom.dataset.libre = ''; sinAura(); sinFoto();
     $('telon-inicio').hidden = $('telon-fin').hidden = true; juego.dataset.estado = 'juega'; actor.pose = 'quieto'; medir(); vidas(); cuenta(); pinta(); audio(() => {});
   }
   const RANGOS = [[0, 'Rango: lavacopas.'], [5, 'Rango: ayudante de barra.'], [12, 'Rango: bartender.'], [22, 'Rango: capitán de barra.'], [35, 'Rango: te contrata Sebas.']];
   function fin() {
-    tom.hidden = true; sinAura(); const n = S.servidos, nuevo = n > record; if (nuevo) { record = n; try { localStorage.setItem('sebas-record', n); } catch (e) { /* sin guardar */ } }
+    tom.hidden = true; sinAura(); sinFoto(); const n = S.servidos, nuevo = n > record; if (nuevo) { record = n; try { localStorage.setItem('sebas-record', n); } catch (e) { /* sin guardar */ } }
     $('fin-texto').textContent = n === 0 ? 'No llegaste a servir ninguno.' : n === 1 ? 'Serviste un solo trago.' : `Serviste ${n} tragos.`; if (S.aura) $('fin-texto').textContent += ` Aura: ${S.aura}.`;
     $('fin-rango').textContent = `${RANGOS.filter(([m]) => n >= m).pop()[1]} ${nuevo ? 'Es tu mejor noche.' : `Tu mejor noche: ${record}.`}`;
+    const fotos = (S.fotos || []).slice(-3); $('fotos-fin').hidden = !fotos.length; $('fotos-fin').innerHTML = fotos.map((f, i) => `<a href="${f}" download="mi-noche-con-sebas-${i + 1}.png" aria-label="Guardar la foto ${i + 1}"><img class="px" src="${f}" alt="Foto de la barra que sacó Morita"></a>`).join('');
     $('telon-fin').hidden = false; $('otra').focus({ preventScroll: true });
   }
   const sonido = () => $('sonido').setAttribute('aria-pressed', son);
@@ -320,11 +359,11 @@
   });
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || !S || !S.anda) return; const i = TECLAS.indexOf(e.key.toLowerCase());
-    if (e.key.length === 1 && i >= 0) { e.preventDefault(); if (!e.repeat) echar(ORDEN[i]); } else if (e.key === ' ') { e.preventDefault(); aura(); } else if ('nm'.includes(e.key.toLowerCase()) || e.key === 'Backspace') { e.preventDefault(); if (e.repeat) return; if (e.key === 'Backspace') $('tirar').click(); else servir(e.key.toLowerCase() === 'n'); }
+    if (e.key.length === 1 && i >= 0) { e.preventDefault(); if (!e.repeat) echar(ORDEN[i]); } else if (e.key === ' ') { e.preventDefault(); toca(); } else if ('nm'.includes(e.key.toLowerCase()) || e.key === 'Backspace') { e.preventDefault(); if (e.repeat) return; if (e.key === 'Backspace') $('tirar').click(); else servir(e.key.toLowerCase() === 'n'); }
   });
   document.querySelectorAll('.telon-sebas').forEach((c) => { c.width = W_S; c.height = H_S; const x = c.getContext('2d'), fin = !!c.closest('#telon-fin'); let u = -1; setInterval(() => { if (c.closest('.telon').hidden) return; const n = Math.floor(performance.now() / 420) % (fin ? 2 : 6); if (n === u) return; u = n; x.clearRect(0, 0, W_S, H_S); x.drawImage(cuadroDe(fin ? { pose: 'mal', q: n, color: '#cf2310' } : { pose: n < 3 ? 'quieto' : n === 3 ? 'sirve' : n === 4 ? 'sirve' : 'quieto', q: n % 2, color: '#dfcf90' }), 0, 0); }, 100); });
   addEventListener('resize', medir); medir(); actor.x = actor.meta;
   sonido(); if (record) $('record').textContent = `Tu mejor noche: ${record}.`;
   S = { anda: false, gente: [null, null, null, null], vaso: [], servidos: 0, racha: 0, vidas: 3, prox: 9, total: 0, mazo: [], ultimo: '' }; vidas(); pinta(); requestAnimationFrame(cuadro);
-  if (/prueba/.test(location.hash)) window.__juego = { tommy, asoma, aura, CAMEO, sebas, estado: () => S, echar, servir };
+  if (/prueba/.test(location.hash)) window.__juego = { asoma, toca, tommy, morita,  CAMEO, sebas, estado: () => S, echar, servir };
 })();

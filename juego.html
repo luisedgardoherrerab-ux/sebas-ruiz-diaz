@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23292A27'/%3E%3Cpath d='M19 3 8 18h7l-3 11 12-16h-7z' fill='%23C9C2B1'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/pixel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/juego.css?v=8">
+<link rel="stylesheet" href="assets/juego.css?v=9">
 </head>
 <body>
 <main class="juego" id="juego" data-estado="inicio">
@@ -32,6 +32,7 @@
     <p class="aviso" id="aviso" role="status"></p>
   </section>
   <section class="botellas" id="botellas" aria-label="Ingredientes"></section>
+  <img class="revelada px" id="revelada" alt="">
   <div class="flash" id="flash" aria-hidden="true"></div>
 
   <div class="telon" id="telon-inicio">
@@ -43,7 +44,7 @@
         <li>Mirá qué pidió cada uno y poné los ingredientes, en el orden que quieras.</li>
         <li>Batí o revolvé, según el trago. Con gas, nunca se bate.</li>
         <li>Si alguien se cansa de esperar, se rompe una copa. A la tercera, se termina la noche.</li>
-        <li>Si se asoma Tommy, tocalo rápido: Sebas gana aura y todo va más lento.</li>
+        <li>Si se asoman Tommy o Morita, tocalos rápido: él le da aura a Sebas y ella saca una foto que frena a todos.</li>
       </ol>
       <button class="boton" id="abrir" type="button">Empezar la noche</button>
       <p class="record" id="record"></p>
@@ -55,12 +56,13 @@
       <h2>Se terminó la noche</h2>
       <p class="lema" id="fin-texto"></p>
       <p class="rango" id="fin-rango"></p>
+      <div class="fotos-fin" id="fotos-fin" hidden></div>
       <p class="acciones"><button class="boton" id="otra" type="button">Otra ronda</button><button class="boton hueco" id="compartir" type="button">Compartir</button></p>
       <p><a href="./#contacto">Pedirle uno de verdad a Sebas</a></p>
       <p class="chico">Beber con moderación. Prohibida su venta a menores de 18 años.</p>
     </div>
   </div>
 </main>
-<script src="assets/juego.js?v=8"></script>
+<script src="assets/juego.js?v=9"></script>
 </body>
 </html>

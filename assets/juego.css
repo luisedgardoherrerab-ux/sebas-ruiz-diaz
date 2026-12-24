@@ -187,3 +187,21 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .con-aura .espera i{background:#ff9d2e}
 
 @media (max-height:520px){.tommy{width:108px}}
+
+/* Morita y sus fotos */
+.tommy.toque.dispara{animation:dispara .8s forwards!important}
+@keyframes dispara{0%{transform:scale(1.06)}70%{transform:none}to{transform:translateY(105%)}}
+.juego::before{content:"";position:absolute;inset:14px;z-index:6;pointer-events:none;opacity:0;--e:#fff;background:linear-gradient(var(--e) 0 0) 0 0/38px 5px,linear-gradient(var(--e) 0 0) 0 0/5px 38px,linear-gradient(var(--e) 0 0) 100% 0/38px 5px,linear-gradient(var(--e) 0 0) 100% 0/5px 38px,linear-gradient(var(--e) 0 0) 0 100%/38px 5px,linear-gradient(var(--e) 0 0) 0 100%/5px 38px,linear-gradient(var(--e) 0 0) 100% 100%/38px 5px,linear-gradient(var(--e) 0 0) 100% 100%/5px 38px;background-repeat:no-repeat}
+.con-foto.juego::before{opacity:1}
+.con-foto .cuerpo{animation:none}
+.con-foto .cliente .boca-bien{display:inline!important}.con-foto .cliente .boca-meh,.con-foto .cliente .boca-mal{display:none!important}
+.con-foto .espera i{background:#8fc3d6}
+.revelada{position:absolute;z-index:7;left:50%;top:9%;width:clamp(120px,34vw,190px);margin-left:calc(clamp(120px,34vw,190px)/-2);opacity:0;pointer-events:none;box-shadow:0 0 0 3px #292a27}
+.revelada.va{animation:revela 2.6s .35s ease-out both}
+@keyframes revela{0%{opacity:0;transform:translateY(-30px) rotate(-9deg) scale(.7)}14%,72%{opacity:1;transform:rotate(-4deg)}to{opacity:0;transform:translateY(60px) rotate(7deg) scale(.5)}}
+.fotos-fin{display:flex;gap:12px;margin-top:20px}
+.fotos-fin a{display:block;width:min(29%,150px)}
+.fotos-fin a:nth-child(odd){transform:rotate(-3deg)}.fotos-fin a:nth-child(even){transform:rotate(3deg)}
+.fotos-fin img{display:block;width:100%;height:auto}
+@media (max-height:520px){.revelada{width:110px;margin-left:-55px;top:4%}.fotos-fin a{width:80px}}
+@media (max-width:759px){#telon-fin .chico{max-width:62%}}
