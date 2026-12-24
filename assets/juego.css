@@ -24,7 +24,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .sonido[aria-pressed=true] .tacha,.sonido[aria-pressed=false] .ondas{display:none}
 
 /* Clientes */
-.clientes{background:var(--oxido) repeating-linear-gradient(90deg,#0000 0 60px,#7f5a3b 60px 64px);image-rendering:pixelated;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 clamp(0px,4vw,80px);min-height:0}
+.clientes{position:relative;z-index:1;overflow:hidden;background:var(--oxido) repeating-linear-gradient(90deg,#0000 0 60px,#7f5a3b 60px 64px);image-rendering:pixelated;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 clamp(0px,4vw,80px);min-height:0}
 .clientes:not([data-lugar=bar]){background-size:cover;background-position:50% 100%;background-repeat:no-repeat}
 .copa-zona.gira{animation:gira .3s}
 .copa-zona.explota::after{content:"";position:absolute;inset:-60% -80% 20%;background:radial-gradient(circle,#f7ecd0 0 18%,#6b3420 19% 30%,#0000 31%) 0 0/34px 34px;animation:explota .55s steps(5) forwards}
@@ -148,6 +148,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 
 @media (max-width:389px){.pedido{padding-left:5px;padding-right:4px}.pedido b{font-size:.8rem}}
 
+@media (max-height:520px){.tommy{width:112px}}
 @media (max-height:520px){
   .juego{grid-template-rows:auto minmax(0,1fr) 84px auto}.arriba{padding-top:2px;padding-bottom:2px}.botella{height:48px;padding:3px 2px 2px}.cliente{padding-top:4px}
   .pedido{padding:5px 8px 6px}.cuerpo{margin-top:-18px}.mandos .hacer{min-height:24px;font-size:.9rem}.mandos{gap:2px}.mandos #tirar{min-height:20px;font-size:.8rem}
@@ -162,3 +163,27 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 @media (max-height:520px){.botellas{grid-template-columns:repeat(8,minmax(0,1fr))}.botella{height:48px;padding:3px 2px 2px}}
 
 @media (max-width:759px){.pedido.largo{padding-top:4px;padding-bottom:5px}.pedido.largo b{min-height:0}.pedido.largo em{font-size:.72rem}.pedido.largo ol{margin-top:1px}.pedido.largo li{font-size:.74rem;line-height:.95}.pedido.largo .modo{margin-top:2px;font-size:.68rem;padding:0 3px 1px}.pedido.largo .espera{margin-top:3px;height:4px}}
+
+/* Tommy y el aura */
+.tommy{position:absolute;bottom:0;z-index:3;width:clamp(132px,36vw,230px);max-height:78%;aspect-ratio:40/48;touch-action:none}
+.tommy img{position:absolute;inset:auto 0 0;width:100%;height:auto;pointer-events:none}
+.tommy .dos{animation:alterna .3s steps(1) infinite}
+@keyframes alterna{50%{opacity:0}}
+.tommy .tres,.tommy.toque .uno,.tommy.toque .dos{visibility:hidden}.tommy.toque .tres{visibility:visible}
+.tommy.izq{left:0;animation:izq .22s cubic-bezier(.2,1.4,.5,1)}
+.tommy.der{right:0;animation:der .22s cubic-bezier(.2,1.4,.5,1)}
+@keyframes izq{from{transform:translateX(-105%)}}
+@keyframes der{from{transform:translateX(105%)}}
+.tommy.izq.chau{animation:chaui .26s forwards ease-in}.tommy.der.chau{animation:chaud .26s forwards ease-in}
+@keyframes chaui{to{transform:translateX(-105%)}}
+@keyframes chaud{to{transform:translateX(105%)}}
+.tommy.toque{animation:toque .52s forwards!important}
+@keyframes toque{30%{transform:translateY(-22%) scale(1.08)}60%{transform:none}to{transform:translateY(105%)}}
+.juego::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .3s;box-shadow:inset 0 0 0 6px #ffd75e,inset 0 0 90px 10px #ff9d2ecc}
+.juego.con-aura::after{opacity:1}
+.juego.se-va::after{animation:sevael .28s infinite alternate}
+@keyframes sevael{to{opacity:.25}}
+.con-aura .cliente,.con-aura .cuerpo{animation-duration:1.8s}
+.con-aura .espera i{background:#ff9d2e}
+
+@media (max-height:520px){.tommy{width:108px}}
