@@ -14,12 +14,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23292A27'/%3E%3Cpath d='M19 3 8 18h7l-3 11 12-16h-7z' fill='%23C9C2B1'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/pixel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/juego.css?v=11">
+<link rel="stylesheet" href="assets/juego.css?v=12">
 </head>
 <body>
 <main class="juego" id="juego" data-estado="inicio">
   <header class="arriba">
     <a href="./" class="volver">Sebas Ruiz Díaz</a>
+    <p class="perreo-t" id="perreo-t"></p>
     <p class="cuenta"><span class="por2">x2</span> <b id="servidos">0</b> <span id="servidos-t">puntos</span></p>
     <div class="vidas" id="vidas" role="img" aria-label="Te quedan 3 copas"></div>
     <button class="sonido" id="sonido" type="button" aria-pressed="true" aria-label="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="ondas" d="M16 8.5q3 3.500 0 7M18.500 5.500q5.500 6.500 0 13"/><path class="tacha" d="m16 9 6 6m0-6-6 6"/></svg></button>
@@ -46,6 +47,7 @@
         <li>Si alguien se cansa de esperar, se rompe una copa. A la tercera, se termina la noche.</li>
         <li>Si se asoman Tommy o Morita, tocalos rápido: él le da aura a Sebas y ella saca una foto que frena a todos y te da puntos dobles.</li>
         <li>Cada tanto cae un desafío: alguien que viene de fiesta y pide una ráfaga de tragos.</li>
+        <li>Si escuchás ladridos, <b>arrancó el perreo</b>: entra todo el mundo a la vez.</li>
       </ol>
       <button class="boton" id="abrir" type="button">Empezar la noche</button>
       <p class="record" id="record"></p>
@@ -64,6 +66,6 @@
     </div>
   </div>
 </main>
-<script src="assets/juego.js?v=11"></script>
+<script src="assets/juego.js?v=12"></script>
 </body>
 </html>
