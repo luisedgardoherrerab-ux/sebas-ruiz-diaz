@@ -528,6 +528,7 @@
   const llama = async (d) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); try { return await (await fetch(RANKING, { method: 'POST', body: JSON.stringify(d), signal: c.signal })).json(); } catch (e) { return { error: 'No hay conexión con el ranking. Probá de nuevo.' }; } finally { clearTimeout(t); } };
   const diR = (t) => { $('rk-dice').textContent = t || ''; };
   function tablaR(r) {
+    r.top = (r.top || []).slice(0, 5); // los 5 mejores; si no entrás, tu puesto va abajo
     const o = $('rk-tabla'); o.replaceChildren(); (r.top || []).forEach((f, i) => { const li = document.createElement('li'); li.dataset.n = i + 1; const a = document.createElement('span'), b = document.createElement('b'); a.textContent = f.u; b.textContent = f.p; li.append(a, b); if (f.yo) li.className = 'yo'; o.append(li); });
     if (r.yo && r.yo.n > (r.top || []).length) { const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b'); li.dataset.n = r.yo.n; li.className = 'yo'; a.textContent = cuentaR.u; b.textContent = r.yo.p; li.append(a, b); o.append(li); }
     if (!o.children.length) diR('Todavía no hay nadie. Podés ser el primero.');
