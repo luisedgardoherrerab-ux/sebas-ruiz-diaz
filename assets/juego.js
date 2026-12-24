@@ -523,7 +523,7 @@
     $('telon-fin').hidden = false; $('telon-fin').scrollTop = 0; $('otra').focus({ preventScroll: true }); verRanking();
   }
   /* Ranking: usuario y clave. La dirección es la del script que guarda los puntajes; sin ella no se muestra */
-  const RANKING = (/prueba/.test(location.hash) && window.__ranking) || ''; let cuentaR = null; try { cuentaR = JSON.parse(localStorage.getItem('sebas-cuenta')); } catch (e) { /* sin guardar */ }
+  const RANKING = (/prueba/.test(location.hash) && window.__ranking) || 'https://script.google.com/macros/s/AKfycbzfjbCxJFeKP6dWfZnQfkw0LwDU8gXgYPZ4O3c5q7ERA9Pcwepz8DSWT7meNVX3xlTXJg/exec'; let cuentaR = null; try { cuentaR = JSON.parse(localStorage.getItem('sebas-cuenta')); } catch (e) { /* sin guardar */ }
   const guardaR = (c) => { cuentaR = c; try { c ? localStorage.setItem('sebas-cuenta', JSON.stringify(c)) : localStorage.removeItem('sebas-cuenta'); } catch (e) { /* sin guardar */ } };
   const llama = async (d) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); try { return await (await fetch(RANKING, { method: 'POST', body: JSON.stringify(d), signal: c.signal })).json(); } catch (e) { return { error: 'No hay conexión con el ranking. Probá de nuevo.' }; } finally { clearTimeout(t); } };
   const diR = (t) => { $('rk-dice').textContent = t || ''; };
