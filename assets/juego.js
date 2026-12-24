@@ -411,10 +411,10 @@
   }
   /* Perreo: la hora en que entra todo el mundo a la vez. Ladridos, perros, colores y reloj */
   const marcador = $('perreo-t'), cartel = document.createElement('div'), puerta = document.createElement('p'); cartel.className = 'cartel'; puerta.className = 'puerta'; cartel.hidden = puerta.hidden = true; $('clientes').append(cartel, puerta); $('clientes').style.setProperty('--huellas', `url(${huellas.toDataURL()})`);
-  const marcadorPerreo = () => { const p = S.perro; marcador.textContent = `¡Perreo! ${Math.max(0, Math.ceil(p.t))}`; puerta.hidden = p.afuera < 1; puerta.textContent = `${p.afuera} en la puerta`; };
+  const marcadorPerreo = () => { const p = S.perro; marcador.textContent = `¡Perro! ${Math.max(0, Math.ceil(p.t))}`; puerta.hidden = p.afuera < 1; puerta.textContent = `${p.afuera} en la puerta`; };
   function arrancaPerreo() {
     const s = S, raza = azar(PERROS); s.rondaP = (s.rondaP || 0) + 1; s.perro = { t: Math.min(40, 24 + s.rondaP * 3), hecho: 0, fase: 'intro', afuera: 10 + s.rondaP * 3, raza, corre: 1 }; juego.classList.add('con-perreo'); suena.ladra(3); setTimeout(() => S === s && s.perro && suena.ladra(2), 850);
-    cartel.innerHTML = `<div class="cabezota">${imagen(perrote(raza, 0), 'uno')}${imagen(perrote(raza, 1), 'dos')}</div><b>¡Arrancó el perreo!</b><span>Puntos dobles. Aguantá ${s.perro.t} segundos.</span>`; cartel.hidden = false; marcadorPerreo();
+    cartel.innerHTML = `<div class="cabezota">${imagen(perrote(raza, 0), 'uno')}${imagen(perrote(raza, 1), 'dos')}</div><b>¡Arrancó el perro!</b><span>Puntos dobles. Aguantá ${s.perro.t} segundos.</span>`; cartel.hidden = false; marcadorPerreo();
     setTimeout(() => { if (S !== s || !s.perro) return; cartel.hidden = true; s.perro.fase = 'va'; s.prox = 0; suena.compas(); s.perro.musica = setInterval(() => { if (S === s && s.anda && !document.hidden) suena.compas(); }, 2528); }, 2300);
   }
   function correPerro() {
@@ -422,7 +422,7 @@
   }
   function terminaPerreo() {
     const s = S, p = s.perro, bien = p.hecho >= 5, extra = bien ? (100 + p.hecho * 10) * (doble ? 2 : 1) : 0; p.fase = 'fin'; clearInterval(p.musica); s.puntos += extra; if (bien) { s.ganadosP = (s.ganadosP || 0) + 1; suena.triunfo(); actuar('fiesta', 1500); } else { suena.ladra(1); actuar('mal', 1100); } cuenta(); puerta.hidden = true;
-    cartel.innerHTML = `<div class="cabezota">${imagen(perrote(p.raza, 0), 'uno')}</div><b>${bien ? '¡Aguantaste el perreo!' : 'Te pasó por arriba'}</b><span>${bien ? `${p.hecho} tragos y +${extra} puntos` : 'Serví 5 o más y sumás puntos'}</span>`; cartel.hidden = false;
+    cartel.innerHTML = `<div class="cabezota">${imagen(perrote(p.raza, 0), 'uno')}</div><b>${bien ? '¡Aguantaste el perro!' : 'Te pasó por arriba'}</b><span>${bien ? `${p.hecho} tragos y +${extra} puntos` : 'Serví 5 o más y sumás puntos'}</span>`; cartel.hidden = false;
     setTimeout(() => { if (S !== s || !s.anda) return; vivos().forEach((g) => { g.p = g.max; }); sinPerreo(); s.perro = null; cambiaNoche(); s.perroEn = s.servidos + 16; s.jefeEn = Math.max(s.jefeEn, s.servidos + 5); s.prox = 2; }, 2100);
   }
   const sinPerreo = () => { if (S && S.perro) clearInterval(S.perro.musica); cartel.hidden = puerta.hidden = true; juego.classList.remove('con-perreo'); document.querySelectorAll('.perro').forEach((e) => e.remove()); };
@@ -454,13 +454,13 @@
   }
   function empieza() {
     sinPerreo();
-    lugares.forEach((l) => l.replaceChildren()); S = { anda: true, gente: [null, null, null, null], vaso: [], servidos: 0, jefeEn: 11, perroEn: /perreo/.test(location.hash) ? 0 : 19, puntos: 0, racha: 0, vidas: 3, prox: 0.2, total: 0, mazo: [], ultimo: '' }; lugar('bar'); tom.hidden = true; tom.dataset.libre = ''; sinAura(); sinFoto(); sinDoble(); sinJefe(); sinPerreo();
+    lugares.forEach((l) => l.replaceChildren()); S = { anda: true, gente: [null, null, null, null], vaso: [], servidos: 0, jefeEn: 11, perroEn: /perre?o/.test(location.hash) ? 0 : 19, puntos: 0, racha: 0, vidas: 3, prox: 0.2, total: 0, mazo: [], ultimo: '' }; lugar('bar'); tom.hidden = true; tom.dataset.libre = ''; sinAura(); sinFoto(); sinDoble(); sinJefe(); sinPerreo();
     $('telon-inicio').hidden = $('telon-fin').hidden = true; juego.dataset.estado = 'juega'; actor.pose = 'quieto'; medir(); vidas(); cuenta(); pinta(); audio(() => {});
   }
   const RANGOS = [[0, 'Rango: lavacopas.'], [5, 'Rango: ayudante de barra.'], [12, 'Rango: bartender.'], [22, 'Rango: capitán de barra.'], [35, 'Rango: te contrata Sebas.']];
   function fin() {
     tom.hidden = true; sinAura(); sinFoto(); sinDoble(); sinJefe(); sinPerreo(); const n = S.servidos, nuevo = S.puntos > record; if (nuevo) { record = S.puntos; try { localStorage.setItem('sebas-puntos', record); } catch (e) { /* sin guardar */ } }
-    $('fin-texto').textContent = n === 0 ? 'No llegaste a servir ninguno.' : `${S.puntos} puntos con ${n === 1 ? 'un trago' : `${n} tragos`}.${S.ganadosJ ? ` Desafíos: ${S.ganadosJ}.` : ''}${S.ganadosP ? ` Perreos: ${S.ganadosP}.` : ''}${S.aura ? ` Aura: ${S.aura}.` : ''}`;
+    $('fin-texto').textContent = n === 0 ? 'No llegaste a servir ninguno.' : `${S.puntos} puntos con ${n === 1 ? 'un trago' : `${n} tragos`}.${S.ganadosJ ? ` Desafíos: ${S.ganadosJ}.` : ''}${S.ganadosP ? ` Perros: ${S.ganadosP}.` : ''}${S.aura ? ` Aura: ${S.aura}.` : ''}`;
     $('fin-rango').textContent = `${RANGOS.filter(([m]) => n >= m).pop()[1]} ${nuevo ? 'Es tu mejor noche.' : `Tu mejor noche: ${record} puntos.`}`;
     const fotos = (S.fotos || []).slice(-3); $('fotos-fin').hidden = !fotos.length; $('fotos-fin').innerHTML = fotos.map((f, i) => `<a href="${f}" download="mi-noche-con-sebas-${i + 1}.png" aria-label="Guardar la foto ${i + 1}"><img class="px" src="${f}" alt="Foto de la barra que sacó Morita"></a>`).join('');
     $('telon-fin').hidden = false; $('otra').focus({ preventScroll: true });

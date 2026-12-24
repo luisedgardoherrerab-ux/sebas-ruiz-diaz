@@ -290,3 +290,4 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .con-perreo .cuerpo{animation:baila .632s infinite alternate ease-in-out}
 .con-perreo .lugar:nth-child(even) .cuerpo{animation-direction:alternate-reverse}
 .con-perreo.con-foto .cuerpo{animation:none}.con-perreo.con-foto .clientes,.con-foto .perro,.con-foto .perro img{animation-play-state:paused}
+.con-perreo:has(.cartel:not([hidden])) .aviso{visibility:hidden}
