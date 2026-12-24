@@ -192,7 +192,7 @@ details p{font-size:.9375rem}
 .cerco[aria-pressed=true] i{background:var(--c);opacity:1}
 .cerco:hover i{opacity:1}
 
-footer{background:var(--carbon);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:22px var(--lado) 30px;border-top:1px solid #c9c2b140;color:var(--caliza);font-size:.9375rem}
+footer{background:var(--carbon);display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:22px var(--lado) 30px;border-top:1px solid #c9c2b140;color:var(--caliza);font-size:.9375rem}
 
 @media (max-aspect-ratio:9/10){
   .tapa{padding-block:14px}
@@ -239,3 +239,4 @@ html:not(.gl) .escena{background:#1c1c1a url(sebas.webp) right bottom/auto 92% n
   html:not(.gl) .escena{background-size:auto 60%;background-position:100% 62%}
   html:not(.gl) .tallado{left:var(--lado);right:var(--lado);top:11vh;font-size:13.4vw}
 }
+.credito{display:inline-flex;align-items:center;gap:14px;color:inherit;text-decoration:none;min-height:44px}.credito svg{width:132px;height:40px;flex:none}.credito:hover span{text-decoration:underline;text-underline-offset:4px}
