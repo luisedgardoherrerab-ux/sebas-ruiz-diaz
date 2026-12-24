@@ -196,12 +196,21 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .con-foto .cuerpo{animation:none}
 .con-foto .cliente .boca-bien{display:inline!important}.con-foto .cliente .boca-meh,.con-foto .cliente .boca-mal{display:none!important}
 .con-foto .espera i{background:#8fc3d6}
-.revelada{position:absolute;z-index:7;left:50%;top:9%;width:clamp(120px,34vw,190px);margin-left:calc(clamp(120px,34vw,190px)/-2);opacity:0;pointer-events:none;box-shadow:0 0 0 3px #292a27}
+.revelada{position:absolute;z-index:7;left:50%;top:9%;max-width:44vw;max-height:33vh;translate:-50% 0;opacity:0;pointer-events:none;box-shadow:0 0 0 3px #292a27}
 .revelada.va{animation:revela 2.6s .35s ease-out both}
 @keyframes revela{0%{opacity:0;transform:translateY(-30px) rotate(-9deg) scale(.7)}14%,72%{opacity:1;transform:rotate(-4deg)}to{opacity:0;transform:translateY(60px) rotate(7deg) scale(.5)}}
-.fotos-fin{display:flex;gap:12px;margin-top:20px}
-.fotos-fin a{display:block;width:min(29%,150px)}
+.fotos-fin{display:flex;align-items:flex-start;gap:12px;margin-top:20px}
+.fotos-fin a{display:block;flex:0 1 auto;min-width:0}
 .fotos-fin a:nth-child(odd){transform:rotate(-3deg)}.fotos-fin a:nth-child(even){transform:rotate(3deg)}
-.fotos-fin img{display:block;width:100%;height:auto}
-@media (max-height:520px){.revelada{width:110px;margin-left:-55px;top:4%}.fotos-fin a{width:80px}}
+.fotos-fin img{display:block;max-width:100%;max-height:24vh;width:auto;height:auto}
+@media (max-height:520px){.revelada{max-height:58vh;top:4%}.fotos-fin a{width:80px}}
 @media (max-width:759px){#telon-fin .chico{max-width:62%}}
+
+.por2{display:none;background:#ffd75e;color:#292a27;font-size:1.1rem;padding:.05em .35em .1em;vertical-align:.12em}
+.con-doble .por2{display:inline-block;animation:salta .3s infinite alternate}
+.con-doble .cuenta b{color:#ffd75e}
+@keyframes salta{to{transform:translateY(-3px)}}
+.mas{position:absolute;left:50%;top:34%;translate:-50% 0;z-index:4;font-size:1.7rem;color:#fff;background:#292a27;padding:.05em .35em .1em;pointer-events:none;animation:sube 1.1s forwards ease-out}
+.mas.x2{background:#ffd75e;color:#292a27;font-size:2.1rem}
+@keyframes sube{0%{transform:translateY(20px) scale(.6)}20%{transform:none}75%{opacity:1}to{transform:translateY(-46px);opacity:0}}
+@media (max-height:520px){.fotos-fin a{width:auto}.fotos-fin img{max-height:26vh}}
