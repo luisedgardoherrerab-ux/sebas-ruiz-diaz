@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23292A27'/%3E%3Cpath d='M19 3 8 18h7l-3 11 12-16h-7z' fill='%23C9C2B1'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/pixel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/juego.css?v=14">
+<link rel="stylesheet" href="assets/juego.css?v=15">
 </head>
 <body>
 <main class="juego" id="juego" data-estado="inicio">
@@ -60,11 +60,23 @@
       <p class="rango" id="fin-rango"></p>
       <div class="fotos-fin" id="fotos-fin" hidden></div>
       <p class="acciones"><button class="boton" id="otra" type="button">Otra ronda</button><button class="boton hueco" id="compartir" type="button">Compartir</button></p>
+      <section class="ranking" id="ranking" aria-labelledby="rk-t" hidden>
+        <h3 id="rk-t">Ranking</h3>
+        <form id="rk-form" autocomplete="on">
+          <label>Usuario<input id="rk-u" name="username" autocomplete="username" maxlength="14" autocapitalize="none" spellcheck="false" required></label>
+          <label>Clave<input id="rk-k" name="password" type="password" autocomplete="current-password" minlength="4" maxlength="60" required></label>
+          <p class="rk-botones"><button class="boton" value="entrar">Entrar</button><button class="boton hueco" value="crear">Crear usuario</button></p>
+          <p class="rk-nota">No uses la clave del mail ni de otra cuenta.</p>
+        </form>
+        <p id="rk-dice" role="status"></p>
+        <ol id="rk-tabla"></ol>
+        <p id="rk-cuenta" hidden>Jugás como <b id="rk-quien"></b>. <button id="rk-salir" type="button">Salir</button></p>
+      </section>
       <p><a href="./#contacto">Pedirle uno de verdad a Sebas</a></p>
       <p class="chico">Beber con moderación. Prohibida su venta a menores de 18 años.</p>
     </div>
   </div>
 </main>
-<script src="assets/juego.js?v=14"></script>
+<script src="assets/juego.js?v=15"></script>
 </body>
 </html>

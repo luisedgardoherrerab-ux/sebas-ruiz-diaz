@@ -308,3 +308,21 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .mover[hidden]{display:none}
 @media (max-width:759px){.mesada.con-2{grid-template-columns:minmax(0,1.1fr) minmax(0,1.25fr) minmax(0,.85fr)}.mesada.con-3{grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr) minmax(0,.8fr)}.con-jefe .mesada{grid-template-columns:minmax(0,1.45fr) minmax(0,.72fr) minmax(0,.95fr)}.con-2 .hacer,.con-3 .hacer{font-size:1rem;padding-left:2px;padding-right:2px}}
 @media (max-height:520px){.tag{bottom:7px;font-size:.7rem}}
+
+/* Ranking */
+.ranking{position:relative;z-index:1;margin:26px 0;max-width:420px}
+.ranking h3{font:400 2rem/1 var(--sans);color:#ffd75e;margin-bottom:12px}
+.ranking form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ranking label{display:grid;gap:4px;font-size:1rem}
+.ranking input{font:inherit;font-size:1.15rem;width:100%;min-width:0;min-height:46px;padding:.2em .6em;border:2px solid var(--hueso);border-radius:0;background:#1c1c1a;color:var(--hueso)}
+.ranking input:focus{outline:3px solid #ffd75e;outline-offset:0}
+.rk-botones{grid-column:1/-1;display:flex;gap:10px}.rk-botones .boton{padding:.6em 1em;flex:1}.rk-botones .boton:disabled{opacity:.5}
+.rk-nota{grid-column:1/-1;font-size:.95rem;color:var(--caliza)}
+#rk-dice{margin:10px 0;min-height:1.2em}
+.telon #rk-tabla{margin:0;padding:0;list-style:none;counter-reset:none;max-width:none}
+#rk-tabla li{display:grid;grid-template-columns:2.2em 1fr auto;padding:.32em .6em .42em;margin:0;font-size:1.15rem;line-height:1.1;background:#1c1c1a}
+#rk-tabla li::before{content:attr(data-n);color:var(--caliza)}
+#rk-tabla li:nth-child(odd){background:#35362f}#rk-tabla li.yo{background:#ffd75e;color:#1c1c1a}#rk-tabla li.yo::before{color:inherit}
+#rk-tabla b{font-weight:400;font-variant-numeric:tabular-nums}
+#rk-cuenta{margin-top:12px}#rk-cuenta button{color:inherit;text-decoration:underline;min-height:44px;padding:0 .4em}
+@media (max-width:759px){#telon-fin:has(#ranking:not([hidden])) .telon-sebas{display:none}#telon-fin:has(#ranking:not([hidden])){padding-bottom:32px}}

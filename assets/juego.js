@@ -520,8 +520,29 @@
     $('fin-texto').textContent = n === 0 ? 'No llegaste a servir ninguno.' : `${S.puntos} puntos con ${n === 1 ? 'un trago' : `${n} tragos`}.${S.ganadosJ ? ` Desafíos: ${S.ganadosJ}.` : ''}${S.ganadosP ? ` Perros: ${S.ganadosP}.` : ''}${S.aura ? ` Aura: ${S.aura}.` : ''}`;
     $('fin-rango').textContent = `${RANGOS.filter(([m]) => n >= m).pop()[1]} ${nuevo ? 'Es tu mejor noche.' : `Tu mejor noche: ${record} puntos.`}`;
     const fotos = (S.fotos || []).slice(-3); $('fotos-fin').hidden = !fotos.length; $('fotos-fin').innerHTML = fotos.map((f, i) => `<a href="${f}" download="mi-noche-con-sebas-${i + 1}.png" aria-label="Guardar la foto ${i + 1}"><img class="px" src="${f}" alt="Foto de la barra que sacó Morita"></a>`).join('');
-    $('telon-fin').hidden = false; $('otra').focus({ preventScroll: true });
+    $('telon-fin').hidden = false; $('telon-fin').scrollTop = 0; $('otra').focus({ preventScroll: true }); verRanking();
   }
+  /* Ranking: usuario y clave. La dirección es la del script que guarda los puntajes; sin ella no se muestra */
+  const RANKING = (/prueba/.test(location.hash) && window.__ranking) || ''; let cuentaR = null; try { cuentaR = JSON.parse(localStorage.getItem('sebas-cuenta')); } catch (e) { /* sin guardar */ }
+  const guardaR = (c) => { cuentaR = c; try { c ? localStorage.setItem('sebas-cuenta', JSON.stringify(c)) : localStorage.removeItem('sebas-cuenta'); } catch (e) { /* sin guardar */ } };
+  const llama = async (d) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); try { return await (await fetch(RANKING, { method: 'POST', body: JSON.stringify(d), signal: c.signal })).json(); } catch (e) { return { error: 'No hay conexión con el ranking. Probá de nuevo.' }; } finally { clearTimeout(t); } };
+  const diR = (t) => { $('rk-dice').textContent = t || ''; };
+  function tablaR(r) {
+    const o = $('rk-tabla'); o.replaceChildren(); (r.top || []).forEach((f, i) => { const li = document.createElement('li'); li.dataset.n = i + 1; const a = document.createElement('span'), b = document.createElement('b'); a.textContent = f.u; b.textContent = f.p; li.append(a, b); if (f.yo) li.className = 'yo'; o.append(li); });
+    if (r.yo && r.yo.n > (r.top || []).length) { const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b'); li.dataset.n = r.yo.n; li.className = 'yo'; a.textContent = cuentaR.u; b.textContent = r.yo.p; li.append(a, b); o.append(li); }
+    if (!o.children.length) diR('Todavía no hay nadie. Podés ser el primero.');
+  }
+  async function verRanking() {
+    if (!RANKING) return; const s = S; $('ranking').hidden = false; $('rk-form').hidden = !!cuentaR; $('rk-cuenta').hidden = !cuentaR; if (cuentaR) $('rk-quien').textContent = cuentaR.u; diR('Cargando el ranking...');
+    let r = await llama(cuentaR ? { a: 'puntos', u: cuentaR.u, t: cuentaR.t, p: s.puntos, n: s.servidos } : { a: 'top' }); if (S !== s) return;
+    if (r.salir) { guardaR(null); $('rk-form').hidden = false; $('rk-cuenta').hidden = true; const m = r.error; r = await llama({ a: 'top' }); if (S !== s) return; diR(m); tablaR(r); return; }
+    diR(r.error || (cuentaR ? '' : 'Entrá o creá tu usuario para guardar esta noche.')); if (!r.error) tablaR(r);
+  }
+  $('rk-form').addEventListener('submit', async (e) => {
+    e.preventDefault(); const a = e.submitter && e.submitter.value === 'crear' ? 'crear' : 'entrar', u = $('rk-u').value.trim(), k = $('rk-k').value, bs = $('rk-form').querySelectorAll('button'); if (!u || !k) { diR('Completá usuario y clave.'); return; }
+    bs.forEach((b) => { b.disabled = true; }); diR(a === 'crear' ? 'Creando tu usuario...' : 'Entrando...'); const r = await llama({ a, u, k }); bs.forEach((b) => { b.disabled = false; }); if (r.error) { diR(r.error); return; } $('rk-k').value = ''; guardaR({ u: r.u, t: r.t }); verRanking();
+  });
+  $('rk-salir').addEventListener('click', () => { guardaR(null); verRanking(); });
   const sonido = () => $('sonido').setAttribute('aria-pressed', son);
   $('abrir').addEventListener('click', arranca); $('otra').addEventListener('click', arranca); $('batir').addEventListener('click', () => servir(true)); $('revolver').addEventListener('click', () => servir(false));
   $('tirar').addEventListener('click', () => { if (S && S.anda && S.vaso.length) { S.vaso = []; S.racha = 0; suena.mal(); pinta(); } });
@@ -535,7 +556,7 @@
     try { if (navigator.share) await navigator.share({ title: 'Ayudá a Sebas', text, url }); else { await navigator.clipboard.writeText(`${text} ${url}`); $('compartir').textContent = 'Copiado'; setTimeout(() => { $('compartir').textContent = 'Compartir'; }, 1600); } } catch (e) { /* canceló */ }
   });
   addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || !S || !S.anda) return; const i = TECLAS.indexOf(e.key.toLowerCase());
+    if (/INPUT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey || !S || !S.anda) return; const i = TECLAS.indexOf(e.key.toLowerCase());
     if ('123'.includes(e.key)) { elige(e.key - 1); return; }
     if (e.key.length === 1 && i >= 0) { e.preventDefault(); if (!e.repeat) echar(ORDEN[i]); } else if (e.key === ' ') { e.preventDefault(); toca(); } else if ('nm'.includes(e.key.toLowerCase()) || e.key === 'Backspace') { e.preventDefault(); if (e.repeat) return; if (e.key === 'Backspace') $('tirar').click(); else servir(e.key.toLowerCase() === 'n'); }
   });
