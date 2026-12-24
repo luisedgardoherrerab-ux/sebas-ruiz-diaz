@@ -85,7 +85,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 @keyframes late{to{box-shadow:0 0 0 5px #efebe055}}
 
 /* Botellas */
-.botellas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#45463f;padding-bottom:env(safe-area-inset-bottom)}
+.botellas{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;background:#45463f;padding-bottom:env(safe-area-inset-bottom)}
 .botella{position:relative;background:var(--carbon);display:grid;grid-template-rows:1fr auto;justify-items:center;height:clamp(60px,10.400vh,104px);padding:7px 2px 6px;font-size:clamp(.9rem,1.2vw,1.05rem);line-height:1.200}
 .botella img{height:100%;min-height:0;width:100%;object-fit:contain;transition:transform .12s;transform-origin:50% 100%}
 .botella:active img,.botella.toca img{transform:rotate(-14deg)}
@@ -118,7 +118,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .chico{font-size:.875rem;color:var(--caliza);margin-top:26px}
 
 @media (min-width:760px){
-  .botellas{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .botellas{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cliente{padding-top:14px}
   .pedido{padding:10px 12px}
   .pedido b{min-height:0}
@@ -160,7 +160,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .mandos kbd{display:none;font:400 .8rem var(--sans);opacity:.6;margin-left:.6em}
 @media (hover:hover) and (min-width:760px){.mandos kbd{display:inline}}
 @media (min-width:760px){.botella{height:clamp(56px,10.4vh,104px);padding:6px 2px 5px}}
-@media (max-height:520px){.botellas{grid-template-columns:repeat(8,minmax(0,1fr))}.botella{height:48px;padding:3px 2px 2px}}
+@media (max-height:520px){.botellas{grid-template-columns:repeat(2,minmax(0,1fr))}.botella{height:48px;padding:3px 2px 2px}}
 
 @media (max-width:759px){.pedido.largo{padding-top:4px;padding-bottom:5px}.pedido.largo b{min-height:0}.pedido.largo em{font-size:.72rem}.pedido.largo ol{margin-top:1px}.pedido.largo li{font-size:.74rem;line-height:.95}.pedido.largo .modo{margin-top:2px;font-size:.68rem;padding:0 3px 1px}.pedido.largo .espera{margin-top:3px;height:4px}}
 
@@ -214,3 +214,45 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .mas.x2{background:#ffd75e;color:#292a27;font-size:2.1rem}
 @keyframes sube{0%{transform:translateY(20px) scale(.6)}20%{transform:none}75%{opacity:1}to{transform:translateY(-46px);opacity:0}}
 @media (max-height:520px){.fotos-fin a{width:auto}.fotos-fin img{max-height:26vh}}
+
+/* Botellas por grupo */
+.grupo{display:grid;grid-template-columns:62px repeat(var(--n),minmax(0,1fr));gap:1px;min-width:0}
+.grupo p{display:flex;align-items:center;padding:2px 3px 2px 7px;background:var(--g);color:#fff;font-size:.72rem;line-height:1}
+.dest{--g:#956c49}.aper{--g:#a8322a}.sin{--g:#3f7185}.base{--g:#5f6a41}
+.grupo .botella{background:color-mix(in srgb,var(--g) 13%,#242522)}
+.grupo .botella.guia{background:color-mix(in srgb,var(--g) 45%,#3a3b35)}
+@media (min-width:760px){.grupo{grid-template-columns:104px repeat(var(--n),minmax(0,1fr))}.grupo p{font-size:1rem;padding:4px 8px 4px 12px}}
+@media (hover:hover) and (min-width:760px){.grupo .botella:hover{background:color-mix(in srgb,var(--g) 32%,#2d2e2a)}}
+@media (max-height:520px){.grupo{grid-template-columns:66px repeat(var(--n),minmax(0,1fr))}.grupo p{font-size:.72rem;padding:2px 3px 2px 6px}}
+
+/* Desafío */
+.con-jefe .lugar{visibility:hidden}
+.jefe{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:0 10px;padding:10px clamp(12px,12vw,240px) 0;background:#0005;animation:entraj .35s ease-out}
+@keyframes entraj{from{background:#fff8}}
+.reloj{grid-column:1/-1;height:14px;background:#1c1c1acc;border:2px solid var(--hueso);overflow:hidden}
+.reloj i{display:block;height:100%;background:#ffd75e;transform-origin:0 50%}
+.urge .reloj i{background:#e2402f}.urge .reloj{animation:sevael .25s infinite alternate}
+.quien{position:relative;min-height:0;transform-origin:50% 100%;animation:tambalea 1.5s infinite alternate ease-in-out}
+.quien img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.quien .dos{animation:alterna 1.1s steps(1) infinite}
+@keyframes tambalea{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.urge .quien{animation-duration:.5s}
+.hip{position:absolute;right:4%;top:16%;background:var(--hueso);color:var(--carbon);padding:.05em .4em .15em;animation:hip 2.3s infinite}
+@keyframes hip{0%,58%{opacity:0;transform:translateY(8px)}64%,84%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-12px)}}
+.ficha{align-self:center;min-height:0}
+.jefe .pedido{max-width:250px;margin:0;padding:10px 12px 12px;box-shadow:0 0 0 3px var(--hueso),0 0 0 6px var(--carbon)}
+.jefe .pedido em{font-size:.95rem;margin-bottom:3px}.jefe .pedido b{min-height:0;font-size:1.25rem}.jefe .pedido li{font-size:1.02rem;line-height:1.15;gap:6px}.jefe .pedido li i{width:12px;height:12px}.jefe .modo{font-size:.95rem}
+.van{display:flex;gap:5px;margin-top:14px}
+.van i{width:14px;height:14px;background:#1c1c1acc;border:2px solid var(--hueso)}.van i.ok{background:#ffd75e}
+.jefe.gana .quien{animation:gana 1.7s forwards ease-in}.jefe.duerme .quien{animation:duerme 1.7s forwards}
+.jefe.gana .ficha,.jefe.duerme .ficha,.jefe.gana .hip,.jefe.duerme .hip{visibility:hidden}
+@keyframes gana{25%{transform:translateY(-10%)}40%{transform:none}55%{transform:translateY(-10%)}70%{transform:none}to{transform:translateX(-160%)}}
+@keyframes duerme{35%,100%{transform:rotate(38deg) translateY(12%)}}
+@media (max-height:520px){.jefe{padding-top:5px}.reloj{height:9px}.jefe .pedido{padding:5px 9px 6px}.jefe .pedido em{font-size:.75rem;margin:0}.jefe .pedido b{font-size:1rem}.jefe .pedido li{font-size:.85rem}.van{margin-top:8px}.van i{width:10px;height:10px}.ficha{align-self:start;margin-top:8px}}
+
+.titulo{grid-column:1/-1;margin-top:7px;font-size:1.15rem;line-height:1.1;color:#fff;text-align:center}
+.titulo b{background:#ffd75e;color:#292a27;padding:.02em .35em .1em;font-weight:400}
+.jefe .mas{left:27%;top:26%}
+@media (max-width:759px){.jefe{padding:8px 12px 0;gap:0 8px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+@media (max-width:759px) and (max-height:700px){.jefe .pedido{padding:6px 9px 7px}.jefe .pedido em{font-size:.8rem;margin:0}.jefe .pedido b{font-size:1.05rem}.jefe .pedido li{font-size:.9rem;line-height:1.05}.jefe .modo{font-size:.8rem;margin-top:3px}.van{margin-top:9px}.van i{width:11px;height:11px}.titulo{font-size:1rem;margin-top:4px}}
+@media (max-height:520px){.titulo{position:absolute;left:12%;top:20px;font-size:.85rem;margin:0;text-align:left;z-index:1}.jefe{grid-template-rows:auto minmax(0,1fr)}}

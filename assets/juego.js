@@ -7,7 +7,9 @@
     te: ['Té verde', '#a9b84a', 'taza'], hielo: ['Hielo', '#cfe9f2', 'hielo'], lima: ['Lima', '#9ccb3b', 'citrico'], limon: ['Limón', '#f0dc45', 'citrico'],
     almibar: ['Almíbar', '#f7ecd0', 'tarro'], menta: ['Menta', '#4f9a45', 'tarro'], soda: ['Soda', '#bfe3ee', 'sifon'], cola: ['Cola', '#6b3420', 'champan'],
   };
-  const ORDEN = Object.keys(ING), TECLAS = 'qwertyuiasdfghjk', GAS = ['soda', 'cola', 'tonica'];
+  // Ordenados como en una barra: cada grupo junto, con su nombre
+  const GRUPOS = [['Destilados', 'dest', ['gin', 'ron', 'tequila']], ['Aperitivos y licores', 'aper', ['fernet', 'campari', 'vermouth', 'naranja']], ['Sin alcohol', 'sin', ['tonica', 'soda', 'cola', 'te']], ['Base', 'base', ['hielo', 'lima', 'limon', 'almibar', 'menta']]];
+  const ORDEN = GRUPOS.flatMap((g) => g[2]), TECLAS = 'qwertyuasdfghjkl', GAS = ['soda', 'cola', 'tonica'];
   // En orden de aparición. b: se bate; si no, se revuelve
   const TRAGOS = [
     { n: 'Fernet con cola', r: ['hielo', 'fernet', 'cola'], c: '#5a2d1c', tono: 1700 }, { n: 'Negroni', r: ['gin', 'campari', 'vermouth'], c: '#c5301c', tono: 1980 }, { n: 'Daiquiri', r: ['ron', 'lima', 'almibar'], b: 1, c: '#efe6a0', tono: 2480 },
@@ -85,7 +87,7 @@
 
   // Clientes
   const PIEL = [['#f3cda9', '#d9a67d'], ['#dfa77c', '#bd8258'], ['#b87a52', '#955c39'], ['#8a5638', '#6b3f27'], ['#5f3a28', '#46291b']], PELO = ['#1f1d1b', '#4a2f20', '#96502a', '#d2a258', '#dedacf', '#8a2636'], ROPA = [['#2f3c52', '#222c3d'], ['#737B55', '#5b6242'], ['#C9C2B1', '#a49d8b'], ['#8a2636', '#691c29'], ['#d8a24a', '#b07f33'], ['#3a3a38', '#292a27']];
-  const persona = () => {
+  const personaCara = () => {
     const [p, ps] = azar(PIEL), [o, os] = azar(ROPA), c = azar(PELO), gorra = azar(ROPA), e = Math.floor(Math.random() * 8), a = Math.random(), barba = [0, 3, 6, 7].includes(e) && Math.random() < 0.5, rayas = Math.random() < 0.3;
     const cara = (humor) => lienzo(24, 26, (r) => {
       if (e === 1) r(c, 4, 6, 16, 16); if (e === 2) { r(c, 3, 2, 18, 13); r(c, 5, 0, 14, 17); } if (e === 5) r(c, 4, 5, 16, 11); if (e === 4) { r(c, 9, 0, 6, 4); }
@@ -97,8 +99,19 @@
       if (e === 0) { r(c, 5, 3, 14, 4); r(c, 4, 5, 2, 5); r(c, 18, 5, 2, 5); } else if (e === 1) { r(c, 5, 2, 14, 4); r(c, 4, 4, 3, 9); r(c, 17, 4, 3, 9); } else if (e === 2) { r(c, 6, 3, 12, 3); } else if (e === 3) { r(c, 5, 4, 14, 3); r(c, 6, 2, 2, 2); r(c, 10, 1, 2, 3); r(c, 14, 1, 2, 3); r(c, 17, 2, 2, 3); r(c, 4, 5, 1, 4); r(c, 19, 5, 1, 4); } else if (e === 4) { r(c, 5, 3, 14, 3); r(c, 5, 5, 1, 3); r(c, 18, 5, 1, 3); } else if (e === 5) { r(c, 5, 3, 14, 5); r(c, 4, 5, 2, 10); r(c, 18, 5, 2, 10); } else if (e === 6) { r(gorra[0], 5, 2, 14, 4); r(gorra[1], 3, 6, 18, 1); } else { r(p, 6, 3, 12, 3); r('#ffffff44', 8, 4, 3, 1); }
       if (a < 0.24) { r('#0c0c10', 6, 8, 5, 3); r('#0c0c10', 13, 8, 5, 3); r('#0c0c10', 5, 8, 14); r('#8d99b3', 7, 9); r('#8d99b3', 14, 9); } else if (a < 0.4) { [[7, 8], [13, 8]].forEach(([x, y]) => { r('#efebe0', x, y, 4); r('#efebe0', x, y + 3, 4); r('#efebe0', x, y, 1, 4); r('#efebe0', x + 3, y, 1, 4); }); r('#efebe0', 11, 9, 2); } else if (a < 0.55) { r('#e9b84f', 4, 13, 1, 2); r('#e9b84f', 19, 13, 1, 2); }
     });
-    return ['bien', 'meh', 'mal'].map((h) => imagen(cara(h), 'boca-' + h)).join('');
+    return cara;
   };
+  const persona = () => { const cara = personaCara(); return ['bien', 'meh', 'mal'].map((h) => imagen(cara(h), 'boca-' + h)).join(''); };
+
+  // El desafío: alguien que viene de fiesta. Cada vez es otra persona, con lo que trae puesto
+  const FIESTAS = [
+    ['un after office', (r) => { r('#a8322a', 7, 14, 16, 2); r('#a8322a', 21, 16, 3, 9); r('#7d2018', 21, 19, 3, 1); r('#7d2018', 21, 22, 3, 1); r('#7d2018', 20, 14, 4, 3); }],
+    ['un cumpleaños', (r) => { for (let i = 0; i < 11; i++) r(['#ffd75e', '#3fb8bf', '#e0508f'][Math.floor(i / 2) % 3], 14 - Math.floor(i / 2), 2 + i, 2 + Math.floor(i / 2) * 2); r('#fffaf0', 13, 0, 4, 2); }],
+    ['un casamiento', (r) => { for (let i = 0; i < 9; i++) { const c = ['#e0508f', '#ffd75e', '#ff8a4d', '#fffaf0'][i % 4], y = 28 + [0, 2, 3, 4, 4, 4, 3, 2, 0][i]; r(c, 5 + i * 2, y, 3, 3); r('#4f9a45', 6 + i * 2, y + 1); } }],
+    ['la cancha', (r) => { for (let i = 0; i < 8; i++) r(i % 2 ? '#fffaf0' : '#3f7fc0', 7 + i * 2, 28, 2, 3); for (let i = 0; i < 5; i++) r(i % 2 ? '#fffaf0' : '#3f7fc0', 18, 31 + i, 5, 1); }],
+    ['una despedida', (r) => { r('#e0508f', 7, 13, 16, 1); [[9, 0], [20, 1]].forEach(([x, d]) => { r('#e0508f', x, 7 + d, 1, 6 - d); r('#ffd75e', x - 2, 4 + d, 5, 2); r('#ffd75e', x - 1, 3 + d, 3, 4); }); }],
+  ];
+  const jefeCara = (cara, ropa) => [0, 1].map((q) => imagen(lienzo(30, 36, (r, x) => { x.drawImage(cara(q ? 'meh' : 'bien'), 3, 10); r('#e2574a', 9, 21, 3, 2, 0.55); r('#e2574a', 18, 21, 3, 2, 0.55); r('#d8453a', 14, 20, 2, 2); ropa(r); }), q ? 'dos' : 'uno')).join('');
 
   // Guiño: Luis y Fer
   const CAMEO = {
@@ -214,6 +227,8 @@
     rompe: () => audio((t) => { ruido(t, 5200, 0.35, 0.5, 1); for (let k = 0; k < 7; k++) nota(t + Math.random() * 0.22, 2200 + Math.random() * 4200, 0.22, 0.035); }),
     camara: () => audio((t) => { nota(t, 1200, 0.5, 0.025, 'sine', 5200); }),
     clic: () => audio((t) => { ruido(t, 3200, 0.05, 0.7, 2); ruido(t + 0.09, 1800, 0.07, 0.6, 2); nota(t + 0.12, 5200, 0.5, 0.03, 'sine', 2600); }),
+    jefe: () => audio((t) => { [196, 185, 175, 131].forEach((hz, i) => nota(t + i * 0.16, hz, i === 3 ? 0.7 : 0.15, 0.09, 'square')); }),
+    triunfo: () => audio((t) => { [523, 659, 784, 1047].forEach((hz, i) => nota(t + i * 0.1, hz, i === 3 ? 0.6 : 0.14, 0.07, 'square')); }),
     tommy: () => audio((t) => [0, 0.09, 0.2].forEach((d, i) => { nota(t + d, 1900 + i * 420, 0.18, 0.05); nota(t + d, 4300 + i * 300, 0.1, 0.02); })),
     aura: () => audio((t) => { [220, 330, 440, 660, 880].forEach((hz, i) => nota(t + i * 0.07, hz, 0.9, 0.06, 'triangle', hz * 1.5)); nota(t, 60, 1.400, 0.16, 'sine', 120); }),
     trueno: () => audio((t) => { ruido(t, 2400, 0.12, 0.6, 0.6); ruido(t + 0.05, 85, 1.500, 2.200, 0.7); }),
@@ -223,13 +238,17 @@
   const juego = $('juego'), lugares = [], botones = {}; let S = null, previo = 0, avisoT, record = 0;
   try { record = +localStorage.getItem('sebas-puntos') || 0; } catch (e) { /* sin guardar */ }
   for (let i = 0; i < 4; i++) { const d = document.createElement('div'); d.className = 'lugar'; $('clientes').append(d); lugares.push(d); }
-  ORDEN.forEach((k, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'botella'; b.innerHTML = `${botella(k)}<span>${ING[k][0]}</span><kbd>${TECLAS[i].toUpperCase()}</kbd>`; b.addEventListener('click', () => echar(k)); $('botellas').append(b); botones[k] = b; });
+  GRUPOS.forEach(([nombre, clase, ks]) => {
+    const g = document.createElement('div'); g.className = `grupo ${clase}`; g.setAttribute('role', 'group'); g.setAttribute('aria-label', nombre); g.style.setProperty('--n', ks.length); g.innerHTML = `<p>${nombre}</p>`; $('botellas').append(g);
+    ks.forEach((k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'botella'; b.innerHTML = `${botella(k)}<span>${ING[k][0]}</span><kbd>${TECLAS[ORDEN.indexOf(k)].toUpperCase()}</kbd>`; b.addEventListener('click', () => echar(k)); g.append(b); botones[k] = b; });
+  });
   const reinicia = (el, c) => { el.classList.remove(c); void el.getBoundingClientRect(); el.classList.add(c); };
   const avisar = (t, ms = 1300) => { const a = $('aviso'); a.textContent = t; a.classList.add('ver'); clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove('ver'), ms); };
   const COPITA = [false, true].map((rota) => imagen(lienzo(9, 12, (r) => { const c = rota ? '#66675d' : '#efebe0'; if (rota) { r(c, 1, 2, 1, 4); r(c, 7, 3, 1, 3); r(c, 3, 4); r(c, 5, 3); r(c, 4, 5); } else { r(c, 1, 0, 1, 6); r(c, 7, 0, 1, 6); r('#cf2310', 2, 2, 5, 4); r('#ff6a50', 2, 2); } r(c, 2, 6, 5); r(c, 4, 7, 1, 3); r(c, 2, 10, 5); })));
   const vidas = () => { $('vidas').innerHTML = [0, 1, 2].map((i) => COPITA[i < 3 - S.vidas ? 1 : 0]).join(''); $('vidas').setAttribute('aria-label', `Te quedan ${S.vidas} copas`); };
   const cuenta = () => { $('servidos').textContent = S.puntos; };
-  const vivos = () => S.gente.filter((g) => g && !g.sale);
+  const vivos = () => (S.jefe ? (S.jefe.g.sale ? [] : [S.jefe.g]) : deBarra());
+  const deBarra = () => S.gente.filter((g) => g && !g.sale);
   const encaja = (g, v = S.vaso) => (g.t.libre ? v.length <= 3 : v.every((k) => g.t.r.includes(k)));
   const lleno = (g, v = S.vaso) => encaja(g, v) && v.length === (g.t.libre ? 3 : g.t.r.length);
   const gaseoso = () => S.vaso.some((k) => GAS.includes(k));
@@ -274,14 +293,17 @@
     if (!S || !S.anda) return; reinicia(botones[k], 'toca'); setTimeout(() => botones[k].classList.remove('toca'), 130);
     const v = [...S.vaso, k], repite = S.vaso.includes(k);
     if (repite || !vivos().some((g) => encaja(g, v))) { error(vivos().some((g) => lleno(g)) ? 'Ya está completo.' : repite ? `Ya tiene ${ING[k][0].toLowerCase()}.` : S.vaso.length && !vivos().some((g) => encaja(g)) ? 'Ese ya no lo espera nadie. Tiralo.' : S.vaso.length ? 'Eso no va ahí.' : 'Nadie pidió nada con eso.'); return; }
-    S.vaso = v; suena.vierte(v.length); actuar('vierte', 330, { color: ING[k][1], meta: Math.max(-U * 3, casa) }); pinta();
+    S.vaso = v; if (S.jefe && S.jefe.ronda > 1 && S.jefe.hecho === 1 && !S.jefe.cambio) { S.jefe.cambio = 1; const j = S.jefe; setTimeout(() => arrepiente(j), 380); }
+    suena.vierte(v.length); actuar('vierte', 330, { color: ING[k][1], meta: Math.max(-U * 3, casa) }); pinta();
   }
+  function cambiaNoche() { const n = NOCHES.filter(([k]) => S.servidos >= k).pop(); if (n[1] !== $('clientes').dataset.lugar) { lugar(n[1]); avisar(n[2], 2200); } }
   function servir(batido) {
     if (!S || !S.anda) return; const listos = vivos().filter((g) => lleno(g)); if (!listos.length) return;
     if (batido && gaseoso()) { error('¡Con gas no se bate! Explotó todo.', 1900); suena.rompe(); reinicia($('copa'), 'explota'); S.vaso = []; pinta(); return; }
     const bien = listos.filter((g) => g.t.libre || !!g.t.b === batido).sort((a, b) => !!a.t.libre - !!b.t.libre || a.p / a.max - b.p / b.max), g = bien[0];
     if (!g) { error(`${listos[0].t.n}: va ${batido ? 'revuelto' : 'batido'}.`); return; }
-    g.sale = true; S.vaso = []; S.servidos++; S.racha++; const gana = doble ? 20 : 10; S.puntos += gana; cuenta(); { const mas = document.createElement('span'); mas.className = `mas ${doble ? 'x2' : ''}`; mas.textContent = `+${gana}`; lugares[g.i].append(mas); setTimeout(() => mas.remove(), 1100); } batido ? suena.bate() : suena.revuelve(); setTimeout(() => suena.chin(g.t.tono), 260); const noche = NOCHES.find(([n]) => n === S.servidos); if (noche) { lugar(noche[1]); avisar(noche[2], 2200); }
+    if (S.jefe) { sirveJefe(batido); return; }
+    g.sale = true; S.vaso = []; S.servidos++; S.racha++; const gana = doble ? 20 : 10; S.puntos += gana; cuenta(); { const mas = document.createElement('span'); mas.className = `mas ${doble ? 'x2' : ''}`; mas.textContent = `+${gana}`; lugares[g.i].append(mas); setTimeout(() => mas.remove(), 1100); } batido ? suena.bate() : suena.revuelve(); setTimeout(() => suena.chin(g.t.tono), 260); cambiaNoche();
     g.el.classList.remove('apurado', 'dudoso', 'listo'); g.el.classList.add('contento');
     const m = document.createElement('span'); m.className = 'en-mano'; m.innerHTML = copa([], g.t.c); g.el.append(m);
     actuar(batido ? 'bate' : 'revuelve', 270, { color: g.t.c }); const col = lugares[g.i].getBoundingClientRect(), izq = $('juego').getBoundingClientRect().left;
@@ -343,6 +365,37 @@
   tom.addEventListener('pointerdown', (e) => { e.preventDefault(); toca(); }); tom.addEventListener('click', toca);
   const sinAura = () => { auraHasta = 0; juego.classList.remove('con-aura', 'se-va'); }, sinFoto = () => { congela = 0; juego.classList.remove('con-foto'); }, sinDoble = () => { doble = 0; juego.classList.remove('con-doble'); };
 
+  /* Desafío: ocupa toda la barra y pide varios tragos seguidos contra el reloj; el último siempre es agua */
+  const AGUA = { n: 'Agua con gas', r: ['hielo', 'soda', 'limon'], c: '#e6f3f0', tono: 2900 }, DICHOS = ['¡Uno para arrancar!', '¡Otro!', '¡Y uno más!', '¡Este es para un amigo!', '¡La penúltima!'];
+  const caja = document.createElement('div'); caja.className = 'jefe'; caja.hidden = true; $('clientes').append(caja);
+  function llegaJefe() {
+    const ronda = S.rondaJ = (S.rondaJ || 0) + 1, n = Math.min(7, 3 + ronda), mazo = TRAGOS.filter((t) => t.r.length < 5).sort(() => Math.random() - 0.5).slice(0, n - 1); let i; do i = Math.floor(Math.random() * FIESTAS.length); while (i === S.fiestaJ); S.fiestaJ = i;
+    const max = n * Math.max(5.4, 9.2 - ronda * 0.9), g = { jefe: 1, max, p: max, i: 0 }; S.jefe = { ronda, hecho: 0, pedidos: [...mazo, AGUA], g }; S.vaso = [];
+    caja.innerHTML = `<div class="reloj"><i></i></div><p class="titulo"><b>¡Desafío!</b> Viene de ${FIESTAS[i][0]}</p><div class="quien">${jefeCara(personaCara(), FIESTAS[i][1])}<span class="hip">¡hip!</span></div><div class="ficha"></div>`; caja.hidden = false; caja.className = 'jefe'; juego.classList.add('con-jefe'); g.el = caja; g.barra = caja.querySelector('.reloj i');
+    suena.jefe(); $('aviso').classList.remove('ver'); fichaJefe();
+  }
+  function fichaJefe(dicho) {
+    const j = S.jefe, t = j.g.t = j.pedidos[j.hecho], ultimo = j.hecho === j.pedidos.length - 1;
+    caja.querySelector('.ficha').innerHTML = `<div class="pedido"><em>${dicho || (ultimo ? 'Bueno... y un agua.' : DICHOS[j.hecho % DICHOS.length])}</em><b>${t.n}</b><ol>${t.r.map((k) => `<li style="--c:${ING[k][1]}"><i></i>${ING[k][0]}</li>`).join('')}</ol><span class="modo ${t.b ? 'bat' : ''}">${t.b ? 'batido' : 'revuelto'}</span></div><p class="van">${j.pedidos.map((x, i) => `<i class="${i < j.hecho ? 'ok' : ''}"></i>`).join('')}</p>`;
+    j.g.li = [...caja.querySelectorAll('.ficha li')]; pinta();
+  }
+  function arrepiente(j) { // desde el segundo desafío, una vez cambia de idea; el nuevo trago usa lo que ya está servido
+    if (S.jefe !== j || j.hecho !== 1 || S.vaso.length !== 1) return; const otros = TRAGOS.filter((t) => t.r.length < 5 && t.r.includes(S.vaso[0]) && !j.pedidos.includes(t)); if (!otros.length) return; j.pedidos[1] = azar(otros); suena.mal(); fichaJefe('¡No, pará! Mejor este:');
+  }
+  function sirveJefe(batido) {
+    const j = S.jefe, t = j.g.t, gana = doble ? 40 : 20; S.vaso = []; S.servidos++; S.racha++; S.puntos += gana; j.hecho++; cuenta(); batido ? suena.bate() : suena.revuelve(); setTimeout(() => suena.chin(t.tono), 200); mas(caja, gana);
+    actuar(batido ? 'bate' : 'revuelve', 240, { color: t.c }); setTimeout(() => { if (actor.pose === 'bate' || actor.pose === 'revuelve') actuar('sirve', 420, { color: t.c }); }, 240); reinicia($('copa'), batido ? 'bate' : 'gira');
+    if (j.hecho < j.pedidos.length) { fichaJefe(); return; }
+    const extra = doble ? 200 : 100; S.puntos += extra; S.ganadosJ = (S.ganadosJ || 0) + 1; cuenta(); setTimeout(() => { mas(caja, extra); suena.triunfo(); actuar('fiesta', 1300); }, 420); caja.querySelector('.titulo').innerHTML = '<b>¡Desafío superado!</b>'; seVaJefe('gana', 1700);
+  }
+  function pierdeJefe() { S.vidas--; S.racha = 0; vidas(); suena.rompe(); actuar('mal', 1100); reinicia($('vidas'), 'no'); caja.querySelector('.titulo').innerHTML = '<b>Se durmió en la barra</b>'; seVaJefe('duerme', 1700); if (S.vidas <= 0) { S.anda = false; setTimeout(fin, 1500); } }
+  function seVaJefe(como, ms) {
+    const s = S; s.jefe.g.sale = true; s.vaso = []; pinta(); caja.classList.add(como);
+    setTimeout(() => { if (S !== s) return; caja.hidden = true; juego.classList.remove('con-jefe'); s.jefe = null; s.jefeEn = s.servidos + 13; s.prox = Math.max(s.prox, 1.2); if (s.anda) { cambiaNoche(); pinta(); } }, ms);
+  }
+  const sinJefe = () => { caja.hidden = true; juego.classList.remove('con-jefe'); };
+  const mas = (donde, n) => { const e = document.createElement('span'); e.className = `mas ${doble || n >= 100 ? 'x2' : ''}`; e.textContent = `+${n}`; donde.append(e); setTimeout(() => e.remove(), 1100); };
+
   function libera(g, ms) { const s = S; setTimeout(() => { if (S !== s) return; g.el.remove(); S.gente[g.i] = null; }, ms); }
   function pierde(g) {
     g.sale = true; g.el.classList.add('enojado'); S.vidas--; S.racha = 0; vidas(); actuar('mal', 900); suena.rompe(); reinicia($('vidas'), 'no'); libera(g, 800); pinta();
@@ -354,6 +407,8 @@
     if (congela && t > congela) sinFoto(); if (doble && t > doble) sinDoble();
     if (!auraHasta && !congela && S.servidos >= 3 && tom.hidden) { S.tomEn = (S.tomEn ?? 5) - dt; if (S.tomEn <= 0) { S.tomEn = 14 + Math.random() * 11; asoma(); } }
     if (auraHasta) dt *= 0.25; if (congela) dt = 0;
+    if (S.jefe) { const g = S.jefe.g; if (!g.sale) { g.p -= dt; const f = Math.max(0, g.p / g.max); g.barra.style.transform = `scaleX(${f.toFixed(3)})`; caja.classList.toggle('urge', f < 0.3); if (g.p <= 0) pierdeJefe(); } return; }
+    if (S.servidos >= S.jefeEn && !S.vaso.length && tom.hidden && !congela && !auraHasta && !S.gente.some((g) => g && g.sale)) { llegaJefe(); return; }
     S.prox -= dt; if (S.prox <= 0) S.prox = entra() ? cadencia() * (0.85 + Math.random() * 0.3) : 0.4;
     for (const g of vivos()) {
       g.p -= dt; const f = Math.max(0, g.p / g.max); g.barra.style.transform = `scaleX(${f.toFixed(3)})`;
@@ -361,13 +416,13 @@
     }
   }
   function empieza() {
-    lugares.forEach((l) => l.replaceChildren()); S = { anda: true, gente: [null, null, null, null], vaso: [], servidos: 0, puntos: 0, racha: 0, vidas: 3, prox: 0.2, total: 0, mazo: [], ultimo: '' }; lugar('bar'); tom.hidden = true; tom.dataset.libre = ''; sinAura(); sinFoto(); sinDoble();
+    lugares.forEach((l) => l.replaceChildren()); S = { anda: true, gente: [null, null, null, null], vaso: [], servidos: 0, jefeEn: 11, puntos: 0, racha: 0, vidas: 3, prox: 0.2, total: 0, mazo: [], ultimo: '' }; lugar('bar'); tom.hidden = true; tom.dataset.libre = ''; sinAura(); sinFoto(); sinDoble(); sinJefe();
     $('telon-inicio').hidden = $('telon-fin').hidden = true; juego.dataset.estado = 'juega'; actor.pose = 'quieto'; medir(); vidas(); cuenta(); pinta(); audio(() => {});
   }
   const RANGOS = [[0, 'Rango: lavacopas.'], [5, 'Rango: ayudante de barra.'], [12, 'Rango: bartender.'], [22, 'Rango: capitán de barra.'], [35, 'Rango: te contrata Sebas.']];
   function fin() {
-    tom.hidden = true; sinAura(); sinFoto(); sinDoble(); const n = S.servidos, nuevo = S.puntos > record; if (nuevo) { record = S.puntos; try { localStorage.setItem('sebas-puntos', record); } catch (e) { /* sin guardar */ } }
-    $('fin-texto').textContent = n === 0 ? 'No llegaste a servir ninguno.' : `${S.puntos} puntos con ${n === 1 ? 'un trago' : `${n} tragos`}.${S.aura ? ` Aura: ${S.aura}.` : ''}`;
+    tom.hidden = true; sinAura(); sinFoto(); sinDoble(); sinJefe(); const n = S.servidos, nuevo = S.puntos > record; if (nuevo) { record = S.puntos; try { localStorage.setItem('sebas-puntos', record); } catch (e) { /* sin guardar */ } }
+    $('fin-texto').textContent = n === 0 ? 'No llegaste a servir ninguno.' : `${S.puntos} puntos con ${n === 1 ? 'un trago' : `${n} tragos`}.${S.ganadosJ ? ` Desafíos: ${S.ganadosJ}.` : ''}${S.aura ? ` Aura: ${S.aura}.` : ''}`;
     $('fin-rango').textContent = `${RANGOS.filter(([m]) => n >= m).pop()[1]} ${nuevo ? 'Es tu mejor noche.' : `Tu mejor noche: ${record} puntos.`}`;
     const fotos = (S.fotos || []).slice(-3); $('fotos-fin').hidden = !fotos.length; $('fotos-fin').innerHTML = fotos.map((f, i) => `<a href="${f}" download="mi-noche-con-sebas-${i + 1}.png" aria-label="Guardar la foto ${i + 1}"><img class="px" src="${f}" alt="Foto de la barra que sacó Morita"></a>`).join('');
     $('telon-fin').hidden = false; $('otra').focus({ preventScroll: true });
@@ -391,6 +446,6 @@
   document.querySelectorAll('.telon-sebas').forEach((c) => { c.width = W_S; c.height = H_S; const x = c.getContext('2d'), fin = !!c.closest('#telon-fin'); let u = -1; setInterval(() => { if (c.closest('.telon').hidden) return; const n = Math.floor(performance.now() / 420) % (fin ? 2 : 6); if (n === u) return; u = n; x.clearRect(0, 0, W_S, H_S); x.drawImage(cuadroDe(fin ? { pose: 'mal', q: n, color: '#cf2310' } : { pose: n < 3 ? 'quieto' : n === 3 ? 'sirve' : n === 4 ? 'sirve' : 'quieto', q: n % 2, color: '#dfcf90' }), 0, 0); }, 100); });
   addEventListener('resize', medir); medir(); actor.x = actor.meta;
   sonido(); if (record) $('record').textContent = `Tu mejor noche: ${record} puntos.`;
-  S = { anda: false, gente: [null, null, null, null], vaso: [], servidos: 0, puntos: 0, racha: 0, vidas: 3, prox: 9, total: 0, mazo: [], ultimo: '' }; vidas(); pinta(); requestAnimationFrame(cuadro);
-  if (/prueba/.test(location.hash)) window.__juego = { asoma, toca, tommy, morita,  CAMEO, sebas, estado: () => S, echar, servir };
+  S = { anda: false, gente: [null, null, null, null], vaso: [], servidos: 0, jefeEn: 11, puntos: 0, racha: 0, vidas: 3, prox: 9, total: 0, mazo: [], ultimo: '' }; vidas(); pinta(); requestAnimationFrame(cuadro);
+  if (/prueba/.test(location.hash)) window.__juego = { llegaJefe, FIESTAS, personaCara, jefeCara, asoma, toca, tommy, morita,  CAMEO, sebas, estado: () => S, echar, servir };
 })();
