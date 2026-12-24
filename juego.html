@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23292A27'/%3E%3Cpath d='M19 3 8 18h7l-3 11 12-16h-7z' fill='%23C9C2B1'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/pixel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/juego.css?v=13">
+<link rel="stylesheet" href="assets/juego.css?v=14">
 </head>
 <body>
 <main class="juego" id="juego" data-estado="inicio">
@@ -28,7 +28,7 @@
   <section class="clientes" id="clientes" aria-label="Clientes"></section>
   <section class="mesada">
     <div class="sebas" id="sebas" aria-hidden="true"><canvas class="px"></canvas></div>
-    <div class="copa-zona" id="copa"></div>
+    <div class="copas" id="copa" role="group" aria-label="Copas"></div>
     <div class="mandos"><button class="hacer" id="batir" type="button" disabled>Batir<kbd>N</kbd></button><button class="hacer" id="revolver" type="button" disabled>Revolver<kbd>M</kbd></button><button id="tirar" type="button" disabled>Tirar</button></div>
     <p class="aviso" id="aviso" role="status"></p>
   </section>
@@ -42,14 +42,13 @@
       <h1>Ayudá a&nbsp;Sebas</h1>
       <p class="lema">Es viernes a la noche y la gente no para de llegar.</p>
       <ol>
-        <li>Mirá qué pidió cada uno y poné los ingredientes, en el orden que quieras.</li>
-        <li>Batí o revolvé, según el trago. Con gas, nunca se bate.</li>
-        <li>Si alguien se cansa de esperar, se rompe una copa. A la tercera, se termina la noche.</li>
-        <li>Si se asoman Tommy o Morita, tocalos rápido: él le da aura a Sebas y ella saca una foto que frena a todos y te da puntos dobles.</li>
-        <li>Cada tanto cae un desafío: alguien que viene de fiesta y pide una ráfaga de tragos.</li>
-        <li>Si escuchás ladridos, <b>arrancó el perro</b>: entra todo el mundo a la vez.</li>
+        <li>Mirá qué pidió cada uno y poné los ingredientes.</li>
+        <li id="li-hacer">Batí o revolvé, según el trago. Con gas, nunca se bate.</li>
+        <li>Más tarde hay más copas: armá varios y servilos juntos.</li>
+        <li>Si alguien se cansa, se rompe una copa. A la tercera, se termina la noche.</li>
+        <li>Tommy y Morita te ayudan: tocalos. Y si ladran, <b>arrancó el perro</b>.</li>
       </ol>
-      <button class="boton" id="abrir" type="button">Empezar la noche</button>
+      <p class="acciones-inicio"><button class="boton" id="abrir" type="button">Empezar la noche</button> <button class="mover" id="mover" type="button" aria-pressed="true" hidden>Mover el celu: <b>sí</b></button></p>
       <p class="record" id="record"></p>
     </div>
   </div>
@@ -66,6 +65,6 @@
     </div>
   </div>
 </main>
-<script src="assets/juego.js?v=13"></script>
+<script src="assets/juego.js?v=14"></script>
 </body>
 </html>
