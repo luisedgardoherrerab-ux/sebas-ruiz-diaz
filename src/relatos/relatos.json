@@ -3,39 +3,45 @@
   "slug": "ritmo-y-sazon",
   "nombre": "Ritmo y sazón",
   "dedicatoria": "Para Kassandra",
-  "bajada": "El cóctel con el que ella ganó, reinventado en formato highball.",
+  "bajada": "El cóctel con el que ella ganó un torneo, vuelto a contar con burbujas.",
   "historia": [
-   "Creo pertinente que este cóctel sea el que inaugure esta sección, no por ser el primero sino por su valor.",
-   "Mi hermana en la barra fue la ganadora de Angostura Latam, presentando un cóctel que llevaba pera, manzana, salvia y canela. A su vez, fue la persona que me enseñó a ver la coctelería más allá de la técnica.",
-   "Por eso decidí contar esta historia a través de los insumos, reinventando su cóctel en formato highball, finalizado con espumante, como símbolo de la victoria que ella obtuvo."
+   "Quiero que este cóctel inaugure la sección. No por ser el primero, sino por lo que vale para mí.",
+   "Kassandra es mi hermana en la barra. Ganó Angostura Latam, un torneo latinoamericano de coctelería, con un cóctel que llevaba pera, manzana, salvia y canela. Y fue la persona que me enseñó que detrás de una copa hay mucho más que técnica.",
+   "Por eso decidí contar esta historia con sus mismos sabores. Tomé su cóctel y lo convertí en un trago largo, con mucho hielo, que en la barra llamamos highball. Lo termino con espumante, lo que se descorcha cuando alguien gana. Es mi manera de brindar por su victoria."
   ],
   "receta": [
    [
     "",
-    "Gin Apóstoles en fat wash de pera y canela"
+    "Gin Apóstoles con pera y canela",
+    "Es de origen misionero, como Kassandra. Reposa con una grasa que le pasa los sabores y después se retira: queda más suave, casi sedoso. La técnica se llama fat wash."
    ],
    [
     "",
-    "Almíbar de manzana y salvia"
+    "Almíbar de manzana y salvia",
+    "La parte dulce, con un toque de hierba fresca."
    ],
    [
     "",
-    "Solución ácida"
+    "Solución ácida",
+    "Hace el trabajo del limón: equilibra lo dulce."
    ],
    [
     "",
-    "Vino espumante"
+    "Vino espumante",
+    "Las burbujas del festejo."
    ],
    [
     "",
-    "Angostura bitters"
+    "Angostura",
+    "Unas gotas de un amargo de hierbas y especias. Es el que le da nombre al torneo que ganó ella."
    ],
    [
     "",
-    "Perfume de salvia y canela"
+    "Perfume de salvia y canela",
+    "Va al final, para que lo primero que llegue sea el aroma."
    ]
   ],
-  "nota": "El gin Apóstoles es de origen misionero, al igual que Kassandra.",
+  "nota": "",
   "copa": "",
   "pasos": [],
   "fotos": [

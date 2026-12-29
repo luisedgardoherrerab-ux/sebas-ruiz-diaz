@@ -42,7 +42,7 @@ def pagina(titulo, desc, url, img, base, cuerpo):
 <meta name="twitter:card" content="summary_large_image">
 {ICONO}
 <link rel="stylesheet" href="{base}assets/estilo.css?v=12">
-<link rel="stylesheet" href="{base}assets/relatos.css?v=2">
+<link rel="stylesheet" href="{base}assets/relatos.css?v=3">
 </head>
 <body class="relatos">
 <header class="tapa">
@@ -69,7 +69,7 @@ for i, x in enumerate(L):
     otro = L[(i + 1) % len(L)] if len(L) > 1 else None
     sig = f'<a class="boton oscuro" href="{otro["slug"]}.html">Leer {e(otro["nombre"])}</a> ' if otro else ''
     resto = ''.join(foto(f, '../') for f in x['fotos'][1:])
-    lleva = ''.join(f'<li>{f"<b>{e(a)}</b> " if a else ""}{e(b)}</li>' for a, b in x['receta'])
+    lleva = ''.join(f'<li>{f"<b>{e(r[0])}</b> " if r[0] else ""}<span>{e(r[1])}{f"<small>{e(r[2])}</small>" if len(r) > 2 else ""}</span></li>' for r in x['receta'])
     nota = f'<p>{e(x["nota"])}</p>' if x.get('nota') else ''
     pasos = ('<div><h2>Se hace así</h2><ol>' + ''.join(f'<li>{e(p)}</li>' for p in x['pasos']) + '</ol>' + (f'<p>En copa {e(x["copa"])}.</p>' if x.get('copa') else '') + '</div>') if x['pasos'] else ''
     cuerpo = f'''<article>
