@@ -37,6 +37,8 @@
     if(abierta)return;abierta=true;clearTimeout(tope);el.style.setProperty('--p',1);
     el.classList.add(quiet?'calma':'rayo');h.classList.remove('cargando');if(c.fin)try{c.fin()}catch(e){}
     setTimeout(function(){el.remove()},900);
+    // si el link apunta a una sección, va directo ahí
+    var q=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(q){var ir=function(){q.scrollIntoView({behavior:'instant'})};ir();setTimeout(ir,350)}
   }
   function paso(t){
     var a=Math.min(1,(t-t0)/min);a=a*a*(3-2*a);
