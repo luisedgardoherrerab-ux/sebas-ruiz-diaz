@@ -32,3 +32,4 @@
 .manifiesto .lema-tecnica{grid-column:1/-1;max-width:none;margin-top:.5em;font:800 clamp(2rem,5.6vw,5.4rem)/1.02 var(--sans);text-wrap:balance}
 .manifiesto strong{font-weight:inherit}
 @media (max-width:759px){.manifiesto p{grid-column:1/-1}}
+.relatos .marca{display:inline}

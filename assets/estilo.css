@@ -196,8 +196,8 @@ footer{background:var(--carbon);display:flex;align-items:center;flex-wrap:wrap;j
 
 @media (max-aspect-ratio:9/10){
   .tapa{padding-block:14px}
-  .marca{display:none}
-  .tapa nav{width:100%;justify-content:space-between;gap:10px;font-size:.9375rem}
+  .marca,.tapa .solo-ancho{display:none}
+  .tapa nav{width:100%;justify-content:space-between;gap:8px;font-size:.9375rem}
   .escena::after{background:linear-gradient(#14141200 52%,#141412 88%)}
   .panel{padding:0}
   .panel:not(.portada){min-height:0}

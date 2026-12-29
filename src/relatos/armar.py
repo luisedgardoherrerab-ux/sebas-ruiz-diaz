@@ -36,7 +36,7 @@ def pagina(titulo, desc, url, img, base, cuerpo):
 <meta property="og:image" content="{SITIO}{img}">
 <meta name="twitter:card" content="summary_large_image">
 {ICONO}
-<link rel="stylesheet" href="{base}assets/estilo.css?v=11">
+<link rel="stylesheet" href="{base}assets/estilo.css?v=12">
 <link rel="stylesheet" href="{base}assets/relatos.css?v=1">
 </head>
 <body class="relatos">
