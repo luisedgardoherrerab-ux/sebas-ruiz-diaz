@@ -1,0 +1,19 @@
+[
+  {
+    "slug": "ecos",
+    "nombre": "Ecos",
+    "bajada": "La batalla de Shiroyama y la Argentina que se reconstruye, en la misma copa.",
+    "dedicatoria": "",
+    "fecha": "Julio 2025",
+    "historia": [
+      "Una base de gin japonés contra un elixir floral y terroso. La armonía sale de la tensión entre los dos.",
+      "Sebas lo llevó a La Plata, al torneo de Yūgen, después de entrenar hasta las cinco de la mañana. Volvió con el trofeo."
+    ],
+    "frase": "",
+    "receta": [["60 ml", "Yūgen Oni"], ["30 ml", "Elixir oriental"], ["5 ml", "Lima cristal"], ["2 gotas", "Solución salina al 20%"], ["1 dash", "Solución umami"]],
+    "nota": "El elixir lleva shiitake, yuzu, shiso y té de sakura.",
+    "copa": "Nick & Nora",
+    "pasos": ["Batir todo con hielo.", "Colar en una copa Nick & Nora.", "Terminar con aceite de shiso y té de sakura."],
+    "fotos": [["colado", "El cóctel cae por un colador fino sobre el vaso"], ["gota", "Detalle del servicio"]]
+  }
+]
