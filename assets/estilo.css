@@ -268,3 +268,4 @@ html:not(.gl) .escena{background:#1c1c1a url(sebas.webp) right bottom/auto 92% n
 .solo-celu{display:none}
 @media (max-aspect-ratio:9/10){.solo-celu{display:inline}.portada .acciones{gap:10px}.portada .acciones .boton{padding:.8em 1em}}
 @media (max-width:375px){.portada #rayo{display:none}}
+.whatsapp{display:inline-flex;align-items:center;gap:.6em;font-size:1.125rem}.whatsapp svg{flex:none}
