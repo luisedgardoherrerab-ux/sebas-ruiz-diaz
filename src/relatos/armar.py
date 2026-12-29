@@ -24,7 +24,7 @@ def uno(x):
 '''
 
 seccion = f'''<!-- relatos -->
-<section class="relatos" id="relatos">
+<section class="relatos" id="narrativa">
   <div class="manifiesto">
     <h2>Coctelería narrativa</h2>
     <div>{"".join(f"<p>{t}</p>" for t in I["texto"])}</div>
@@ -44,8 +44,9 @@ def puente(ruta, base, ancla, titulo, desc, img):
 <title>{e(titulo)}</title><meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="{u}{ruta}"><meta property="og:image" content="{u}{img}"><meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="refresh" content="0; url={base}#{ancla}"><script>location.replace('{base}#{ancla}')</script></head>
-<body style="background:#292A27;color:#EFEBE0;font-family:sans-serif"><a style="color:inherit" href="{base}#{ancla}">Ir al relato</a></body></html>
+<body style="background:#292A27;color:#EFEBE0;font-family:sans-serif"><a style="color:inherit" href="{base}#{ancla}">Ir al cóctel</a></body></html>
 ''')
-puente('relatos.html', './', 'relatos', 'Coctelería narrativa, por Sebas Ruiz Díaz', 'Contar un relato a través de un cóctel.', f'assets/{L[0]["foto"]["archivo"]}-og.jpg')
-for x in L: puente(f'relatos/{x["slug"]}.html', '../', x['slug'], f'{x["nombre"]}, un cóctel de Sebas Ruiz Díaz', x['bajada'], f'assets/{x["foto"]["archivo"]}-og.jpg')
+for ruta in ('cocteleria-narrativa.html', 'relatos.html'): puente(ruta, './', 'narrativa', 'Coctelería narrativa, por Sebas Ruiz Díaz', 'Contar un relato a través de un cóctel.', f'assets/{L[0]["foto"]["archivo"]}-og.jpg')
+for x in L:
+    for carpeta in ('cocteleria-narrativa', 'relatos'): puente(f'{carpeta}/{x["slug"]}.html', '../', x['slug'], f'{x["nombre"]}, un cóctel de Sebas Ruiz Díaz', x['bajada'], f'assets/{x["foto"]["archivo"]}-og.jpg')
 print('Listo:', ', '.join(x['slug'] for x in L))
