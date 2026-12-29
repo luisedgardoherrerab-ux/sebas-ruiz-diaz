@@ -8,10 +8,10 @@ lee = lambda n: json.load(open(os.path.join(R, 'src/relatos', n), encoding='utf-
 I, L = lee('intro.json'), lee('relatos.json')
 
 def nombres(t, x):
-    # la primera vez que se nombra a alguien en cada texto, va resaltado y con su link
-    t = e(t)
+    # cada persona va resaltada y con su link una sola vez por cóctel: la primera
+    t = e(t); hechos = x.setdefault('_hechos', set())
     for n, url in x.get('personas', {}).items():
-        if url: t = t.replace(n, f'<a class="quien" href="{e(url)}" target="_blank" rel="noopener">{n}</a>', 1)
+        if url and n not in hechos and n in t: t = t.replace(n, f'<a class="quien" href="{e(url)}" target="_blank" rel="noopener">{n}</a>', 1); hechos.add(n)
     return t
 
 def uno(x):
