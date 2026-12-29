@@ -105,6 +105,7 @@ const TRAGOS = [
   { id: 'irreverente', color: '#d0240f', tono: 2480, y: 1.36, r: 0.345, k: 1, prox: 'La próxima, un Irreverente. Sin pedir permiso.' },
   { id: 'secreto-bohemio', color: '#ee5a28', tono: 1780, y: 0.7, r: 0.55, k: 0.78, prox: 'La próxima, un secreto. No lo cuentes.' },
   { id: 'neobarroque', color: '#8f1f55', tono: 2790, y: 1.52, r: 0.58, k: 0.92, prox: 'La próxima, un Neobarroque. Con toda la espuma.' },
+  { id: 'icarus', color: '#e0a03a', tono: 1960, y: 1.2, r: 0.385, k: 0.8, prox: 'La próxima, un Icarus. Sin acercarse tanto al sol.' },
 ];
 
 export async function vidaEnFotos({ makeDrinks, estudio, visitados }) {

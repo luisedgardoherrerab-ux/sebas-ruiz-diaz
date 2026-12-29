@@ -103,6 +103,7 @@ const foot = [[0, 0], [0.4, 0], [0.42, 0.012], [0.4, 0.026], [0.2, 0.05], [0.06,
 const shapes = {
   nick: { bowl: smooth([[0.03, 0.8], [0.05, 0.86], [0.15, 0.94], [0.265, 1.1], [0.335, 1.32], [0.345, 1.52], [0.335, 1.72]]), stem: foot, fill: 1.58 },
   martini: { bowl: smooth([[0.03, 0.86], [0.045, 0.92], [0.62, 1.58]], 8), stem: foot, fill: 1.5 },
+  largo: { bowl: smooth([[0.02, 0.11], [0.24, 0.11], [0.31, 0.16], [0.338, 0.32], [0.356, 0.7], [0.356, 1.1], [0.336, 1.5]], 8), base: [[0, 0], [0.27, 0], [0.3, 0.02], [0.3, 0.06], [0.325, 0.16]], fill: 1.27 },
   rocks: { bowl: [[0, 0.09], [0.3, 0.09], [0.38, 0.12], [0.405, 0.2], [0.43, 0.9]], base: [[0, 0], [0.38, 0], [0.41, 0.03], [0.41, 0.2]], fill: 0.66 },
 };
 
@@ -181,7 +182,23 @@ function makeDrinks() {
   const vein = new Mesh(new CylinderGeometry(0.003, 0.003, 0.3, 6), std('#a9c487', 0.6)); vein.position.z = 0.004; leaf.add(vein);
 
   const neo = buildDrink('martini', { deep: '#17040f', lit: '#6d0f3a', surface: '#f2dcd2', op: 0.99, foam: 1.36, foamC: '#f4ddd2' }, glass);
-  const drinks = [ecos, irr, boh, neo];
+  // Icarus: vaso largo, hielo y una cuchara con forma de pluma que lleva el aire salino
+  const ica = buildDrink('largo', { deep: '#a8641a', lit: '#ffc95e', surface: '#e6ab4c', op: 0.9 }, glass);
+  const oro = std('#c9983f', 0.26, { metalness: 0.95, side: DoubleSide });
+  [[0.03, 1.12, 0.3], [-0.05, 0.78, 1.1]].forEach(([x, y, a]) => { const h = new Mesh(new BoxGeometry(0.34, 0.33, 0.34), new MeshPhysicalMaterial({ color: '#ffeccb', roughness: 0.08, transparent: true, opacity: 0.26, envMapIntensity: 1.8 })); h.position.set(x, y, 0); h.rotation.set(0.1, a, 0.08); h.renderOrder = 4; ica.add(h); });
+  const cuchara = new Group();
+  const mango = new Mesh(new CylinderGeometry(0.011, 0.014, 0.5, 12), oro); mango.rotation.z = -Math.PI / 2; mango.position.x = 0.12; cuchara.add(mango);
+  const cuenco = new Mesh(new SphereGeometry(0.125, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), oro); cuenco.scale.set(1.25, 0.5, 0.95); cuenco.position.x = -0.22; cuchara.add(cuenco);
+  const pluma = new Group(), barbas = [];
+  for (let k = 0; k <= 22; k++) { const t = k / 22, w = 0.075 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.1 + t * 0.9)), 0.7) * (k % 6 === 5 ? 0.62 : 1); barbas.push([t * 0.36, w]); }
+  const pv = [], pi = []; barbas.forEach(([x, w], k) => { pv.push(x, w, 0.018, x, 0, 0, x, -w, 0.018); if (k) { const b = k * 3; pi.push(b - 3, b - 2, b, b - 2, b + 1, b, b - 2, b - 1, b + 1, b - 1, b + 2, b + 1); } });
+  const pg = new BufferGeometry(); pg.setAttribute('position', new BufferAttribute(new Float32Array(pv), 3)); pg.setIndex(pi); pg.computeVertexNormals(); pluma.add(new Mesh(pg, oro)); pluma.position.x = 0.35; pluma.rotation.z = 0.2; pluma.scale.setScalar(0.8); cuchara.add(pluma);
+  const ra = rng(41), aire = std('#fbf3e4', 0.55, { emissive: '#4a4338' });
+  for (let k = 0; k < 170; k++) { const a = ra() * 6.283, d = Math.sqrt(ra()) * 0.115, r = 0.009 + ra() * ra() * 0.02, b = new Mesh(new SphereGeometry(r, 10, 7), aire); b.position.set(-0.22 + Math.cos(a) * d * 1.2, 0.012 + (1 - (d / 0.115) ** 2) * 0.06 * (0.6 + ra() * 0.6), Math.sin(a) * d * 0.9); b.castShadow = false; cuchara.add(b); }
+  cuchara.position.set(0.05, 1.525, 0.08); cuchara.scale.setScalar(0.88); cuchara.rotation.set(0.18, -0.35, 0.13); cuchara.children.forEach((c) => { c.renderOrder = 6; }); ica.add(cuchara);
+
+  const drinks = [ecos, irr, boh, neo, ica];
+  ica.scale.setScalar(1.08);
   boh.scale.setScalar(1.32);
   return drinks;
 }
@@ -298,7 +315,7 @@ async function start() {
     const box = n ? { x: pad, y: 0.105, w: 1 - pad * 2, h: i ? 0.2 : 0.24 } : { x: pad, y: i ? 0.13 : 0.14, w: i ? 1 - pad * 2 : 0.56, h: i ? 0.3 : 0.47 };
     return concrete(tw, th, 11 + i * 97, lines, box);
   };
-  const dibujarMuros = async () => { const m = medidas(); for (let i = 0; i < panels.length; i++) { const c = muro(i, m); muros.set([i, m.n, m.tw].join(), c); listo(0.55 + 0.08 * (i + 1)); await respiro(); } };
+  const dibujarMuros = async () => { const m = medidas(); for (let i = 0; i < panels.length; i++) { const c = muro(i, m); muros.set([i, m.n, m.tw].join(), c); listo(0.55 + 0.4 * (i + 1) / panels.length); await respiro(); } };
 
   function layout() {
     const nw = stage.clientWidth, nh = stage.clientHeight;
