@@ -1,19 +1,48 @@
 [
-  {
-    "slug": "ecos",
-    "nombre": "Ecos",
-    "bajada": "La batalla de Shiroyama y la Argentina que se reconstruye, en la misma copa.",
-    "dedicatoria": "",
-    "fecha": "Julio 2025",
-    "historia": [
-      "Una base de gin japonés contra un elixir floral y terroso. La armonía sale de la tensión entre los dos.",
-      "Sebas lo llevó a La Plata, al torneo de Yūgen, después de entrenar hasta las cinco de la mañana. Volvió con el trofeo."
-    ],
-    "frase": "",
-    "receta": [["60 ml", "Yūgen Oni"], ["30 ml", "Elixir oriental"], ["5 ml", "Lima cristal"], ["2 gotas", "Solución salina al 20%"], ["1 dash", "Solución umami"]],
-    "nota": "El elixir lleva shiitake, yuzu, shiso y té de sakura.",
-    "copa": "Nick & Nora",
-    "pasos": ["Batir todo con hielo.", "Colar en una copa Nick & Nora.", "Terminar con aceite de shiso y té de sakura."],
-    "fotos": [["colado", "El cóctel cae por un colador fino sobre el vaso"], ["gota", "Detalle del servicio"]]
-  }
+ {
+  "slug": "ritmo-y-sazon",
+  "nombre": "Ritmo y sazón",
+  "dedicatoria": "Para Kassandra",
+  "bajada": "El cóctel con el que ella ganó, reinventado en formato highball.",
+  "historia": [
+   "Creo pertinente que este cóctel sea el que inaugure esta sección, no por ser el primero sino por su valor.",
+   "Mi hermana en la barra fue la ganadora de Angostura Latam, presentando un cóctel que llevaba pera, manzana, salvia y canela. A su vez, fue la persona que me enseñó a ver la coctelería más allá de la técnica.",
+   "Por eso decidí contar esta historia a través de los insumos, reinventando su cóctel en formato highball, finalizado con espumante, como símbolo de la victoria que ella obtuvo."
+  ],
+  "receta": [
+   [
+    "",
+    "Gin Apóstoles en fat wash de pera y canela"
+   ],
+   [
+    "",
+    "Almíbar de manzana y salvia"
+   ],
+   [
+    "",
+    "Solución ácida"
+   ],
+   [
+    "",
+    "Vino espumante"
+   ],
+   [
+    "",
+    "Angostura bitters"
+   ],
+   [
+    "",
+    "Perfume de salvia y canela"
+   ]
+  ],
+  "nota": "El gin Apóstoles es de origen misionero, al igual que Kassandra.",
+  "copa": "",
+  "pasos": [],
+  "fotos": [
+   [
+    "ritmo-y-sazon",
+    "Una copa con un cóctel anaranjado, hielo y una hoja de salvia, sobre corteza de madera y entre hojas verdes"
+   ]
+  ]
+ }
 ]
