@@ -250,7 +250,7 @@ html:not(.gl) .escena{background:#1c1c1a url(sebas.webp) right bottom/auto 92% n
 .tecnica strong{font:800 .88em/1.1 var(--sans)}
 .cuento{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:min(100vh,980px)}
 .cuento .foto{position:absolute;top:0;right:0;bottom:0;width:62%;height:100%}
-.cuento .foto div{outline-offset:-6px;-webkit-mask:linear-gradient(90deg,transparent,#000 46%),linear-gradient(transparent,#000 22%,#000 78%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 46%),linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-composite:intersect}
+.cuento .foto div{outline-offset:-6px;-webkit-mask:linear-gradient(90deg,transparent 2%,#000 48%),linear-gradient(transparent,#000 22%,#000 78%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent 2%,#000 48%),linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-composite:intersect}
 .cuento .foto img{object-position:50% 50%}
 .cuento-texto{position:relative;padding:clamp(56px,7vw,110px) 0 clamp(72px,8vw,130px) var(--lado);pointer-events:none}
 .cuento-texto>*{pointer-events:auto;max-width:31rem}.cuento-texto>*+*{margin-top:1rem}
