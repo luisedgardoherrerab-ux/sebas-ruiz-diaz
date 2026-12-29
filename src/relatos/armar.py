@@ -7,17 +7,24 @@ R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 lee = lambda n: json.load(open(os.path.join(R, 'src/relatos', n), encoding='utf-8'))
 I, L = lee('intro.json'), lee('relatos.json')
 
+def nombres(t, x):
+    # la primera vez que se nombra a alguien en cada texto, va resaltado y con su link
+    t = e(t)
+    for n, url in x.get('personas', {}).items():
+        if url: t = t.replace(n, f'<a class="quien" href="{e(url)}" target="_blank" rel="noopener">{n}</a>', 1)
+    return t
+
 def uno(x):
     f = x['foto']; a = f'src="assets/{f["archivo"]}'
     lleva = ''.join(f'<li><b>{e(n)}</b><span>{e(q)}</span></li>' for n, q in x['receta'])
     pasos = f'<ol class="pasos">{"".join(f"<li>{e(p)}</li>" for p in x["pasos"])}</ol>' if x.get('pasos') else ''
-    para = f'<p class="para">{e(x["dedicatoria"])}</p>' if x.get('dedicatoria') else ''
+    para = f'<p class="para">{nombres(x["dedicatoria"], x)}</p>' if x.get('dedicatoria') else ''
     return f'''  <article class="cuento" id="{x["slug"]}">
     <figure class="foto"><div tabindex="0" aria-label="Ver la foto a color"><img {a}.webp?v=2" alt="{e(f["alt"])}" width="{f["ancho"]}" height="{f["alto"]}" loading="lazy"><img class="color" {a}-color.webp" alt="" aria-hidden="true" width="{f["ancho"]}" height="{f["alto"]}" loading="lazy"></div></figure>
     <div class="cuento-texto">
       <h3>{e(x["nombre"])}</h3>
       {para}
-      {"".join(f"<p>{e(p)}</p>" for p in x["historia"])}
+      {"".join(f"<p>{nombres(p, x)}</p>" for p in x["historia"])}
       <details><summary>Ver qué lleva</summary><ul class="lleva">{lleva}</ul>{pasos}</details>
     </div>
   </article>
