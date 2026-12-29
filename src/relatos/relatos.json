@@ -2,17 +2,17 @@
  {
   "slug": "ritmo-y-sazon",
   "nombre": "Ritmo y sazón",
-  "dedicatoria": "Para Kassandra",
+  "dedicatoria": "Para Kasandra",
   "bajada": "El cóctel con el que ella ganó un torneo, vuelto a contar con burbujas.",
   "historia": [
    "Creo pertinente que este cóctel sea el que inaugure la sección, no por ser el primero, sino por su valor.",
-   "Kassandra, mi hermana en la barra, ganó Angostura Latam, un torneo latinoamericano de coctelería, con un cóctel que llevaba pera, manzana, salvia y canela. A su vez, fue la persona que me enseñó a ver la coctelería más allá de la técnica.",
+   "Kasandra, mi hermana en la barra, ganó Angostura Latam, un torneo latinoamericano de coctelería, con un cóctel que llevaba pera, manzana, salvia y canela. A su vez, fue la persona que me enseñó a ver la coctelería más allá de la técnica.",
    "Por eso decidí contar esta historia a través de los ingredientes. Reinventé su cóctel en formato highball, un trago largo con mucho hielo, y lo terminé con espumante, como símbolo de la victoria que ella obtuvo."
   ],
   "receta": [
    [
     "Gin Apóstoles con pera y canela",
-    "Es de origen misionero, como Kassandra. Reposa con una grasa que le pasa los sabores y después se retira: queda más suave, casi sedoso. La técnica se llama fat wash."
+    "Es de origen misionero, como Kasandra. Reposa con una grasa que le pasa los sabores y después se retira: queda más suave, casi sedoso. La técnica se llama fat wash."
    ],
    [
     "Almíbar de manzana y salvia",
@@ -43,7 +43,7 @@
    "alto": 2100
   },
   "personas": {
-   "Kassandra": ""
+   "Kasandra": "https://www.instagram.com/kasandradrkch/"
   }
  }
 ]
