@@ -91,7 +91,7 @@ details p{font-size:.9375rem}
 .historia{background:var(--niebla);color:var(--carbon);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .retrato{min-height:100%}
 .relato{padding:clamp(56px,8vw,130px) var(--lado) clamp(56px,8vw,130px) clamp(28px,5.5vw,96px)}
-.historia blockquote{font:400 clamp(2.1rem,3.4vw,3.4rem)/1.08 var(--serif);text-wrap:balance;margin-bottom:clamp(32px,4vw,60px)}
+.historia h2{font:400 clamp(2.1rem,3.4vw,3.4rem)/1.08 var(--serif);text-wrap:balance;margin-bottom:clamp(32px,4vw,60px)}
 .relato>*+*{margin-top:1.1rem}
 .relato>p{max-width:36rem}
 .arranque{font-weight:600;font-size:1.25rem;line-height:1.35}
@@ -269,3 +269,4 @@ html:not(.gl) .escena{background:#1c1c1a url(sebas.webp) right bottom/auto 92% n
 @media (max-aspect-ratio:9/10){.solo-celu{display:inline}.portada .acciones{gap:10px}.portada .acciones .boton{padding:.8em 1em}}
 @media (max-width:375px){.portada #rayo{display:none}}
 .whatsapp{display:inline-flex;align-items:center;gap:.6em;font-size:1.125rem}.whatsapp svg{flex:none}
+.relato{align-self:center}
