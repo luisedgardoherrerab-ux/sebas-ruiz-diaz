@@ -326,3 +326,11 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 #rk-tabla b{font-weight:400;font-variant-numeric:tabular-nums}
 #rk-cuenta{margin-top:12px}#rk-cuenta button{color:inherit;text-decoration:underline;min-height:44px;padding:0 .4em}
 @media (max-width:759px){#telon-fin:has(#ranking:not([hidden])) .telon-sebas{display:none}#telon-fin:has(#ranking:not([hidden])){padding-bottom:32px}}
+
+/* La barra y los ingredientes se miden con el alto visible: en el celu, vh no descuenta las barras del navegador */
+@supports (height:1dvh){
+.juego{grid-template-rows:auto minmax(0,1fr) clamp(118px,24dvh,250px) auto}
+@media (min-width:760px){.botella{height:clamp(56px,10.4dvh,104px)}}
+@media (max-width:759px){.juego{grid-template-rows:auto minmax(0,1fr) clamp(100px,21dvh,220px) auto}.botella{height:clamp(44px,7.2dvh,76px)}}
+@media (max-height:520px){.juego{grid-template-rows:auto minmax(0,1fr) 84px auto}.botella{height:48px}}
+}
